@@ -1,0 +1,314 @@
+[
+  {
+    "name": "Drawer",
+    "category": "navigation",
+    "description": "A side panel that slides in from the edge of the screen to display navigation links, filters, or supplementary content. Renders as an overlay or permanent sidebar depending on the variant.",
+    "whenToUse": "Use for primary app navigation on desktop (permanent), context-sensitive filters/settings (persistent), or modal-style navigation on mobile (temporary). Prefer over Dialog when content is navigational or panel-like rather than confirmational.",
+    "neverUseFor": "Do not use for small contextual menus or tooltips — use Menu or Popover instead. Do not use as a confirmation dialog.",
+    "variants": ["permanent", "persistent", "temporary"],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "boolean", "default": "false", "note": "Controls visibility for temporary/persistent variants." },
+      { "name": "variant", "type": "string", "options": ["permanent", "persistent", "temporary"], "default": "temporary", "note": "permanent is always visible; persistent toggles without overlay; temporary overlays." },
+      { "name": "anchor", "type": "string", "options": ["left", "right", "top", "bottom"], "default": "left", "note": "Edge from which the drawer slides in." },
+      { "name": "onClose", "type": "function", "note": "Callback fired when the drawer requests to be closed (click-away or Escape)." },
+      { "name": "PaperProps", "type": "object", "note": "Props forwarded to the inner Paper element — use to set width or elevation." }
+    ],
+    "examples": [
+      "<Drawer open={open} onClose={() => setOpen(false)}><List><ListItem>Home</ListItem></List></Drawer>",
+      "<Drawer variant=\"permanent\" anchor=\"left\"><Box sx={{ width: 240 }}><List><ListItem>Dashboard</ListItem></List></Box></Drawer>",
+      "<Drawer variant=\"persistent\" anchor=\"right\" open={open}><Box sx={{ width: 320 }}>Filters panel</Box></Drawer>",
+      "<Drawer anchor=\"bottom\" open={open} onClose={() => setOpen(false)}><Box sx={{ p: 2 }}>Bottom sheet content</Box></Drawer>"
+    ],
+    "relatedComponents": ["SwipeableDrawer", "List", "ListItem", "AppBar", "Divider"]
+  },
+  {
+    "name": "SwipeableDrawer",
+    "category": "navigation",
+    "description": "An enhanced Drawer that additionally supports touch swipe gestures to open and close, designed primarily for mobile interfaces.",
+    "whenToUse": "Use on mobile or touch-first UIs when you want users to swipe from the screen edge to reveal navigation. Prefer over plain Drawer when swipe-to-open UX is required.",
+    "neverUseFor": "Do not use on desktop-only apps where swipe gestures are irrelevant — use Drawer instead. Do not use for non-navigational overlay content like alerts.",
+    "variants": ["permanent", "temporary"],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "boolean", "default": "false", "note": "Controls whether the drawer is open." },
+      { "name": "onOpen", "type": "function", "note": "Required callback fired when the drawer swipe-open gesture completes." },
+      { "name": "onClose", "type": "function", "note": "Required callback fired when the drawer swipe-close gesture completes." },
+      { "name": "anchor", "type": "string", "options": ["left", "right", "top", "bottom"], "default": "left", "note": "Edge from which the drawer slides in." },
+      { "name": "disableSwipeToOpen", "type": "boolean", "default": "false", "note": "Disables swipe-to-open; useful on iOS where edge swipe conflicts with browser navigation." }
+    ],
+    "examples": [
+      "<SwipeableDrawer open={open} onOpen={() => setOpen(true)} onClose={() => setOpen(false)}><List><ListItem>Home</ListItem></List></SwipeableDrawer>",
+      "<SwipeableDrawer anchor=\"bottom\" open={open} onOpen={() => setOpen(true)} onClose={() => setOpen(false)}><Box sx={{ p: 2 }}>Bottom sheet</Box></SwipeableDrawer>",
+      "<SwipeableDrawer disableSwipeToOpen anchor=\"right\" open={open} onOpen={() => setOpen(true)} onClose={() => setOpen(false)}><Box sx={{ width: 280 }}>Settings</Box></SwipeableDrawer>"
+    ],
+    "relatedComponents": ["Drawer", "List", "ListItem", "AppBar", "BottomNavigation"]
+  },
+  {
+    "name": "Breadcrumbs",
+    "category": "navigation",
+    "description": "Renders a horizontal trail of links showing the user's location within a hierarchy, with a configurable separator between items. Automatically collapses middle items when there are too many.",
+    "whenToUse": "Use whenever the app has multi-level hierarchical navigation (e.g. category > subcategory > item) and users need spatial context or quick upward navigation. Ideal in content-heavy apps, file browsers, and e-commerce.",
+    "neverUseFor": "Do not use for flat, non-hierarchical navigation — use Tabs or BottomNavigation instead. Do not use as a primary navigation bar.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "maxItems", "type": "number", "default": "8", "note": "Maximum number of items to display before collapsing middle ones." },
+      { "name": "separator", "type": "node", "default": "\"/\"", "note": "Custom separator node — can be a string character or an icon." },
+      { "name": "itemsBeforeCollapse", "type": "number", "default": "1", "note": "Number of items always shown before the ellipsis." },
+      { "name": "itemsAfterCollapse", "type": "number", "default": "1", "note": "Number of items always shown after the ellipsis." },
+      { "name": "aria-label", "type": "string", "note": "Accessible label for the nav element — always provide." }
+    ],
+    "examples": [
+      "<Breadcrumbs aria-label=\"breadcrumb\"><Link href=\"/\">Home</Link><Link href=\"/products\">Products</Link><Typography>Laptops</Typography></Breadcrumbs>",
+      "<Breadcrumbs separator=\"›\" aria-label=\"breadcrumb\"><Link href=\"/\">Home</Link><Link href=\"/docs\">Docs</Link><Typography color=\"text.primary\">Getting Started</Typography></Breadcrumbs>",
+      "<Breadcrumbs maxItems={3} aria-label=\"breadcrumb\"><Link href=\"/\">Home</Link><Link href=\"/a\">Level 1</Link><Link href=\"/a/b\">Level 2</Link><Link href=\"/a/b/c\">Level 3</Link><Typography>Current</Typography></Breadcrumbs>",
+      "<Breadcrumbs separator={<NavigateNextIcon fontSize=\"small\" />} aria-label=\"breadcrumb\"><Link href=\"/\">Home</Link><Typography>Page</Typography></Breadcrumbs>"
+    ],
+    "relatedComponents": ["Link", "Typography", "AppBar", "Tabs"]
+  },
+  {
+    "name": "Link",
+    "category": "navigation",
+    "description": "Renders an accessible anchor element styled with MUI typography and theme color tokens. Supports underline behavior, color variants, and integrates with router libraries via the component prop.",
+    "whenToUse": "Use for inline text navigation within prose, breadcrumbs, or descriptive UI text. Prefer over Button when the action is purely navigational and inline with text content.",
+    "neverUseFor": "Do not use as a standalone CTA button — use Button instead. Do not use for actions that trigger side effects (form submit, delete) — use Button.",
+    "variants": ["body1", "body2", "subtitle1", "h6"],
+    "states": ["enabled", "disabled", "focused", "hover"],
+    "keyProps": [
+      { "name": "href", "type": "string", "note": "The URL the link points to." },
+      { "name": "underline", "type": "string", "options": ["always", "hover", "none"], "default": "always", "note": "Controls when the underline is visible." },
+      { "name": "color", "type": "string", "options": ["primary", "secondary", "inherit", "textPrimary", "textSecondary", "error"], "default": "primary", "note": "Theme color token for the link text." },
+      { "name": "variant", "type": "string", "options": ["body1", "body2", "subtitle1", "h6"], "note": "Typography variant applied to the link text." },
+      { "name": "component", "type": "elementType", "note": "Override the root element — use RouterLink or Next.js Link for SPA routing." }
+    ],
+    "examples": [
+      "<Link href=\"/about\">About us</Link>",
+      "<Link href=\"/docs\" underline=\"hover\" color=\"inherit\">Documentation</Link>",
+      "<Link href=\"/signup\" variant=\"body2\" underline=\"none\" color=\"secondary\">Create account</Link>",
+      "<Link component={RouterLink} to=\"/dashboard\">Dashboard</Link>"
+    ],
+    "relatedComponents": ["Breadcrumbs", "Typography", "Button", "MenuItem"]
+  },
+  {
+    "name": "BottomNavigation",
+    "category": "navigation",
+    "description": "A fixed horizontal bar at the bottom of the screen containing 3–5 navigation targets, each represented by an icon and optional label. Typically used as the primary navigation for mobile apps.",
+    "whenToUse": "Use as the primary navigation chrome for mobile or mobile-first apps with 3–5 top-level destinations. Prefer over Tabs when navigation is app-global rather than within a single view.",
+    "neverUseFor": "Do not use on desktop layouts — use Drawer or Tabs instead. Do not use for more than 5 navigation items.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "value", "type": "any", "note": "The currently selected navigation value." },
+      { "name": "onChange", "type": "function", "note": "Callback fired when the selected item changes: (event, newValue) => void." },
+      { "name": "showLabels", "type": "boolean", "default": "false", "note": "When true, labels are always shown; otherwise only the selected item shows its label." },
+      { "name": "sx", "type": "object", "note": "Use to pin to bottom of viewport: { position: 'fixed', bottom: 0, width: '100%' }." }
+    ],
+    "examples": [
+      "<BottomNavigation value={value} onChange={(e, v) => setValue(v)}><BottomNavigationAction label=\"Home\" icon={<HomeIcon />} /><BottomNavigationAction label=\"Search\" icon={<SearchIcon />} /><BottomNavigationAction label=\"Profile\" icon={<PersonIcon />} /></BottomNavigation>",
+      "<BottomNavigation showLabels value={value} onChange={(e, v) => setValue(v)} sx={{ position: 'fixed', bottom: 0, width: '100%' }}><BottomNavigationAction label=\"Feed\" icon={<HomeIcon />} /><BottomNavigationAction label=\"Explore\" icon={<ExploreIcon />} /><BottomNavigationAction label=\"Notifications\" icon={<NotificationsIcon />} /><BottomNavigationAction label=\"Profile\" icon={<PersonIcon />} /></BottomNavigation>"
+    ],
+    "relatedComponents": ["BottomNavigationAction", "Paper", "SwipeableDrawer", "Tabs"]
+  },
+  {
+    "name": "BottomNavigationAction",
+    "category": "navigation",
+    "description": "An individual navigation item within a BottomNavigation component, rendering an icon and optional label that becomes active when selected.",
+    "whenToUse": "Always use as a direct child of BottomNavigation. Configure each destination with a label and icon; the value prop ties it to BottomNavigation's value state.",
+    "neverUseFor": "Do not use outside of a BottomNavigation container. Do not use without an icon — icon-only or icon+label patterns are required.",
+    "variants": [],
+    "states": ["enabled", "disabled", "selected"],
+    "keyProps": [
+      { "name": "label", "type": "string", "note": "Text label shown below the icon." },
+      { "name": "icon", "type": "node", "note": "Icon element displayed above the label." },
+      { "name": "value", "type": "any", "note": "The value associated with this action; matched against BottomNavigation's value." },
+      { "name": "disabled", "type": "boolean", "default": "false", "note": "Prevents interaction and dims the item." },
+      { "name": "showLabel", "type": "boolean", "note": "Overrides parent showLabels for this specific action." }
+    ],
+    "examples": [
+      "<BottomNavigationAction label=\"Home\" icon={<HomeIcon />} />",
+      "<BottomNavigationAction label=\"Favorites\" icon={<FavoriteIcon />} value=\"favorites\" />",
+      "<BottomNavigationAction label=\"Settings\" icon={<SettingsIcon />} disabled />"
+    ],
+    "relatedComponents": ["BottomNavigation", "SvgIcon"]
+  },
+  {
+    "name": "Pagination",
+    "category": "navigation",
+    "description": "Renders a row of page number buttons with previous/next controls, allowing users to navigate through paged data sets.",
+    "whenToUse": "Use when displaying large datasets split into pages (tables, search results, article lists) and the user needs explicit page control. Prefer over infinite scroll when users need to navigate to a specific page or share a URL.",
+    "neverUseFor": "Do not use for step-by-step wizard flows — use Stepper instead. Do not use for mobile swipe-through content — use infinite scroll or MobileStepper.",
+    "variants": ["text", "outlined"],
+    "states": ["enabled", "disabled", "selected"],
+    "keyProps": [
+      { "name": "count", "type": "number", "note": "Total number of pages." },
+      { "name": "page", "type": "number", "note": "Current page (1-based, controlled)." },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, page) => void." },
+      { "name": "variant", "type": "string", "options": ["text", "outlined"], "default": "text", "note": "Visual style of page buttons." },
+      { "name": "shape", "type": "string", "options": ["circular", "rounded"], "default": "circular", "note": "Button shape." },
+      { "name": "color", "type": "string", "options": ["standard", "primary", "secondary"], "default": "standard", "note": "Color of the selected page button." },
+      { "name": "size", "type": "string", "options": ["small", "medium", "large"], "default": "medium" }
+    ],
+    "examples": [
+      "<Pagination count={10} page={page} onChange={(e, v) => setPage(v)} />",
+      "<Pagination count={20} variant=\"outlined\" shape=\"rounded\" color=\"primary\" page={page} onChange={(e, v) => setPage(v)} />",
+      "<Pagination count={5} disabled />",
+      "<Pagination count={50} size=\"small\" page={page} onChange={(e, v) => setPage(v)} color=\"secondary\" />"
+    ],
+    "relatedComponents": ["PaginationItem", "TablePagination", "Stack"]
+  },
+  {
+    "name": "PaginationItem",
+    "category": "navigation",
+    "description": "The individual button element used inside Pagination, representing a page number, previous, next, first, last, or ellipsis control. Can be used standalone to build fully custom pagination UIs.",
+    "whenToUse": "Use via the renderItem prop of Pagination when you need to customise individual items (e.g. wrap in a router Link). Only use standalone when building a completely custom pagination component.",
+    "neverUseFor": "Do not use in isolation as a general-purpose button — use Button or IconButton instead. Do not replace Pagination entirely with custom PaginationItems unless the layout is truly bespoke.",
+    "variants": ["text", "outlined"],
+    "states": ["enabled", "disabled", "selected"],
+    "keyProps": [
+      { "name": "type", "type": "string", "options": ["page", "previous", "next", "first", "last", "ellipsis", "start-ellipsis", "end-ellipsis"], "default": "page", "note": "Determines the rendered control type." },
+      { "name": "page", "type": "number", "note": "Page number this item represents (for type='page')." },
+      { "name": "selected", "type": "boolean", "default": "false", "note": "Marks this item as the active page." },
+      { "name": "disabled", "type": "boolean", "default": "false" },
+      { "name": "variant", "type": "string", "options": ["text", "outlined"], "default": "text" },
+      { "name": "shape", "type": "string", "options": ["circular", "rounded"], "default": "circular" }
+    ],
+    "examples": [
+      "<Pagination count={10} renderItem={(item) => <PaginationItem component={RouterLink} to={`/page/${item.page}`} {...item} />} />",
+      "<PaginationItem type=\"previous\" />",
+      "<PaginationItem type=\"page\" page={3} selected />",
+      "<PaginationItem type=\"next\" disabled />"
+    ],
+    "relatedComponents": ["Pagination", "Link", "IconButton"]
+  },
+  {
+    "name": "Popover",
+    "category": "navigation",
+    "description": "A floating panel that appears anchored to a DOM element, used to display supplementary content such as menus, pickers, or detail cards on user interaction.",
+    "whenToUse": "Use when you need a positioned floating container anchored to a trigger element — for rich content like forms, color pickers, or profile cards. Prefer over Tooltip for interactive content and over Dialog for non-blocking, anchor-relative content.",
+    "neverUseFor": "Do not use for simple single-line text hints — use Tooltip. Do not use for lists of actions — use Menu (which is built on Popover).",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "boolean", "note": "Controls visibility." },
+      { "name": "anchorEl", "type": "element | null", "note": "The DOM element used as the anchor for positioning." },
+      { "name": "onClose", "type": "function", "note": "Callback fired on click-away or Escape." },
+      { "name": "anchorOrigin", "type": "object", "default": "{ vertical: 'top', horizontal: 'left' }", "note": "The point on anchorEl from which the popover originates." },
+      { "name": "transformOrigin", "type": "object", "default": "{ vertical: 'top', horizontal: 'left' }", "note": "The point on the popover content that aligns with the anchor origin." }
+    ],
+    "examples": [
+      "<Popover open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)}><Box sx={{ p: 2 }}>Popover content</Box></Popover>",
+      "<Popover open={open} anchorEl={anchor} onClose={handleClose} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }} transformOrigin={{ vertical: 'top', horizontal: 'left' }}><Typography sx={{ p: 2 }}>The content of the Popover.</Typography></Popover>",
+      "<Popover open={open} anchorEl={anchor} onClose={handleClose} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'left' }}><Box sx={{ p: 2 }}><TextField label=\"Search\" size=\"small\" /></Box></Popover>"
+    ],
+    "relatedComponents": ["Popper", "Menu", "Tooltip", "Modal", "Paper"]
+  },
+  {
+    "name": "Popper",
+    "category": "navigation",
+    "description": "A low-level positioning primitive built on Popper.js that renders its children in a portal, positioned relative to a reference element. Unlike Popover it has no backdrop and does not trap focus.",
+    "whenToUse": "Use when you need precise Popper.js-style positioning without Modal behaviour — e.g. autocomplete dropdowns, custom tooltips, or floating toolbars. Prefer Popover when you need backdrop, scroll-lock, or focus-trap.",
+    "neverUseFor": "Do not use for confirmational dialogs — use Dialog. Do not use when you need a backdrop/overlay — use Popover or Modal.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "boolean", "note": "Whether the popper is visible." },
+      { "name": "anchorEl", "type": "element | VirtualElement | null", "note": "Reference element for positioning." },
+      { "name": "placement", "type": "string", "options": ["bottom", "bottom-start", "bottom-end", "top", "top-start", "top-end", "left", "left-start", "left-end", "right", "right-start", "right-end"], "default": "bottom", "note": "Preferred placement of the popper relative to anchorEl." },
+      { "name": "disablePortal", "type": "boolean", "default": "false", "note": "Render inline instead of in a portal (may affect z-index stacking)." },
+      { "name": "modifiers", "type": "array", "note": "Popper.js modifier array for fine-grained positioning control (offset, flip, etc.)." }
+    ],
+    "examples": [
+      "<Popper open={open} anchorEl={anchorEl} placement=\"bottom\"><Paper sx={{ p: 1 }}>Popper content</Paper></Popper>",
+      "<Popper open={open} anchorEl={anchorEl} placement=\"top-start\"><Box sx={{ border: 1, p: 1, bgcolor: 'background.paper' }}>Custom tooltip</Box></Popper>",
+      "<Popper open={open} anchorEl={anchorEl} placement=\"right\" disablePortal><Paper elevation={3} sx={{ p: 2 }}>Inline popper</Paper></Popper>"
+    ],
+    "relatedComponents": ["Popover", "Tooltip", "Autocomplete", "Paper", "Fade"]
+  },
+  {
+    "name": "MobileStepper",
+    "category": "navigation",
+    "description": "A compact progress indicator for step-by-step flows on mobile, combining back/next buttons with dots, text, or a linear progress bar to show position within a sequence.",
+    "whenToUse": "Use for onboarding carousels, image galleries, or short wizard flows on mobile. Prefer over full Stepper when vertical space is limited and step labels are unnecessary.",
+    "neverUseFor": "Do not use for complex multi-step forms that require step labels — use Stepper. Do not use for more than ~6 steps with the dots variant, as it becomes visually cluttered.",
+    "variants": ["dots", "text", "progress"],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "steps", "type": "number", "note": "Total number of steps." },
+      { "name": "activeStep", "type": "number", "default": "0", "note": "Zero-based index of the current step." },
+      { "name": "variant", "type": "string", "options": ["dots", "text", "progress"], "default": "dots", "note": "dots: circles; text: '1/5' label; progress: LinearProgress bar." },
+      { "name": "nextButton", "type": "node", "note": "React element for the next button — renders on the right." },
+      { "name": "backButton", "type": "node", "note": "React element for the back button — renders on the left." },
+      { "name": "position", "type": "string", "options": ["bottom", "top", "static"], "default": "bottom", "note": "Fixes the stepper to the bottom or top of its container." }
+    ],
+    "examples": [
+      "<MobileStepper steps={4} activeStep={activeStep} variant=\"dots\" nextButton={<Button size=\"small\" onClick={handleNext} disabled={activeStep === 3}>Next</Button>} backButton={<Button size=\"small\" onClick={handleBack} disabled={activeStep === 0}>Back</Button>} />",
+      "<MobileStepper steps={5} activeStep={activeStep} variant=\"text\" nextButton={<Button size=\"small\" onClick={handleNext} disabled={activeStep === 4}>Next<KeyboardArrowRightIcon /></Button>} backButton={<Button size=\"small\" onClick={handleBack} disabled={activeStep === 0}><KeyboardArrowLeftIcon />Back</Button>} />",
+      "<MobileStepper steps={6} activeStep={activeStep} variant=\"progress\" position=\"static\" nextButton={<Button size=\"small\" onClick={handleNext} disabled={activeStep === 5}>Next</Button>} backButton={<Button size=\"small\" onClick={handleBack} disabled={activeStep === 0}>Back</Button>} />"
+    ],
+    "relatedComponents": ["Stepper", "LinearProgress", "Button", "Paper"]
+  },
+  {
+    "name": "SpeedDial",
+    "category": "navigation",
+    "description": "A floating action button that expands to reveal a set of related secondary actions when activated, following the Material Design Speed Dial pattern.",
+    "whenToUse": "Use when a screen has one primary FAB action plus 2–6 closely related secondary actions that should be revealed on demand. Prefer over multiple FABs — SpeedDial keeps the UI clean until needed.",
+    "neverUseFor": "Do not use for navigation between top-level routes — use BottomNavigation or Drawer. Do not use when actions are unrelated — place them in a Menu or toolbar instead.",
+    "variants": [],
+    "states": ["open", "closed", "disabled"],
+    "keyProps": [
+      { "name": "ariaLabel", "type": "string", "note": "Required accessible label for the FAB trigger button." },
+      { "name": "icon", "type": "node", "note": "Icon shown in the closed state (typically SpeedDialIcon)." },
+      { "name": "open", "type": "boolean", "note": "Controlled open state." },
+      { "name": "onOpen", "type": "function", "note": "Callback when the dial opens." },
+      { "name": "onClose", "type": "function", "note": "Callback when the dial closes." },
+      { "name": "direction", "type": "string", "options": ["up", "down", "left", "right"], "default": "up", "note": "Direction the actions expand toward." }
+    ],
+    "examples": [
+      "<SpeedDial ariaLabel=\"Actions\" icon={<SpeedDialIcon />}><SpeedDialAction icon={<PrintIcon />} tooltipTitle=\"Print\" /><SpeedDialAction icon={<ShareIcon />} tooltipTitle=\"Share\" /><SpeedDialAction icon={<EditIcon />} tooltipTitle=\"Edit\" /></SpeedDial>",
+      "<SpeedDial ariaLabel=\"Actions\" open={open} onOpen={() => setOpen(true)} onClose={() => setOpen(false)} icon={<SpeedDialIcon openIcon={<EditIcon />} />} direction=\"left\"><SpeedDialAction icon={<CopyIcon />} tooltipTitle=\"Copy\" onClick={handleCopy} /></SpeedDial>",
+      "<SpeedDial ariaLabel=\"FAB\" icon={<SpeedDialIcon />} sx={{ position: 'fixed', bottom: 16, right: 16 }}><SpeedDialAction icon={<AddIcon />} tooltipTitle=\"Add\" /><SpeedDialAction icon={<DeleteIcon />} tooltipTitle=\"Delete\" /></SpeedDial>"
+    ],
+    "relatedComponents": ["SpeedDialAction", "SpeedDialIcon", "Fab", "Tooltip"]
+  },
+  {
+    "name": "SpeedDialAction",
+    "category": "navigation",
+    "description": "An individual action item within a SpeedDial, rendered as a smaller FAB with a tooltip label that appears as the dial expands.",
+    "whenToUse": "Always use as a direct child of SpeedDial. Provide a meaningful tooltipTitle for every action — it is the primary label for the action and is required for accessibility.",
+    "neverUseFor": "Do not use outside of SpeedDial. Do not use more than 6 SpeedDialActions in a single dial — it becomes unwieldy.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "icon", "type": "node", "note": "Icon rendered inside the action FAB button." },
+      { "name": "tooltipTitle", "type": "string | node", "note": "Label shown as a tooltip next to the action button." },
+      { "name": "onClick", "type": "function", "note": "Handler called when the action is clicked." },
+      { "name": "tooltipOpen", "type": "boolean", "default": "false", "note": "Forces the tooltip to always be visible (useful on mobile where hover is unavailable)." }
+    ],
+    "examples": [
+      "<SpeedDialAction icon={<PrintIcon />} tooltipTitle=\"Print\" onClick={handlePrint} />",
+      "<SpeedDialAction icon={<ShareIcon />} tooltipTitle=\"Share\" tooltipOpen />",
+      "<SpeedDialAction icon={<DeleteIcon />} tooltipTitle=\"Delete\" onClick={handleDelete} />"
+    ],
+    "relatedComponents": ["SpeedDial", "SpeedDialIcon", "Fab", "Tooltip"]
+  },
+  {
+    "name": "SpeedDialIcon",
+    "category": "navigation",
+    "description": "A helper component for SpeedDial that renders an animated icon transition between the dial's closed and open states, typically swapping a plus/menu icon for a close icon.",
+    "whenToUse": "Use as the icon prop of SpeedDial whenever you want the standard animated open/close icon swap. Pass openIcon to customise the icon shown when the dial is open.",
+    "neverUseFor": "Do not use outside of SpeedDial's icon prop. Do not use as a standalone button icon — use SvgIcon or a MUI icon component directly.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "icon", "type": "node", "note": "Icon shown in the closed/default state (defaults to AddIcon style)." },
+      { "name": "openIcon", "type": "node", "note": "Icon shown when SpeedDial is open. Animated in on open." }
+    ],
+    "examples": [
+      "<SpeedDial ariaLabel=\"dial\" icon={<SpeedDialIcon />}>...</SpeedDial>",
+      "<SpeedDial ariaLabel=\"dial\" icon={<SpeedDialIcon openIcon={<EditIcon />} />}>...</SpeedDial>",
+      "<SpeedDial ariaLabel=\"dial\" icon={<SpeedDialIcon icon={<MenuIcon />} openIcon={<CloseIcon />} />}>...</SpeedDial>"
+    ],
+    "relatedComponents": ["SpeedDial", "SpeedDialAction"]
+  }
+]

@@ -1,0 +1,38 @@
+/* ═══════════════════════════════════════════════════
+   RadioGroup
+   Figma node: 6558-39344
+   ═══════════════════════════════════════════════════
+
+   RadioGroup is a FormGroup that enforces single selection
+   via Radio controls instead of Checkboxes. The full
+   visual treatment — FormLabel, the list container,
+   and FormHelperText — is shared with FormGroup.tokens.css.
+
+   Structure:
+     div                            — FormControl wrapper
+       label.ui-form-label          — group legend (optional)
+       div.ui-radio-group           — flex container of FCL Radio items
+         label.ui-form-control-label.ui-form-control-label--end
+           span.ui-radio            — Radio control
+           span.ui-form-control-label__label
+       p.ui-form-helper-text        — assistive text (optional)
+
+   Sizing + layout tokens:
+     .ui-radio-group          → column (default)
+     .ui-radio-group--row     → horizontal wrap
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Container ──────────────────────────────────────
+   Identical shape to .ui-form-group — column stack
+   of FormControlLabel items; --row flips to row wrap.
+──────────────────────────────────────────────────── */
+
+.ui-radio-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-radio-group--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}

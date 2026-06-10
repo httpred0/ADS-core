@@ -1,0 +1,181 @@
+[
+  {
+    "name": "FormControl",
+    "category": "inputs",
+    "description": "A wrapper component that provides context (error, disabled, required, focused states) to child form elements like InputLabel, Input, Select, and FormHelperText. It renders a div that coordinates the visual and accessibility state of a complete form field.",
+    "whenToUse": "Use whenever you need to group a label, an input/select, and optional helper text into a single cohesive field with shared state propagation. Required when using InputLabel with TextField alternatives or NativeSelect to ensure label-input association and state sync.",
+    "neverUseFor": "Do not use as a generic layout wrapper for non-form content. Avoid nesting multiple independent fields inside a single FormControl — each field needs its own.",
+    "variants": ["standard", "outlined", "filled"],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["standard", "outlined", "filled"], "default": "outlined", "note": "Propagates variant to child InputLabel and Input components" },
+      { "name": "error", "type": "boolean", "default": "false", "note": "Propagates error state to InputLabel, Input, and FormHelperText children" },
+      { "name": "disabled", "type": "boolean", "default": "false", "note": "Disables all child form elements at once" },
+      { "name": "required", "type": "boolean", "default": "false", "note": "Adds asterisk to InputLabel and sets aria-required on the input" },
+      { "name": "fullWidth", "type": "boolean", "default": "false", "note": "Makes the control stretch to fill its container" },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium", "note": "Propagates size to child components" }
+    ],
+    "examples": [
+      "<FormControl variant=\"outlined\">\n  <InputLabel htmlFor=\"my-input\">Email</InputLabel>\n  <OutlinedInput id=\"my-input\" label=\"Email\" />\n</FormControl>",
+      "<FormControl variant=\"filled\" fullWidth>\n  <InputLabel>Name</InputLabel>\n  <FilledInput />\n</FormControl>",
+      "<FormControl error disabled>\n  <InputLabel>Password</InputLabel>\n  <OutlinedInput label=\"Password\" />\n  <FormHelperText>Incorrect password</FormHelperText>\n</FormControl>",
+      "<FormControl required size=\"small\" variant=\"outlined\">\n  <InputLabel>Username</InputLabel>\n  <OutlinedInput label=\"Username\" />\n  <FormHelperText>Required field</FormHelperText>\n</FormControl>"
+    ],
+    "relatedComponents": ["InputLabel", "Input", "OutlinedInput", "FilledInput", "FormHelperText", "NativeSelect", "Select", "TextField"]
+  },
+  {
+    "name": "FormControlLabel",
+    "category": "inputs",
+    "description": "Wraps a Checkbox, Radio, or Switch with a clickable text label, associating them via htmlFor/id under the hood. Renders a label element that makes the entire label text area interactive.",
+    "whenToUse": "Use whenever you pair a Checkbox, Radio, or Switch with descriptive text that the user should be able to click. Essential for accessible forms — avoids manually wiring htmlFor/id and handles disabled propagation automatically.",
+    "neverUseFor": "Do not use to label standalone text inputs or selects — use InputLabel for those. Avoid wrapping non-toggleable controls like Button inside FormControlLabel.",
+    "variants": [],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      { "name": "control", "type": "element", "note": "Required. The Checkbox, Radio, or Switch element to label" },
+      { "name": "label", "type": "node", "note": "Required. The label text or element rendered next to the control" },
+      { "name": "disabled", "type": "boolean", "default": "false", "note": "Disables both the control and grays out the label text" },
+      { "name": "labelPlacement", "type": "string", "options": ["end", "start", "top", "bottom"], "default": "end", "note": "Position of label relative to the control" },
+      { "name": "value", "type": "any", "note": "Value used when this label is inside a RadioGroup" }
+    ],
+    "examples": [
+      "<FormControlLabel\n  control={<Checkbox />}\n  label=\"Accept terms and conditions\"\n/>",
+      "<FormControlLabel\n  control={<Switch defaultChecked />}\n  label=\"Enable notifications\"\n  labelPlacement=\"start\"\n/>",
+      "<FormControlLabel\n  control={<Checkbox />}\n  label=\"Disabled option\"\n  disabled\n/>",
+      "<FormControlLabel\n  control={<Radio />}\n  label=\"Option A\"\n  value=\"a\"\n/>"
+    ],
+    "relatedComponents": ["Checkbox", "Radio", "Switch", "FormGroup", "FormLabel", "RadioGroup"]
+  },
+  {
+    "name": "FormGroup",
+    "category": "inputs",
+    "description": "A flex container that groups related Checkbox or Switch FormControlLabel elements, arranging them vertically by default or in a row. It does not manage state — it only handles layout.",
+    "whenToUse": "Use to visually and semantically group multiple Checkbox or Switch options under a shared FormLabel. Prefer FormGroup over raw divs for multi-select checkbox lists to get correct spacing and layout direction props.",
+    "neverUseFor": "Do not use for Radio buttons — use RadioGroup instead, which also manages single-selection state. Do not use as a general flex layout container for non-form content.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "row", "type": "boolean", "default": "false", "note": "Arranges children in a horizontal row instead of a column" },
+      { "name": "aria-labelledby", "type": "string", "note": "Associates the group with a FormLabel via the label's id for accessibility" }
+    ],
+    "examples": [
+      "<FormGroup>\n  <FormControlLabel control={<Checkbox />} label=\"Apples\" />\n  <FormControlLabel control={<Checkbox />} label=\"Oranges\" />\n  <FormControlLabel control={<Checkbox />} label=\"Bananas\" />\n</FormGroup>",
+      "<FormGroup row>\n  <FormControlLabel control={<Checkbox />} label=\"Morning\" />\n  <FormControlLabel control={<Checkbox />} label=\"Afternoon\" />\n  <FormControlLabel control={<Checkbox />} label=\"Evening\" />\n</FormGroup>",
+      "<FormControl component=\"fieldset\">\n  <FormLabel component=\"legend\">Notifications</FormLabel>\n  <FormGroup>\n    <FormControlLabel control={<Switch />} label=\"Email\" />\n    <FormControlLabel control={<Switch />} label=\"SMS\" />\n  </FormGroup>\n</FormControl>"
+    ],
+    "relatedComponents": ["FormControlLabel", "FormLabel", "FormControl", "Checkbox", "Switch", "RadioGroup"]
+  },
+  {
+    "name": "FormHelperText",
+    "category": "inputs",
+    "description": "Renders a small caption-style text below an input field to provide hints, instructions, or validation error messages. When inside a FormControl with error=true, it automatically renders in error color.",
+    "whenToUse": "Use to give users guidance about what to enter in a field (hint text) or to surface validation errors after submission or on blur. Always pair with a FormControl so error/disabled states propagate automatically.",
+    "neverUseFor": "Do not use for section descriptions or instructional text above a form group — use Typography for that. Avoid using it as a standalone element outside of a FormControl context when you need state-driven styling.",
+    "variants": [],
+    "states": ["enabled", "disabled", "error"],
+    "keyProps": [
+      { "name": "error", "type": "boolean", "default": "false", "note": "Renders text in error color; inherited from FormControl when nested" },
+      { "name": "disabled", "type": "boolean", "default": "false", "note": "Renders text in disabled color; inherited from FormControl when nested" },
+      { "name": "required", "type": "boolean", "default": "false", "note": "Adds required marker styling" },
+      { "name": "margin", "type": "string", "options": ["dense", "none"], "default": "none", "note": "Controls top margin; 'dense' reduces spacing for compact layouts" }
+    ],
+    "examples": [
+      "<FormHelperText>We'll never share your email.</FormHelperText>",
+      "<FormControl error>\n  <InputLabel>Email</InputLabel>\n  <OutlinedInput label=\"Email\" />\n  <FormHelperText>Enter a valid email address.</FormHelperText>\n</FormControl>",
+      "<FormControl disabled>\n  <InputLabel>Username</InputLabel>\n  <OutlinedInput label=\"Username\" />\n  <FormHelperText>This field is currently unavailable.</FormHelperText>\n</FormControl>"
+    ],
+    "relatedComponents": ["FormControl", "InputLabel", "Input", "OutlinedInput", "TextField"]
+  },
+  {
+    "name": "FormLabel",
+    "category": "inputs",
+    "description": "Renders a semantic label element (or legend when component='legend') for form fields, checkbox groups, and radio groups. Automatically reflects error, disabled, and required states from a parent FormControl.",
+    "whenToUse": "Use as a legend for a fieldset grouping Checkboxes or Radios (set component='legend'), or as a standalone accessible label for a custom form control. For a single input field with an animated floating label, prefer InputLabel instead.",
+    "neverUseFor": "Do not use FormLabel for the floating animated label above outlined/filled inputs — use InputLabel for that. Avoid using it as decorative text; it creates semantic label associations.",
+    "variants": [],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      { "name": "component", "type": "elementType", "default": "label", "note": "Set to 'legend' when labeling a fieldset/FormGroup for correct HTML semantics" },
+      { "name": "error", "type": "boolean", "default": "false", "note": "Renders label in error color; inherited from FormControl" },
+      { "name": "disabled", "type": "boolean", "default": "false", "note": "Renders label in disabled color; inherited from FormControl" },
+      { "name": "required", "type": "boolean", "default": "false", "note": "Appends required asterisk to the label text" },
+      { "name": "focused", "type": "boolean", "default": "false", "note": "Applies focused color; automatically set when parent input is focused" }
+    ],
+    "examples": [
+      "<FormLabel>Preferred contact method</FormLabel>",
+      "<FormControl component=\"fieldset\">\n  <FormLabel component=\"legend\">Subscription plan</FormLabel>\n  <RadioGroup>\n    <FormControlLabel value=\"free\" control={<Radio />} label=\"Free\" />\n    <FormControlLabel value=\"pro\" control={<Radio />} label=\"Pro\" />\n  </RadioGroup>\n</FormControl>",
+      "<FormControl error>\n  <FormLabel component=\"legend\">Select at least one</FormLabel>\n  <FormGroup>\n    <FormControlLabel control={<Checkbox />} label=\"Option A\" />\n  </FormGroup>\n  <FormHelperText>This field is required.</FormHelperText>\n</FormControl>"
+    ],
+    "relatedComponents": ["InputLabel", "FormControl", "FormGroup", "FormControlLabel", "RadioGroup", "FormHelperText"]
+  },
+  {
+    "name": "InputLabel",
+    "category": "inputs",
+    "description": "A floating animated label for Input, OutlinedInput, and FilledInput components. It shrinks and moves above the input on focus or when a value is present, and coordinates with FormControl for error/disabled/required states.",
+    "whenToUse": "Use when building a custom input field with a floating label using Input, OutlinedInput, or FilledInput directly (instead of TextField). Always pair with a FormControl and pass a matching htmlFor/id to ensure accessibility.",
+    "neverUseFor": "Do not use InputLabel as a static label above a field — use FormLabel for that. Do not use it without a corresponding Input component, as the shrink animation requires coordination with the input's state.",
+    "variants": ["standard", "outlined", "filled"],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      { "name": "htmlFor", "type": "string", "note": "Required for accessibility — must match the id of the associated input element" },
+      { "name": "shrink", "type": "boolean", "note": "Forces the label into shrunk (above) position; auto-managed when inside FormControl" },
+      { "name": "variant", "type": "string", "options": ["standard", "outlined", "filled"], "default": "outlined", "note": "Must match the variant of the paired input for correct positioning" },
+      { "name": "required", "type": "boolean", "default": "false", "note": "Appends asterisk to label; inherited from FormControl" },
+      { "name": "error", "type": "boolean", "default": "false", "note": "Renders label in error color; inherited from FormControl" },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium", "note": "Adjusts label size to match input size" }
+    ],
+    "examples": [
+      "<FormControl variant=\"outlined\">\n  <InputLabel htmlFor=\"email\">Email address</InputLabel>\n  <OutlinedInput id=\"email\" label=\"Email address\" />\n</FormControl>",
+      "<FormControl variant=\"filled\">\n  <InputLabel htmlFor=\"name\">Full name</InputLabel>\n  <FilledInput id=\"name\" />\n</FormControl>",
+      "<FormControl error variant=\"outlined\">\n  <InputLabel htmlFor=\"pass\">Password</InputLabel>\n  <OutlinedInput id=\"pass\" type=\"password\" label=\"Password\" />\n  <FormHelperText>Password must be at least 8 characters.</FormHelperText>\n</FormControl>",
+      "<FormControl variant=\"outlined\" size=\"small\" required>\n  <InputLabel htmlFor=\"code\" shrink>Promo code</InputLabel>\n  <OutlinedInput id=\"code\" label=\"Promo code\" notched />\n</FormControl>"
+    ],
+    "relatedComponents": ["FormControl", "Input", "OutlinedInput", "FilledInput", "FormHelperText", "TextField"]
+  },
+  {
+    "name": "InputAdornment",
+    "category": "inputs",
+    "description": "Renders prefix or suffix content inside an input field — such as icons, currency symbols, or action buttons. Placed in the startAdornment or endAdornment prop of an Input, OutlinedInput, or FilledInput.",
+    "whenToUse": "Use to add visual context to an input: a dollar sign prefix, a search icon, a unit label suffix, or a clear/toggle button inside the field boundary. Prefer InputAdornment over absolute-positioned elements so padding adjusts automatically.",
+    "neverUseFor": "Do not use InputAdornment to add labels or help text outside the input — use InputLabel and FormHelperText for those. Avoid placing complex interactive components like full dropdowns as adornments.",
+    "variants": ["standard", "outlined", "filled"],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "position", "type": "string", "options": ["start", "end"], "note": "Required. Determines padding side the adornment occupies" },
+      { "name": "component", "type": "elementType", "default": "div", "note": "Change to 'p' when adornment is plain text to keep correct semantics" },
+      { "name": "disablePointerEvents", "type": "boolean", "default": "false", "note": "Set true for decorative (non-clickable) adornments so the input still focuses on click" },
+      { "name": "variant", "type": "string", "options": ["standard", "outlined", "filled"], "note": "Inherited from FormControl; controls adornment margin adjustments" }
+    ],
+    "examples": [
+      "<OutlinedInput\n  startAdornment={<InputAdornment position=\"start\">$</InputAdornment>}\n  label=\"Amount\"\n/>",
+      "<OutlinedInput\n  endAdornment={\n    <InputAdornment position=\"end\">\n      <IconButton onClick={handleToggle}>\n        {showPassword ? <VisibilityOff /> : <Visibility />}\n      </IconButton>\n    </InputAdornment>\n  }\n  type={showPassword ? 'text' : 'password'}\n  label=\"Password\"\n/>",
+      "<OutlinedInput\n  startAdornment={\n    <InputAdornment position=\"start\" disablePointerEvents>\n      <SearchIcon />\n    </InputAdornment>\n  }\n  placeholder=\"Search...\"\n/>",
+      "<OutlinedInput\n  endAdornment={<InputAdornment position=\"end\">kg</InputAdornment>}\n  label=\"Weight\"\n  type=\"number\"\n/>"
+    ],
+    "relatedComponents": ["Input", "OutlinedInput", "FilledInput", "FormControl", "TextField", "IconButton"]
+  },
+  {
+    "name": "NativeSelect",
+    "category": "inputs",
+    "description": "A select control that renders the browser's native <select> element, styled to match the MUI theme. Lighter than the MUI Select component and better suited for mobile or simple use cases.",
+    "whenToUse": "Use when you need maximum mobile compatibility and don't require custom option rendering, search, or multiple selections with chips. Prefer NativeSelect over Select when the option list is static and you want minimal JavaScript overhead.",
+    "neverUseFor": "Do not use NativeSelect when options need custom rendering (icons, subtitles, grouping with headers). Avoid it for multi-select with chip display — use Select with multiple prop instead.",
+    "variants": ["standard", "outlined", "filled"],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["standard", "outlined", "filled"], "default": "standard", "note": "Controls the visual style of the select input" },
+      { "name": "disabled", "type": "boolean", "default": "false", "note": "Disables the native select element" },
+      { "name": "inputProps", "type": "object", "note": "Props spread onto the underlying <select> element, e.g. { id: 'my-select', 'aria-label': 'Age' }" },
+      { "name": "onChange", "type": "function", "note": "Callback fired when selected value changes; receives the native change event" },
+      { "name": "value", "type": "any", "note": "Controlled value; use with onChange for controlled component pattern" },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium", "note": "Adjusts input height" }
+    ],
+    "examples": [
+      "<NativeSelect defaultValue=\"\">\n  <option value=\"\" disabled>Select country</option>\n  <option value=\"us\">United States</option>\n  <option value=\"ca\">Canada</option>\n  <option value=\"mx\">Mexico</option>\n</NativeSelect>",
+      "<FormControl variant=\"outlined\" fullWidth>\n  <InputLabel htmlFor=\"age-native\">Age</InputLabel>\n  <NativeSelect\n    inputProps={{ id: 'age-native' }}\n    variant=\"outlined\"\n    defaultValue={30}\n  >\n    <option value={20}>Twenty</option>\n    <option value={30}>Thirty</option>\n    <option value={40}>Forty</option>\n  </NativeSelect>\n</FormControl>",
+      "<FormControl error>\n  <InputLabel>Role</InputLabel>\n  <NativeSelect defaultValue=\"\">\n    <option value=\"\">Select a role</option>\n    <option value=\"admin\">Admin</option>\n    <option value=\"user\">User</option>\n  </NativeSelect>\n  <FormHelperText>Please select a role.</FormHelperText>\n</FormControl>",
+      "<FormControl variant=\"filled\" size=\"small\" disabled>\n  <InputLabel>Region</InputLabel>\n  <NativeSelect variant=\"filled\" disabled defaultValue=\"eu\">\n    <option value=\"eu\">Europe</option>\n    <option value=\"us\">Americas</option>\n  </NativeSelect>\n</FormControl>"
+    ],
+    "relatedComponents": ["Select", "FormControl", "InputLabel", "FormHelperText", "MenuItem"]
+  }
+]

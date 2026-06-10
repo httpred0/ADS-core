@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════════
+   Radio
+   Figma node: 6558-39273
+   ═══════════════════════════════════════════════════
+
+   Structure (mirrors Checkbox exactly):
+     .ui-radio               — root wrapper (inline-flex)
+     .ui-radio__ripple       — touch target + hover/focus bg (50% radius circle)
+       input.ui-radio__input — native input (absolute, opacity:0)
+       .ui-radio__circle     — visual circle: outer ring + ::before inner dot
+
+   Sizes (total touch target = icon + 2×padding):
+     small:  20px icon + 9px pad → 38px
+     medium: 24px icon + 9px pad → 42px
+     large:  28px icon + 9px pad → 46px
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Root wrapper ─── */
+
+.ui-radio {
+  display: inline-flex;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.ui-radio--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Ripple / touch-target area ─────────────────────
+   Same as Checkbox — circular hover bg.
+──────────────────────────────────────────────────── */
+
+.ui-radio__ripple {
+  align-items: center;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  padding: var(--radio-padding);
+  position: relative;
+  transition: background-color var(--motion-duration-slow, 300ms) var(--motion-ease-hover, ease);
+}
+
+/* ─── Hidden native input ─────────────────────────────
+   Covers the entire ripple area for full click/tap area.
+──────────────────────────────────────────────────── */
+
+.ui-radio__input {
+  cursor: inherit;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+/* ─── Outer ring circle ──────────────────────────────
+   ::before = inner filled dot (hidden when unchecked,
+   scaled in when checked via transform).
+──────────────────────────────────────────────────── */
+
+.ui-radio__circle {
+  border: 2px solid var(--radio-color);
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  height: var(--radio-icon-size);
+  pointer-events: none;
+  position: relative;
+  transition: border-color var(--motion-duration-slow, 300ms) var(--motion-ease-hover, ease);
+  width: var(--radio-icon-size);
+}
+
+/* Inner dot — always present in DOM, scaled to 0 when unchecked */
+.ui-radio__circle::before {
+  background: var(--radio-color);
+  border-radius: 50%;
+  content: '';
+  height: var(--radio-dot-size);
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition:
+    transform 150ms cubic-bezier(0.4, 0, 1, 1),
+    background-color var(--motion-duration-slow, 300ms) var(--motion-ease-hover, ease);
+  width: var(--radio-dot-size);
+}
+
+/* ─── Checked state ─── */
+
+.ui-radio__input:checked ~ .ui-radio__circle::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ─── Hover ─── */
+
+.ui-radio:not(.ui-radio--disabled):hover .ui-radio__ripple {
+  background-color: var(--radio-hover-bg);
+}
+
+/* ─── Focus visible ─── */
+
+.ui-radio:has(.ui-radio__input:focus-visible) .ui-radio__ripple {
+  background-color: var(--radio-hover-bg);
+  box-shadow: 0 0 0 4px var(--radio-hover-bg);
+}
+
+/* ─── Disabled ─── */
+
+.ui-radio--disabled .ui-radio__circle {
+  border-color: var(--color-text-disabled, rgba(0, 0, 0, 0.38));
+}
+
+.ui-radio--disabled .ui-radio__circle::before {
+  background: var(--color-text-disabled, rgba(0, 0, 0, 0.38));
+}
+
+/* ─── Sizes ───────────────────────────────────────────
+   All sizes use 9px padding. Icon scales:
+     small:  20px icon → 38px touch target
+     medium: 24px icon → 42px touch target
+     large:  28px icon → 46px touch target
+   Dot is ~50% of icon diameter.
+──────────────────────────────────────────────────── */
+
+.ui-radio--small {
+  --radio-icon-size: 20px;
+  --radio-dot-size:  10px;
+  --radio-padding:    9px;
+}
+
+.ui-radio--medium {
+  --radio-icon-size: 24px;
+  --radio-dot-size:  12px;
+  --radio-padding:    9px;
+}
+
+.ui-radio--large {
+  --radio-icon-size: 28px;
+  --radio-dot-size:  14px;
+  --radio-padding:    9px;
+}
+
+/* ─── Colors ──────────────────────────────────────────
+   Each class sets:
+     --radio-color     → ring border and inner dot fill
+     --radio-hover-bg  → ripple background on hover/focus
+   Matches the same color tokens as Checkbox.
+──────────────────────────────────────────────────── */
+
+.ui-radio--default {
+  --radio-color:    var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  --radio-hover-bg: rgba(0, 0, 0, 0.04);
+}
+
+.ui-radio--primary {
+  --radio-color:    var(--color-primary-main, #1976d2);
+  --radio-hover-bg: var(--color-primary-hover, rgba(25, 118, 210, 0.04));
+}
+
+.ui-radio--secondary {
+  --radio-color:    var(--color-secondary-main, #9c27b0);
+  --radio-hover-bg: var(--color-secondary-hover, rgba(156, 39, 176, 0.04));
+}
+
+.ui-radio--error {
+  --radio-color:    var(--color-error-main, #d32f2f);
+  --radio-hover-bg: var(--color-error-hover, rgba(211, 47, 47, 0.04));
+}
+
+.ui-radio--success {
+  --radio-color:    var(--color-success-main, #2e7d32);
+  --radio-hover-bg: var(--color-success-hover, rgba(46, 125, 50, 0.04));
+}
+
+.ui-radio--warning {
+  --radio-color:    var(--color-warning-main, #ed6c02);
+  --radio-hover-bg: var(--color-warning-hover, rgba(237, 108, 2, 0.04));
+}
+
+.ui-radio--info {
+  --radio-color:    var(--color-info-main, #0288d1);
+  --radio-hover-bg: var(--color-info-hover, rgba(2, 136, 209, 0.04));
+}
+
+/* ─── Preview states (explorer only) ─── */
+
+.ui-radio--preview-hovered .ui-radio__ripple {
+  background-color: var(--radio-hover-bg);
+}
+
+.ui-radio--preview-focused .ui-radio__ripple {
+  background-color: var(--radio-hover-bg);
+  box-shadow: 0 0 0 4px var(--radio-hover-bg);
+}
+
+.ui-radio--preview-pressed .ui-radio__ripple {
+  background-color: var(--radio-hover-bg);
+  opacity: 0.8;
+}

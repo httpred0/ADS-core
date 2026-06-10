@@ -1,0 +1,274 @@
+/* ═══════════════════════════════════════════════════
+   Select
+   Figma node: 6570-41424
+   ═══════════════════════════════════════════════════
+
+   Select shares the full Autocomplete CSS.
+   The root element carries BOTH .ui-autocomplete and
+   .ui-select, so every Autocomplete rule applies.
+
+   This file only adds the deltas:
+   • cursor: pointer  (not text)
+   • reduced right padding (arrow only, not clear+arrow)
+   • value <div> is non-editable
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Pointer cursor — field is a button, not editable ─── */
+
+.ui-select .ui-autocomplete__field {
+  cursor: pointer;
+  /* Only arrow button: 9px gap + 28px btn = 37px → 40px */
+  padding-right: 40px;
+}
+
+.ui-select.ui-autocomplete--small .ui-autocomplete__field {
+  padding-right: 34px;
+}
+
+.ui-select.ui-autocomplete--disabled .ui-autocomplete__field {
+  cursor: not-allowed;
+}
+
+/* ─── Value display ────────────────────────────────────────
+   The <div class="ui-autocomplete__input ui-select__value">
+   gets ALL its font/color/size from .ui-autocomplete__input
+   in Autocomplete.tokens.css — same as Autocomplete's
+   "Option 1" text input.  We only add non-editable styles.
+─────────────────────────────────────────────────────────── */
+
+.ui-select__value {
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Placeholder ─── */
+
+.ui-select__placeholder {
+  color: var(--select-placeholder-fg, rgba(0, 0, 0, 0.38));
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════════════════════
+   FILLED variant
+   ═══════════════════════════════════════════════════ */
+
+/* Field: tinted fill + bottom underline via inset box-shadow */
+.ui-select--filled .ui-autocomplete__field {
+  background-color: rgba(0, 0, 0, 0.06);
+  border-radius: 4px 4px 0 0;
+  /* top padding = 24px  (label 12px + gap) pushing value below label space  */
+  padding: 24px 40px 8px 12px;
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.42);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ui-select--filled.ui-autocomplete--small .ui-autocomplete__field {
+  padding: 20px 34px 4px 12px;
+}
+
+/* Hover */
+.ui-select--filled:not(.ui-autocomplete--open):not(.ui-autocomplete--disabled)
+  .ui-autocomplete__field:hover {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+/* Open — 2 px primary underline */
+.ui-select--filled.ui-autocomplete--open .ui-autocomplete__field {
+  box-shadow: inset 0 -2px 0 0 #1976d2;
+}
+
+/* Error */
+.ui-select--filled.ui-autocomplete--error .ui-autocomplete__field {
+  box-shadow: inset 0 -2px 0 0 #d32f2f;
+}
+
+/* Disabled */
+.ui-select--filled.ui-autocomplete--disabled .ui-autocomplete__field {
+  background-color: rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.38);
+}
+
+/* Hide the outlined notch fieldset */
+.ui-select--filled .ui-autocomplete__fieldset {
+  display: none;
+}
+
+/* ── Floating label — filled ── */
+
+.ui-select--filled .ui-autocomplete__label {
+  left: 12px;
+  transform: translate(0, 16px) scale(1);
+}
+
+.ui-select--filled.ui-autocomplete--small .ui-autocomplete__label {
+  transform: translate(0, 13px) scale(1);
+}
+
+/* Label floats to top of fill area (no notch background needed) */
+.ui-select--filled.ui-autocomplete--open .ui-autocomplete__label,
+.ui-select--filled.ui-autocomplete--has-value .ui-autocomplete__label {
+  transform: translate(0, 7px) scale(0.75);
+  background-color: transparent;
+  padding: 0;
+}
+
+.ui-select--filled.ui-autocomplete--open .ui-autocomplete__label {
+  color: var(--color-primary-main, #1976d2);
+}
+
+.ui-select--filled.ui-autocomplete--error .ui-autocomplete__label {
+  color: var(--color-error-main, #d32f2f);
+}
+
+.ui-select--filled.ui-autocomplete--disabled .ui-autocomplete__label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* With start adornment: shift resting label right */
+.ui-select--filled.ui-autocomplete--has-start-adornment .ui-autocomplete__label {
+  left: 40px; /* 12px adornment-left + 20px icon + 8px gap */
+}
+
+.ui-select--filled.ui-autocomplete--has-start-adornment.ui-autocomplete--open .ui-autocomplete__label,
+.ui-select--filled.ui-autocomplete--has-start-adornment.ui-autocomplete--has-value .ui-autocomplete__label {
+  left: 12px;
+}
+
+/* Start adornment vertical alignment for filled active */
+.ui-select--filled.ui-autocomplete--has-value:not(.ui-autocomplete--small) .ui-autocomplete__start-adornment,
+.ui-select--filled.ui-autocomplete--open:not(.ui-autocomplete--small) .ui-autocomplete__start-adornment {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+/* ── Input area — filled ── */
+
+/* Active: value lives in the lower portion (padding handles it on the field) */
+.ui-select--filled .ui-autocomplete__input-area {
+  padding: 0;
+  align-self: flex-end;
+}
+
+/* Resting (no value, closed): center placeholder in field */
+.ui-select--filled:not(.ui-autocomplete--open):not(.ui-autocomplete--has-value)
+  .ui-autocomplete__input-area {
+  align-self: center;
+}
+
+/* ═══════════════════════════════════════════════════
+   STANDARD variant
+   ═══════════════════════════════════════════════════ */
+
+/* Field: no background, bottom border only */
+.ui-select--standard .ui-autocomplete__field {
+  border-radius: 0;
+  padding: 20px 40px 4px 0;
+  min-height: 48px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+  transition: border-bottom-color 0.15s ease;
+}
+
+.ui-select--standard.ui-autocomplete--small .ui-autocomplete__field {
+  padding: 16px 34px 4px 0;
+}
+
+/* Hover */
+.ui-select--standard:not(.ui-autocomplete--open):not(.ui-autocomplete--disabled)
+  .ui-autocomplete__field:hover {
+  border-bottom-color: rgba(0, 0, 0, 0.87);
+}
+
+/* Open — 2 px primary underline */
+.ui-select--standard.ui-autocomplete--open .ui-autocomplete__field {
+  border-bottom: 2px solid #1976d2;
+  margin-bottom: -1px; /* prevent 1 → 2 px layout shift */
+}
+
+/* Error */
+.ui-select--standard.ui-autocomplete--error .ui-autocomplete__field {
+  border-bottom: 2px solid #d32f2f;
+  margin-bottom: -1px;
+}
+
+/* Disabled */
+.ui-select--standard.ui-autocomplete--disabled .ui-autocomplete__field {
+  border-bottom-style: dotted;
+}
+
+/* Hide the outlined notch fieldset */
+.ui-select--standard .ui-autocomplete__fieldset {
+  display: none;
+}
+
+/* ── Floating label — standard ── */
+
+.ui-select--standard .ui-autocomplete__label {
+  left: 0;
+  transform: translate(0, 20px) scale(1);
+}
+
+.ui-select--standard.ui-autocomplete--small .ui-autocomplete__label {
+  transform: translate(0, 16px) scale(1);
+}
+
+/* Label floats to very top */
+.ui-select--standard.ui-autocomplete--open .ui-autocomplete__label,
+.ui-select--standard.ui-autocomplete--has-value .ui-autocomplete__label {
+  transform: translate(0, 0) scale(0.75);
+  background-color: transparent;
+  padding: 0;
+}
+
+.ui-select--standard.ui-autocomplete--open .ui-autocomplete__label {
+  color: var(--color-primary-main, #1976d2);
+}
+
+.ui-select--standard.ui-autocomplete--error .ui-autocomplete__label {
+  color: var(--color-error-main, #d32f2f);
+}
+
+.ui-select--standard.ui-autocomplete--disabled .ui-autocomplete__label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* With start adornment */
+.ui-select--standard.ui-autocomplete--has-start-adornment .ui-autocomplete__label {
+  left: 28px; /* 0px pad + 20px icon + 8px gap */
+}
+
+.ui-select--standard.ui-autocomplete--has-start-adornment.ui-autocomplete--open .ui-autocomplete__label,
+.ui-select--standard.ui-autocomplete--has-start-adornment.ui-autocomplete--has-value .ui-autocomplete__label {
+  left: 0;
+}
+
+/* Start adornment: no left padding for standard (field starts at 0) */
+.ui-select--standard.ui-autocomplete--has-start-adornment .ui-autocomplete__field {
+  padding-left: 0;
+}
+
+.ui-select--standard .ui-autocomplete__start-adornment {
+  padding-left: 0;
+}
+
+/* Vertical alignment for standard active */
+.ui-select--standard.ui-autocomplete--has-value:not(.ui-autocomplete--small) .ui-autocomplete__start-adornment,
+.ui-select--standard.ui-autocomplete--open:not(.ui-autocomplete--small) .ui-autocomplete__start-adornment {
+  padding-top: 20px;
+  padding-bottom: 4px;
+}
+
+/* ── Input area — standard ── */
+
+.ui-select--standard .ui-autocomplete__input-area {
+  padding: 0;
+  align-self: flex-end;
+}
+
+/* Resting: center placeholder */
+.ui-select--standard:not(.ui-autocomplete--open):not(.ui-autocomplete--has-value)
+  .ui-autocomplete__input-area {
+  align-self: center;
+}

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true
+  },
+  "include": [
+    "packages/ui-next/src/index.ts",
+    "packages/ui-next/src/meta.types.ts",
+    "packages/ui-next/src/mui.generated-meta.ts",
+    "packages/ui-next/src/patterns/**/*.ts"
+  ]
+}

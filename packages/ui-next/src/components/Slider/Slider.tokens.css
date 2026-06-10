@@ -1,0 +1,203 @@
+/* ─── Slider tokens ──────────────────────────────────────────────────────── */
+:root {
+  --slider-thumb-size-small:      12px;
+  --slider-thumb-size-medium:     20px;
+  --slider-rail-height-small:     2px;
+  --slider-rail-height-medium:    4px;
+  --slider-track-height-small:    2px;
+  --slider-track-height-medium:   6px;  /* slightly taller than rail — MUI raised-track look */
+  --slider-mark-size:             2px;
+  --slider-disabled-color:        rgba(0, 0, 0, 0.26);
+  --slider-hover-ring-size:       14px;
+  --slider-hover-ring-primary:    rgba(25, 118, 210, 0.16);
+  --slider-hover-ring-secondary:  rgba(156, 39, 176, 0.16);
+  --slider-tooltip-bg:            var(--color-grey-600, #757575);
+}
+
+/* ─── Wrapper ─────────────────────────────────────────────────────────────── */
+.ui-slider {
+  position: relative;
+  width: 100%;
+  height: 44px;           /* MUI default touch-target */
+  cursor: pointer;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.ui-slider--small {
+  height: 32px;
+}
+
+.ui-slider--disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ─── Rail ────────────────────────────────────────────────────────────────── */
+.ui-slider__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: var(--slider-rail-height-medium);
+  border-radius: 100px;
+  background-color: var(--color-primary-main, #1976d2);
+  opacity: 0.38;
+}
+
+.ui-slider--small .ui-slider__rail {
+  height: var(--slider-rail-height-small);
+}
+
+.ui-slider--secondary .ui-slider__rail {
+  background-color: var(--color-secondary-main, #9c27b0);
+}
+
+.ui-slider--disabled .ui-slider__rail {
+  background-color: var(--slider-disabled-color);
+  opacity: 1;
+}
+
+/* ─── Track ───────────────────────────────────────────────────────────────── */
+.ui-slider__track {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: var(--slider-track-height-medium);
+  border-radius: 100px;
+  background-color: var(--color-primary-main, #1976d2);
+}
+
+.ui-slider--small .ui-slider__track {
+  height: var(--slider-track-height-small);
+}
+
+.ui-slider--secondary .ui-slider__track {
+  background-color: var(--color-secondary-main, #9c27b0);
+}
+
+.ui-slider--disabled .ui-slider__track {
+  background-color: var(--slider-disabled-color);
+}
+
+/* ─── Thumb ───────────────────────────────────────────────────────────────── */
+.ui-slider__thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--slider-thumb-size-medium);
+  height: var(--slider-thumb-size-medium);
+  border-radius: 50%;
+  background-color: var(--color-primary-main, #1976d2);
+  box-shadow: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.ui-slider--small .ui-slider__thumb {
+  width: var(--slider-thumb-size-small);
+  height: var(--slider-thumb-size-small);
+}
+
+.ui-slider--secondary .ui-slider__thumb {
+  background-color: var(--color-secondary-main, #9c27b0);
+}
+
+.ui-slider--disabled .ui-slider__thumb {
+  background-color: var(--slider-disabled-color);
+}
+
+/* hover ripple ring */
+.ui-slider--hovered .ui-slider__thumb {
+  box-shadow: 0 0 0 var(--slider-hover-ring-size) var(--slider-hover-ring-primary);
+}
+
+.ui-slider--secondary.ui-slider--hovered .ui-slider__thumb {
+  box-shadow: 0 0 0 var(--slider-hover-ring-size) var(--slider-hover-ring-secondary);
+}
+
+/* ─── Marks ───────────────────────────────────────────────────────────────── */
+.ui-slider__mark {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--slider-mark-size);
+  height: var(--slider-mark-size);
+  border-radius: 50%;
+  background-color: var(--color-primary-main, #1976d2);
+  flex-shrink: 0;
+}
+
+/* marks inside the active track → white overlay (Figma white rec, opacity 0.8) */
+.ui-slider__mark--in-track {
+  background-color: white;
+  opacity: 0.8;
+}
+
+.ui-slider--secondary .ui-slider__mark {
+  background-color: var(--color-secondary-main, #9c27b0);
+}
+
+.ui-slider--secondary .ui-slider__mark--in-track {
+  background-color: white;
+}
+
+.ui-slider--disabled .ui-slider__mark {
+  background-color: var(--slider-disabled-color);
+  opacity: 1;
+}
+
+.ui-slider--disabled .ui-slider__mark--in-track {
+  background-color: var(--slider-disabled-color);
+  opacity: 1;
+}
+
+/* ─── Tooltip / Value label ───────────────────────────────────────────────── */
+.ui-slider__tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.ui-slider__tooltip-bubble {
+  background-color: var(--slider-tooltip-bg);
+  color: white;
+  font-family: var(--font-family, 'Roboto', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.57;
+  letter-spacing: 0.1px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ui-slider__tooltip-arrow {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--slider-tooltip-bg);
+}
+
+/* ─── Values row ──────────────────────────────────────────────────────────── */
+.ui-slider__values {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.ui-slider__value-label {
+  font-family: var(--font-family, 'Roboto', sans-serif);
+  font-size: 0.875rem;        /* body2 */
+  line-height: 1.43;
+  letter-spacing: 0.17px;
+  color: rgba(0, 0, 0, 0.6);
+}

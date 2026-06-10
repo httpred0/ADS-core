@@ -1,0 +1,495 @@
+[
+  {
+    "name": "Accordion",
+    "category": "surfaces",
+    "description": "A collapsible panel that reveals or hides content when toggled. Renders a vertically stacked expandable section composed of a summary header and a details body.",
+    "whenToUse": "Use when presenting multiple sections of related content where only one (or a few) should be visible at a time, such as FAQs, settings panels, or grouped form sections. Prefer over Tabs when the user benefits from seeing section labels while content is collapsed.",
+    "neverUseFor": "Do not use for primary page navigation or as a replacement for Tabs when content sections need to be compared side by side. Avoid for single-section content where a plain Card or Paper would be clearer.",
+    "variants": ["elevation", "outlined"],
+    "states": ["expanded", "collapsed", "disabled"],
+    "keyProps": [
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "default": "undefined",
+        "note": "Controls expanded state in controlled mode. Omit for uncontrolled."
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "boolean",
+        "default": "false",
+        "note": "Initial expanded state in uncontrolled mode."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Disables interaction and applies disabled styling to the entire accordion."
+      },
+      {
+        "name": "onChange",
+        "type": "(event, expanded: boolean) => void",
+        "note": "Callback fired when the accordion is expanded or collapsed."
+      },
+      {
+        "name": "disableGutters",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the margin between accordions when true, useful for flush accordion groups."
+      },
+      {
+        "name": "square",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the rounded corners for a flush, edge-to-edge appearance."
+      }
+    ],
+    "examples": [
+      "<Accordion>\n  <AccordionSummary expandIcon={<ExpandMoreIcon />}>\n    <Typography>Section Title</Typography>\n  </AccordionSummary>\n  <AccordionDetails>\n    <Typography>Section content goes here.</Typography>\n  </AccordionDetails>\n</Accordion>",
+      "<Accordion defaultExpanded>\n  <AccordionSummary expandIcon={<ExpandMoreIcon />}>\n    <Typography>Pre-expanded Section</Typography>\n  </AccordionSummary>\n  <AccordionDetails>\n    <Typography>This section is open by default.</Typography>\n  </AccordionDetails>\n</Accordion>",
+      "<Accordion disabled>\n  <AccordionSummary expandIcon={<ExpandMoreIcon />}>\n    <Typography>Disabled Section</Typography>\n  </AccordionSummary>\n  <AccordionDetails>\n    <Typography>Cannot be toggled.</Typography>\n  </AccordionDetails>\n</Accordion>",
+      "<Accordion expanded={expanded} onChange={(e, val) => setExpanded(val)}>\n  <AccordionSummary expandIcon={<ExpandMoreIcon />}>\n    <Typography>Controlled Accordion</Typography>\n  </AccordionSummary>\n  <AccordionDetails>\n    <Typography>Controlled by parent state.</Typography>\n  </AccordionDetails>\n  <AccordionActions>\n    <Button onClick={() => setExpanded(false)}>Close</Button>\n  </AccordionActions>\n</Accordion>"
+    ],
+    "relatedComponents": ["AccordionSummary", "AccordionDetails", "AccordionActions", "Paper", "Card"]
+  },
+  {
+    "name": "AccordionSummary",
+    "category": "surfaces",
+    "description": "The clickable header row of an Accordion that toggles its expanded/collapsed state. Renders a button-like row that displays the title and an optional expand icon.",
+    "whenToUse": "Always use as the direct child of Accordion to provide the toggle trigger and visible label. Supply an expandIcon prop (typically ExpandMoreIcon) to give users a clear affordance for the expand action.",
+    "neverUseFor": "Do not use outside of an Accordion context. Do not place primary action buttons inside AccordionSummary — use AccordionActions for that.",
+    "variants": [],
+    "states": ["expanded", "collapsed", "disabled", "focused"],
+    "keyProps": [
+      {
+        "name": "expandIcon",
+        "type": "ReactNode",
+        "note": "Icon rendered at the end of the summary row; rotates 180° when expanded. Typically ExpandMoreIcon."
+      },
+      {
+        "name": "aria-controls",
+        "type": "string",
+        "note": "Required for accessibility — should reference the id of the AccordionDetails panel."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "note": "The id of the summary element, referenced by aria-labelledby on the details panel."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "MUI system prop for inline style overrides."
+      }
+    ],
+    "examples": [
+      "<AccordionSummary expandIcon={<ExpandMoreIcon />} id=\"panel1-header\" aria-controls=\"panel1-content\">\n  <Typography>FAQ Question</Typography>\n</AccordionSummary>",
+      "<AccordionSummary expandIcon={<ExpandMoreIcon />}>\n  <Typography variant=\"subtitle1\" fontWeight={600}>Advanced Settings</Typography>\n  <Typography variant=\"body2\" color=\"text.secondary\" sx={{ ml: 2 }}>Customize behavior</Typography>\n</AccordionSummary>"
+    ],
+    "relatedComponents": ["Accordion", "AccordionDetails", "AccordionActions", "ExpandMoreIcon"]
+  },
+  {
+    "name": "AccordionDetails",
+    "category": "surfaces",
+    "description": "The content body of an Accordion, revealed when the accordion is expanded. Renders a padded container div that holds any arbitrary content.",
+    "whenToUse": "Use as the sibling of AccordionSummary inside an Accordion to contain the expandable content. Place form fields, text, lists, or any other content here.",
+    "neverUseFor": "Do not use for action buttons like Save or Cancel — use AccordionActions for those. Do not nest another full Accordion layout pattern inside without careful UX consideration.",
+    "variants": [],
+    "states": ["visible", "hidden"],
+    "keyProps": [
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "Use to override padding or layout of the details container."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "note": "Any content to display inside the expanded accordion body."
+      }
+    ],
+    "examples": [
+      "<AccordionDetails>\n  <Typography>This is the expanded content of the accordion panel.</Typography>\n</AccordionDetails>",
+      "<AccordionDetails sx={{ p: 0 }}>\n  <List dense>\n    <ListItem><ListItemText primary=\"Item one\" /></ListItem>\n    <ListItem><ListItemText primary=\"Item two\" /></ListItem>\n  </List>\n</AccordionDetails>"
+    ],
+    "relatedComponents": ["Accordion", "AccordionSummary", "AccordionActions"]
+  },
+  {
+    "name": "AccordionActions",
+    "category": "surfaces",
+    "description": "A horizontal action row rendered at the bottom of an Accordion, typically containing confirm/cancel buttons. Applies right-aligned flex layout with consistent spacing.",
+    "whenToUse": "Use when an accordion panel contains a form or destructive action that needs explicit confirmation buttons (e.g., Save, Cancel, Delete). Place after AccordionDetails inside the Accordion.",
+    "neverUseFor": "Do not use for navigation links — use a List or Menu instead. Do not replicate the expand toggle here; that belongs in AccordionSummary.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      {
+        "name": "disableSpacing",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the default spacing between action buttons when true."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "Override layout or padding of the actions row."
+      }
+    ],
+    "examples": [
+      "<AccordionActions>\n  <Button>Cancel</Button>\n  <Button variant=\"contained\">Save</Button>\n</AccordionActions>",
+      "<AccordionActions disableSpacing>\n  <Button size=\"small\" color=\"error\">Delete</Button>\n  <Button size=\"small\">Keep</Button>\n</AccordionActions>"
+    ],
+    "relatedComponents": ["Accordion", "AccordionSummary", "AccordionDetails", "Button"]
+  },
+  {
+    "name": "Card",
+    "category": "surfaces",
+    "description": "A contained surface that groups related content and actions about a single subject. Renders an elevated or outlined rectangular container, optionally clickable.",
+    "whenToUse": "Use to display a discrete unit of information (a product, a user profile, a post preview) that may include a title, media, body text, and actions. Prefer over Paper when the content has a defined header-body-actions structure.",
+    "neverUseFor": "Do not use as a page layout wrapper — use Box or Container instead. Avoid using a Card for inline form fields that belong within a larger form layout.",
+    "variants": ["elevation", "outlined"],
+    "states": ["enabled", "disabled", "hover", "focused"],
+    "keyProps": [
+      {
+        "name": "variant",
+        "type": "string",
+        "options": ["elevation", "outlined"],
+        "default": "elevation",
+        "note": "Controls whether the card uses a drop shadow or a border to define its boundary."
+      },
+      {
+        "name": "elevation",
+        "type": "number",
+        "options": [0, 1, 3, 8],
+        "default": 1,
+        "note": "Shadow depth when variant is elevation. Higher values appear more raised."
+      },
+      {
+        "name": "raised",
+        "type": "boolean",
+        "default": "false",
+        "note": "Shorthand to set elevation to 8 for a prominently raised card."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "System prop for width, border-radius, background, or other style overrides."
+      }
+    ],
+    "examples": [
+      "<Card>\n  <CardContent>\n    <Typography variant=\"h6\">Card Title</Typography>\n    <Typography variant=\"body2\" color=\"text.secondary\">Supporting description text.</Typography>\n  </CardContent>\n</Card>",
+      "<Card variant=\"outlined\">\n  <CardContent>\n    <Typography variant=\"h6\">Outlined Card</Typography>\n    <Typography variant=\"body2\">No shadow, border instead.</Typography>\n  </CardContent>\n  <CardActions>\n    <Button size=\"small\">Learn More</Button>\n  </CardActions>\n</Card>",
+      "<Card elevation={8}>\n  <CardMedia component=\"img\" height=\"140\" image=\"/photo.jpg\" alt=\"Photo\" />\n  <CardContent>\n    <Typography variant=\"h6\">Media Card</Typography>\n  </CardContent>\n</Card>",
+      "<Card sx={{ opacity: 0.5, pointerEvents: 'none' }}>\n  <CardContent>\n    <Typography>Disabled Card</Typography>\n  </CardContent>\n</Card>"
+    ],
+    "relatedComponents": ["CardContent", "CardHeader", "CardActions", "CardActionArea", "CardMedia", "Paper"]
+  },
+  {
+    "name": "CardContent",
+    "category": "surfaces",
+    "description": "The primary text body area of a Card. Renders a padded div container intended for Typography, descriptive text, or any body-level content.",
+    "whenToUse": "Use inside a Card to wrap the main textual or body content. Place between CardHeader (or CardMedia) and CardActions in the typical card layout order.",
+    "neverUseFor": "Do not use for action buttons — use CardActions. Do not use as the sole child when a CardHeader already provides title and subheader — avoid duplicating the heading.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "Override padding or typography within the content area."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "note": "Body content — typically Typography components, but may include lists, chips, or other inline elements."
+      }
+    ],
+    "examples": [
+      "<CardContent>\n  <Typography variant=\"h5\" gutterBottom>Headline</Typography>\n  <Typography variant=\"body2\" color=\"text.secondary\">\n    This is the descriptive body text for the card.\n  </Typography>\n</CardContent>",
+      "<CardContent sx={{ pt: 0 }}>\n  <Stack spacing={1}>\n    <Chip label=\"Tag\" size=\"small\" />\n    <Typography variant=\"body2\">Additional details here.</Typography>\n  </Stack>\n</CardContent>"
+    ],
+    "relatedComponents": ["Card", "CardHeader", "CardActions", "CardMedia", "Typography"]
+  },
+  {
+    "name": "CardHeader",
+    "category": "surfaces",
+    "description": "A structured header row for a Card that displays a title, optional subheader, avatar, and action slot. Renders a horizontal layout with avatar on the left and action on the right.",
+    "whenToUse": "Use when the card represents an entity (user, item, document) that needs a title, subtitle, and optional avatar or icon in a consistent header layout. Replaces manually building a header row with Box/Stack.",
+    "neverUseFor": "Do not use if the card only needs a plain text title inside the body — plain CardContent with Typography is simpler. Avoid placing interactive controls (Select, TextField) in the action slot.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "note": "Primary heading text of the card."
+      },
+      {
+        "name": "subheader",
+        "type": "ReactNode",
+        "note": "Secondary text rendered below the title, typically a date, category, or author."
+      },
+      {
+        "name": "avatar",
+        "type": "ReactNode",
+        "note": "Element rendered on the left side, typically an Avatar or Icon component."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "note": "Element rendered on the right side, typically an IconButton (e.g., MoreVertIcon)."
+      },
+      {
+        "name": "titleTypographyProps",
+        "type": "TypographyProps",
+        "note": "Props forwarded to the title Typography element for variant or color overrides."
+      }
+    ],
+    "examples": [
+      "<CardHeader\n  title=\"Card Title\"\n  subheader=\"September 14, 2024\"\n/>",
+      "<CardHeader\n  avatar={<Avatar>R</Avatar>}\n  action={<IconButton><MoreVertIcon /></IconButton>}\n  title=\"Shrimp and Chorizo Paella\"\n  subheader=\"September 14, 2024\"\n/>",
+      "<CardHeader\n  title=\"Report Summary\"\n  subheader=\"Auto-generated\"\n  titleTypographyProps={{ variant: 'h6' }}\n/>"
+    ],
+    "relatedComponents": ["Card", "CardContent", "CardActions", "Avatar", "IconButton"]
+  },
+  {
+    "name": "CardActions",
+    "category": "surfaces",
+    "description": "A horizontal action row at the bottom of a Card for buttons and links related to the card content. Renders a flex row with consistent padding and spacing between action elements.",
+    "whenToUse": "Use at the bottom of a Card to place primary and secondary action buttons (e.g., Share, Learn More, Buy). Keeps action spacing consistent across cards in a grid.",
+    "neverUseFor": "Do not use for navigation that moves between pages — use a Link or router navigation instead. Avoid placing form inputs like TextField inside CardActions.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      {
+        "name": "disableSpacing",
+        "type": "boolean",
+        "default": "false",
+        "note": "When true, removes the default 8px gap between action children."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "Override padding or alignment of the actions row."
+      }
+    ],
+    "examples": [
+      "<CardActions>\n  <Button size=\"small\">Share</Button>\n  <Button size=\"small\">Learn More</Button>\n</CardActions>",
+      "<CardActions sx={{ justifyContent: 'flex-end' }}>\n  <Button variant=\"outlined\" size=\"small\">Cancel</Button>\n  <Button variant=\"contained\" size=\"small\">Confirm</Button>\n</CardActions>"
+    ],
+    "relatedComponents": ["Card", "CardContent", "CardHeader", "Button", "IconButton"]
+  },
+  {
+    "name": "CardActionArea",
+    "category": "surfaces",
+    "description": "A wrapper that makes a region of a Card fully clickable with hover and ripple feedback. Renders a button element covering its children, suitable for navigating to a detail page.",
+    "whenToUse": "Use when the entire card (or a large portion of it — typically the media and content) should be a single click target, such as a product card linking to a detail page. Combine with CardActions outside it when you also need separate action buttons.",
+    "neverUseFor": "Do not nest interactive elements (Button, IconButton, Checkbox) inside CardActionArea — they create nested button accessibility issues. Do not use when only a small explicit button should be clickable.",
+    "variants": [],
+    "states": ["enabled", "disabled", "hover", "focused"],
+    "keyProps": [
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "note": "Click handler for the entire action area."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Disables click interaction and ripple on the action area."
+      },
+      {
+        "name": "focusVisibleClassName",
+        "type": "string",
+        "note": "CSS class applied on keyboard focus for custom focus ring styling."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "Style overrides for the clickable region wrapper."
+      }
+    ],
+    "examples": [
+      "<Card>\n  <CardActionArea onClick={() => navigate('/detail')}>\n    <CardMedia component=\"img\" height=\"140\" image=\"/photo.jpg\" alt=\"Photo\" />\n    <CardContent>\n      <Typography variant=\"h6\">Clickable Card</Typography>\n      <Typography variant=\"body2\">Click anywhere on this area.</Typography>\n    </CardContent>\n  </CardActionArea>\n</Card>",
+      "<Card>\n  <CardActionArea disabled>\n    <CardContent>\n      <Typography>Disabled Action Area</Typography>\n    </CardContent>\n  </CardActionArea>\n  <CardActions>\n    <Button size=\"small\">Action</Button>\n  </CardActions>\n</Card>"
+    ],
+    "relatedComponents": ["Card", "CardContent", "CardMedia", "CardActions"]
+  },
+  {
+    "name": "CardMedia",
+    "category": "surfaces",
+    "description": "A media container inside a Card that renders an image, video, or other media element with correct sizing and object-fit behavior. Can render as an img, video, or iframe.",
+    "whenToUse": "Use inside a Card to display a hero image, thumbnail, or video at the top or within the card body. Pass component='img' for images. Use the image prop shorthand for background-image-based rendering.",
+    "neverUseFor": "Do not use for decorative icons — use Avatar or a Box with an Icon. Avoid using CardMedia as a standalone component outside a Card context.",
+    "variants": [],
+    "states": ["enabled", "loading-error"],
+    "keyProps": [
+      {
+        "name": "component",
+        "type": "ElementType",
+        "options": ["img", "video", "iframe", "div"],
+        "default": "div",
+        "note": "The HTML element or React component to render. Use 'img' for standard images."
+      },
+      {
+        "name": "image",
+        "type": "string",
+        "note": "URL used as CSS background-image when component is 'div'. Use 'src' when component is 'img'."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "note": "URL for component='img' or component='video'. Prefer this over image for semantic img elements."
+      },
+      {
+        "name": "height",
+        "type": "number | string",
+        "note": "Explicit height of the media element in pixels or CSS units. Required for div-based rendering."
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "note": "Accessibility alt text. Required when component='img'."
+      }
+    ],
+    "examples": [
+      "<CardMedia\n  component=\"img\"\n  height=\"200\"\n  image=\"/product.jpg\"\n  alt=\"Product photo\"\n/>",
+      "<CardMedia\n  component=\"video\"\n  height=\"200\"\n  src=\"/demo.mp4\"\n  autoPlay\n  muted\n/>",
+      "<CardMedia\n  image=\"/hero-bg.jpg\"\n  sx={{ height: 140 }}\n/>"
+    ],
+    "relatedComponents": ["Card", "CardContent", "CardActionArea", "CardHeader"]
+  },
+  {
+    "name": "Paper",
+    "category": "surfaces",
+    "description": "A generic flat surface component that implements the Material Design paper metaphor. Renders a div with configurable elevation shadow or outlined border and optional border-radius.",
+    "whenToUse": "Use as a general-purpose container when you need a visually distinct surface without the opinionated header/content/actions structure of Card. Ideal for login forms, panels, sidebars, modals content areas, and any freeform elevated container.",
+    "neverUseFor": "Do not use Paper as a full-page background — use the theme's background.default color on the body instead. Avoid using Paper inside a Card when the Card's own elevation already provides the surface.",
+    "variants": ["elevation", "outlined"],
+    "states": ["enabled"],
+    "keyProps": [
+      {
+        "name": "variant",
+        "type": "string",
+        "options": ["elevation", "outlined"],
+        "default": "elevation",
+        "note": "Switches between drop-shadow (elevation) and border (outlined) surface definition."
+      },
+      {
+        "name": "elevation",
+        "type": "number",
+        "default": 1,
+        "note": "Shadow depth from 0 (flat) to 24. Only applies when variant is 'elevation'."
+      },
+      {
+        "name": "square",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the default border-radius when true, producing sharp corners."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "System prop for padding, width, max-width, border-radius overrides."
+      }
+    ],
+    "examples": [
+      "<Paper sx={{ p: 3 }}>\n  <Typography variant=\"h6\">Default Paper</Typography>\n  <Typography variant=\"body2\">Elevation 1 with rounded corners.</Typography>\n</Paper>",
+      "<Paper variant=\"outlined\" sx={{ p: 2 }}>\n  <Typography>Outlined Paper — border instead of shadow.</Typography>\n</Paper>",
+      "<Paper elevation={8} sx={{ p: 3, maxWidth: 400, mx: 'auto' }}>\n  <Typography variant=\"h5\" gutterBottom>Login</Typography>\n  <TextField fullWidth label=\"Email\" />\n</Paper>",
+      "<Paper elevation={0} square sx={{ p: 2, bgcolor: 'grey.100' }}>\n  <Typography>Flat, square Paper as a section divider.</Typography>\n</Paper>"
+    ],
+    "relatedComponents": ["Card", "Box", "Container", "Dialog", "Drawer"]
+  },
+  {
+    "name": "AppBar",
+    "category": "surfaces",
+    "description": "A top-level application header bar fixed or sticky to the top of the viewport. Renders a horizontal bar (typically containing a Toolbar) that provides branding, navigation, and global actions.",
+    "whenToUse": "Use as the primary page header for web applications. Place inside it a Toolbar with logo/title on the left and navigation icons or a search field on the right. Use variant='dense' for compact data-dense UIs.",
+    "neverUseFor": "Do not use AppBar for section-level headers within a page — use Typography with dividers or a Box. Do not place large form controls or content cards inside AppBar.",
+    "variants": ["regular", "dense"],
+    "states": ["enabled"],
+    "keyProps": [
+      {
+        "name": "position",
+        "type": "string",
+        "options": ["fixed", "absolute", "sticky", "static", "relative"],
+        "default": "fixed",
+        "note": "Controls CSS positioning. 'fixed' stays visible on scroll; 'sticky' scrolls then sticks; 'static' flows normally."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "options": ["primary", "secondary", "transparent", "default", "inherit"],
+        "default": "primary",
+        "note": "Background color of the AppBar, drawn from the theme palette."
+      },
+      {
+        "name": "enableColorOnDark",
+        "type": "boolean",
+        "default": "false",
+        "note": "When true, applies color prop even in dark mode instead of falling back to default dark background."
+      },
+      {
+        "name": "elevation",
+        "type": "number",
+        "default": 4,
+        "note": "Shadow depth. Set to 0 and use a bottom border via sx for a flat AppBar style."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "Override background, height, z-index, or other styles."
+      }
+    ],
+    "examples": [
+      "<AppBar position=\"static\">\n  <Toolbar>\n    <Typography variant=\"h6\" sx={{ flexGrow: 1 }}>My App</Typography>\n    <IconButton color=\"inherit\"><AccountCircle /></IconButton>\n  </Toolbar>\n</AppBar>",
+      "<AppBar position=\"fixed\" color=\"transparent\" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>\n  <Toolbar>\n    <Typography variant=\"h6\" sx={{ flexGrow: 1 }}>Flat AppBar</Typography>\n  </Toolbar>\n</AppBar>",
+      "<AppBar position=\"static\" color=\"secondary\">\n  <Toolbar variant=\"dense\">\n    <Typography variant=\"h6\" sx={{ flexGrow: 1 }}>Dense AppBar</Typography>\n    <IconButton color=\"inherit\"><SearchIcon /></IconButton>\n  </Toolbar>\n</AppBar>",
+      "<AppBar position=\"sticky\">\n  <Toolbar>\n    <IconButton edge=\"start\" color=\"inherit\" sx={{ mr: 2 }}><MenuIcon /></IconButton>\n    <Typography variant=\"h6\" sx={{ flexGrow: 1 }}>App</Typography>\n    <InputBase placeholder=\"Search…\" sx={{ color: 'inherit' }} startAdornment={<SearchIcon />} />\n  </Toolbar>\n</AppBar>"
+    ],
+    "relatedComponents": ["Toolbar", "IconButton", "Typography", "Drawer", "Tabs", "InputBase"]
+  },
+  {
+    "name": "Toolbar",
+    "category": "surfaces",
+    "description": "A horizontal flex container designed to live inside an AppBar, providing consistent height, padding, and alignment for navigation content. Can also be used as a standalone dense header row.",
+    "whenToUse": "Always use Toolbar as the direct child of AppBar to get correct height and gutters. Also use standalone as a compact action row in side panels or dialog headers. Use variant='dense' to reduce height for data-dense applications.",
+    "neverUseFor": "Do not use Toolbar as a page section heading — use Box with flexbox or a Stack. Avoid placing multi-line or tall content inside Toolbar as it is designed for single-row layout.",
+    "variants": ["regular", "dense"],
+    "states": ["enabled"],
+    "keyProps": [
+      {
+        "name": "variant",
+        "type": "string",
+        "options": ["regular", "dense"],
+        "default": "regular",
+        "note": "Controls the height: regular is 64px on desktop / 56px on mobile; dense is 48px."
+      },
+      {
+        "name": "disableGutters",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the default left/right padding when true, useful for edge-to-edge layouts."
+      },
+      {
+        "name": "sx",
+        "type": "SxProps",
+        "note": "Override padding, min-height, background, or gap between toolbar items."
+      },
+      {
+        "name": "component",
+        "type": "ElementType",
+        "default": "div",
+        "note": "Override the root element. Rarely needed inside AppBar."
+      }
+    ],
+    "examples": [
+      "<Toolbar>\n  <Typography variant=\"h6\" sx={{ flexGrow: 1 }}>Page Title</Typography>\n  <Button color=\"inherit\">Login</Button>\n</Toolbar>",
+      "<Toolbar variant=\"dense\">\n  <IconButton edge=\"start\" color=\"inherit\" sx={{ mr: 1 }}><MenuIcon /></IconButton>\n  <Typography variant=\"subtitle1\" sx={{ flexGrow: 1 }}>Dense Toolbar</Typography>\n  <IconButton color=\"inherit\"><SearchIcon /></IconButton>\n</Toolbar>",
+      "<Toolbar disableGutters sx={{ px: 1 }}>\n  <Avatar sx={{ mr: 1 }}>A</Avatar>\n  <Typography sx={{ flexGrow: 1 }}>Custom Padding</Typography>\n  <IconButton><MoreVertIcon /></IconButton>\n</Toolbar>"
+    ],
+    "relatedComponents": ["AppBar", "IconButton", "Typography", "Button", "InputBase", "Box"]
+  }
+]

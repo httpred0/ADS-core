@@ -1,0 +1,276 @@
+[
+  {
+    "name": "Tabs",
+    "category": "navigation",
+    "description": "A navigation container that renders a row (or column) of Tab items with an animated indicator. It manages the selected tab state and provides scrollable or full-width layout modes.",
+    "whenToUse": "Use when switching between sibling views or content sections within the same page context. Prefer over a side-nav or Stepper when the sections are parallel (no sequential dependency) and the count is 2–7 tabs.",
+    "neverUseFor": "Multi-step wizards or sequential flows where order matters — use Stepper instead. Do not use for top-level app routing between unrelated pages — use a NavBar or Drawer.",
+    "variants": ["standard", "scrollable", "fullWidth"],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "value", "type": "any", "note": "The value of the currently selected Tab. Controlled prop." },
+      { "name": "onChange", "type": "func", "note": "Callback fired when a tab is selected: (event, newValue) => void." },
+      { "name": "variant", "type": "string", "options": ["standard", "scrollable", "fullWidth"], "default": "standard", "note": "Layout mode. Use 'scrollable' when tab count is dynamic or unknown." },
+      { "name": "orientation", "type": "string", "options": ["horizontal", "vertical"], "default": "horizontal", "note": "Set to 'vertical' for side-tab navigation panels." },
+      { "name": "textColor", "type": "string", "options": ["primary", "secondary", "inherit"], "default": "primary", "note": "Color applied to the selected tab label." },
+      { "name": "indicatorColor", "type": "string", "options": ["primary", "secondary"], "default": "primary", "note": "Color of the selection underline indicator." }
+    ],
+    "examples": [
+      "<Tabs value={tab} onChange={(e, v) => setTab(v)}>\n  <Tab label=\"Overview\" value=\"overview\" />\n  <Tab label=\"Details\" value=\"details\" />\n  <Tab label=\"Reviews\" value=\"reviews\" />\n</Tabs>",
+      "<Tabs value={tab} onChange={(e, v) => setTab(v)} variant=\"fullWidth\">\n  <Tab label=\"Home\" value={0} />\n  <Tab label=\"Profile\" value={1} />\n  <Tab label=\"Settings\" value={2} />\n</Tabs>",
+      "<Tabs\n  value={tab}\n  onChange={(e, v) => setTab(v)}\n  orientation=\"vertical\"\n  sx={{ borderRight: 1, borderColor: 'divider' }}\n>\n  <Tab label=\"General\" value={0} />\n  <Tab label=\"Security\" value={1} />\n</Tabs>",
+      "<Tabs\n  value={tab}\n  onChange={(e, v) => setTab(v)}\n  variant=\"scrollable\"\n  scrollButtons=\"auto\"\n>\n  {sections.map((s, i) => <Tab key={i} label={s} value={i} />)}\n</Tabs>"
+    ],
+    "relatedComponents": ["Tab", "TabScrollButton", "Box", "Divider"]
+  },
+  {
+    "name": "Tab",
+    "category": "navigation",
+    "description": "A single selectable tab item rendered inside a Tabs container. Displays a label and/or icon, and communicates selection state via its value prop.",
+    "whenToUse": "Always used as a direct child of Tabs. Use when each tab represents a distinct parallel content section. Add an icon when visual distinction between tabs aids scannability.",
+    "neverUseFor": "Standalone clickable items outside a Tabs parent — use Button or MenuItem instead. Do not use as a form control or action trigger.",
+    "variants": [],
+    "states": ["enabled", "disabled", "selected"],
+    "keyProps": [
+      { "name": "label", "type": "node", "note": "The text or element displayed as the tab label." },
+      { "name": "value", "type": "any", "note": "Identifies this tab; must match the value passed to the parent Tabs." },
+      { "name": "icon", "type": "node", "note": "Icon element rendered alongside or instead of the label." },
+      { "name": "iconPosition", "type": "string", "options": ["start", "end", "top", "bottom"], "default": "top", "note": "Position of the icon relative to the label." },
+      { "name": "disabled", "type": "bool", "default": false, "note": "Prevents the tab from being selected." }
+    ],
+    "examples": [
+      "<Tab label=\"Summary\" value=\"summary\" />",
+      "<Tab label=\"Alerts\" value=\"alerts\" icon={<NotificationsIcon />} iconPosition=\"start\" />",
+      "<Tab label=\"Billing\" value=\"billing\" disabled />",
+      "<Tab value=\"photos\" icon={<PhotoIcon />} aria-label=\"Photos\" />"
+    ],
+    "relatedComponents": ["Tabs", "TabScrollButton"]
+  },
+  {
+    "name": "TabScrollButton",
+    "category": "navigation",
+    "description": "An arrow button automatically rendered by Tabs when variant='scrollable' to let users scroll through overflowing tabs. Renders a left or right (or up/down for vertical) chevron button.",
+    "whenToUse": "Normally rendered automatically by Tabs — only use directly when building a fully custom scrollable tab bar that needs manual scroll controls.",
+    "neverUseFor": "General pagination or carousel navigation outside of a Tabs context — use IconButton with custom logic instead.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "direction", "type": "string", "options": ["left", "right"], "note": "Which direction the scroll button scrolls." },
+      { "name": "orientation", "type": "string", "options": ["horizontal", "vertical"], "default": "horizontal", "note": "Matches the parent Tabs orientation." },
+      { "name": "disabled", "type": "bool", "default": false, "note": "Set when there is no more content to scroll in that direction." }
+    ],
+    "examples": [
+      "<TabScrollButton direction=\"left\" orientation=\"horizontal\" />",
+      "<TabScrollButton direction=\"right\" orientation=\"horizontal\" disabled />"
+    ],
+    "relatedComponents": ["Tabs", "Tab"]
+  },
+  {
+    "name": "Stepper",
+    "category": "navigation",
+    "description": "A sequential progress indicator that renders a series of Step components connected by lines or dotted connectors. It guides users through a multi-step flow by showing completion, active, and upcoming states.",
+    "whenToUse": "Use for multi-step wizards, onboarding flows, checkout processes, or any workflow with a defined sequence of steps where users must complete steps in order. Prefer over Tabs when steps have dependencies.",
+    "neverUseFor": "Non-sequential parallel sections — use Tabs instead. Do not use for simple yes/no confirmations or single-screen forms.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "activeStep", "type": "number", "note": "Zero-based index of the currently active step." },
+      { "name": "orientation", "type": "string", "options": ["horizontal", "vertical"], "default": "horizontal", "note": "Use 'vertical' for forms where each step expands inline below its label." },
+      { "name": "alternativeLabel", "type": "bool", "default": false, "note": "Places step labels beneath the step icons instead of to the side; good for horizontal steppers with longer labels." },
+      { "name": "nonLinear", "type": "bool", "default": false, "note": "Allows the user to jump to any step freely." },
+      { "name": "connector", "type": "node", "note": "Custom connector element replacing the default StepConnector." }
+    ],
+    "examples": [
+      "<Stepper activeStep={1}>\n  <Step><StepLabel>Account</StepLabel></Step>\n  <Step><StepLabel>Profile</StepLabel></Step>\n  <Step><StepLabel>Review</StepLabel></Step>\n</Stepper>",
+      "<Stepper activeStep={activeStep} alternativeLabel>\n  {steps.map((label) => (\n    <Step key={label}><StepLabel>{label}</StepLabel></Step>\n  ))}\n</Stepper>",
+      "<Stepper activeStep={activeStep} orientation=\"vertical\">\n  {steps.map((step, index) => (\n    <Step key={step.label}>\n      <StepLabel>{step.label}</StepLabel>\n      <StepContent>\n        <Typography>{step.description}</Typography>\n        <Button onClick={handleNext}>Continue</Button>\n      </StepContent>\n    </Step>\n  ))}\n</Stepper>",
+      "<Stepper activeStep={activeStep} nonLinear>\n  {steps.map((label, index) => (\n    <Step key={label}>\n      <StepButton onClick={() => setActiveStep(index)}>{label}</StepButton>\n    </Step>\n  ))}\n</Stepper>"
+    ],
+    "relatedComponents": ["Step", "StepLabel", "StepContent", "StepButton", "StepConnector", "StepIcon", "MobileStepper"]
+  },
+  {
+    "name": "Step",
+    "category": "navigation",
+    "description": "A container for a single step within a Stepper. Holds StepLabel, StepContent, or StepButton children and manages per-step active/completed/disabled state.",
+    "whenToUse": "Always used as a direct child of Stepper. Use the optional prop to mark steps that can be skipped. Use completed and disabled to override automatic state derived from activeStep.",
+    "neverUseFor": "Standalone status indicators outside of a Stepper — use Chip or Badge instead.",
+    "variants": [],
+    "states": ["default", "active", "completed", "error", "disabled"],
+    "keyProps": [
+      { "name": "active", "type": "bool", "note": "Forces active styling; normally inferred from the parent Stepper activeStep." },
+      { "name": "completed", "type": "bool", "note": "Forces completed styling with a checkmark icon." },
+      { "name": "disabled", "type": "bool", "default": false, "note": "Grays out the step and prevents interaction." },
+      { "name": "optional", "type": "bool", "default": false, "note": "Indicates this step may be skipped; pair with an 'Optional' Typography subtitle in StepLabel." }
+    ],
+    "examples": [
+      "<Step>\n  <StepLabel>Shipping</StepLabel>\n</Step>",
+      "<Step completed>\n  <StepLabel>Payment</StepLabel>\n</Step>",
+      "<Step disabled>\n  <StepLabel>Review</StepLabel>\n</Step>",
+      "<Step optional>\n  <StepLabel>\n    Add-ons\n    <Typography variant=\"caption\">Optional</Typography>\n  </StepLabel>\n</Step>"
+    ],
+    "relatedComponents": ["Stepper", "StepLabel", "StepContent", "StepButton"]
+  },
+  {
+    "name": "StepLabel",
+    "category": "navigation",
+    "description": "Renders the icon and text label for a Step. It automatically reflects active, completed, and error states through icon and typography styling.",
+    "whenToUse": "Use inside every Step when you need the standard icon-plus-text layout. Add a secondary Typography node as a child to show a subtitle (e.g. 'Optional').",
+    "neverUseFor": "Interactive steps where clicking the label should navigate — use StepButton instead of StepLabel for clickable steps.",
+    "variants": [],
+    "states": ["default", "active", "completed", "error", "disabled"],
+    "keyProps": [
+      { "name": "error", "type": "bool", "default": false, "note": "Renders the step icon and label in error color." },
+      { "name": "optional", "type": "node", "note": "Secondary content (e.g. a Typography caption) shown beneath the label." },
+      { "name": "StepIconComponent", "type": "elementType", "note": "Replaces the default StepIcon with a custom component." },
+      { "name": "StepIconProps", "type": "object", "note": "Props forwarded to the step icon element." }
+    ],
+    "examples": [
+      "<StepLabel>Create account</StepLabel>",
+      "<StepLabel error>Invalid details</StepLabel>",
+      "<StepLabel optional={<Typography variant=\"caption\">Optional</Typography>}>Add photo</StepLabel>",
+      "<StepLabel StepIconComponent={CustomIcon}>Custom Step</StepLabel>"
+    ],
+    "relatedComponents": ["Step", "Stepper", "StepIcon", "StepButton"]
+  },
+  {
+    "name": "StepContent",
+    "category": "navigation",
+    "description": "An expandable content area that appears below the StepLabel in a vertical Stepper. Animates open when the step is active and collapses when inactive.",
+    "whenToUse": "Use exclusively inside a Step within a vertical Stepper to show form fields, instructions, or actions relevant to that step. It provides the collapsed/expanded animation automatically.",
+    "neverUseFor": "Horizontal steppers — StepContent only renders correctly in vertical orientation. Do not use as a generic collapsible panel; use Collapse or Accordion instead.",
+    "variants": [],
+    "states": ["active", "inactive"],
+    "keyProps": [
+      { "name": "TransitionComponent", "type": "elementType", "note": "Custom transition component; defaults to Collapse." },
+      { "name": "TransitionProps", "type": "object", "note": "Props forwarded to the transition component." }
+    ],
+    "examples": [
+      "<StepContent>\n  <Typography>Fill in your shipping address below.</Typography>\n  <Box sx={{ mt: 1 }}>\n    <Button variant=\"contained\" onClick={handleNext}>Next</Button>\n    <Button onClick={handleBack} sx={{ ml: 1 }}>Back</Button>\n  </Box>\n</StepContent>",
+      "<StepContent TransitionProps={{ unmountOnExit: true }}>\n  <TextField label=\"City\" fullWidth />\n  <Button onClick={handleNext} sx={{ mt: 1 }}>Continue</Button>\n</StepContent>"
+    ],
+    "relatedComponents": ["Step", "Stepper", "StepLabel", "Collapse"]
+  },
+  {
+    "name": "StepButton",
+    "category": "navigation",
+    "description": "A button wrapper for an entire step that makes the step label clickable, enabling non-linear navigation between steps in a Stepper.",
+    "whenToUse": "Use instead of StepLabel when the Stepper has nonLinear=true and users should be able to jump to any step by clicking its label. Handles focus and accessibility for keyboard navigation.",
+    "neverUseFor": "Linear steppers where users must complete steps sequentially — StepButton implies free navigation. Do not use when you need a purely visual label with no interaction.",
+    "variants": [],
+    "states": ["enabled", "disabled", "active", "completed"],
+    "keyProps": [
+      { "name": "onClick", "type": "func", "note": "Callback when the step button is clicked; use to call setActiveStep(index)." },
+      { "name": "optional", "type": "node", "note": "Secondary content shown beneath the label (same as StepLabel)." },
+      { "name": "icon", "type": "node", "note": "Override the step icon." }
+    ],
+    "examples": [
+      "<Step key={label}>\n  <StepButton onClick={() => setActiveStep(index)}>{label}</StepButton>\n</Step>",
+      "<Step key={label} optional>\n  <StepButton\n    optional={<Typography variant=\"caption\">Optional</Typography>}\n    onClick={() => setActiveStep(index)}\n  >\n    {label}\n  </StepButton>\n</Step>"
+    ],
+    "relatedComponents": ["Step", "Stepper", "StepLabel"]
+  },
+  {
+    "name": "StepConnector",
+    "category": "navigation",
+    "description": "The line or path drawn between Step icons in a Stepper. By default it is a thin horizontal or vertical line; it can be replaced with a custom styled component.",
+    "whenToUse": "Use when you need to visually customise the connector line — for example a dashed line, gradient, or custom colored connector. Pass your styled version as the connector prop of Stepper.",
+    "neverUseFor": "Adding interactive elements between steps — the connector is purely decorative. Do not use standalone outside of a Stepper.",
+    "variants": [],
+    "states": ["default", "active", "completed"],
+    "keyProps": [
+      { "name": "classes", "type": "object", "note": "Override styles for line, active, completed states via MUI class keys." }
+    ],
+    "examples": [
+      "const ColorConnector = styled(StepConnector)(({ theme }) => ({\n  '&.Mui-active .MuiStepConnector-line': { borderColor: theme.palette.primary.main },\n  '&.Mui-completed .MuiStepConnector-line': { borderColor: theme.palette.success.main },\n}));\n\n<Stepper connector={<ColorConnector />} activeStep={1}>\n  {steps.map((l) => <Step key={l}><StepLabel>{l}</StepLabel></Step>)}\n</Stepper>"
+    ],
+    "relatedComponents": ["Stepper", "Step", "StepLabel"]
+  },
+  {
+    "name": "StepIcon",
+    "category": "navigation",
+    "description": "The circular icon rendered at each step position. By default shows the step number, a check mark for completed steps, or an error icon for errored steps.",
+    "whenToUse": "Use when you need to override or style the default numeric circle icon — for example replacing numbers with custom icons per step. Pass as StepIconComponent in StepLabel.",
+    "neverUseFor": "Status indicators outside of a stepper flow — use Avatar, Chip, or a plain SvgIcon instead.",
+    "variants": [],
+    "states": ["default", "active", "completed", "error"],
+    "keyProps": [
+      { "name": "active", "type": "bool", "default": false, "note": "Applies active (filled) styling to the icon." },
+      { "name": "completed", "type": "bool", "default": false, "note": "Replaces the number with a checkmark." },
+      { "name": "error", "type": "bool", "default": false, "note": "Renders the icon in error color with a warning glyph." },
+      { "name": "icon", "type": "node", "note": "The content inside the icon circle; defaults to the step number." }
+    ],
+    "examples": [
+      "<StepIcon icon={1} active />",
+      "<StepIcon icon={2} completed />",
+      "<StepIcon icon={3} error />"
+    ],
+    "relatedComponents": ["StepLabel", "Step", "Stepper"]
+  },
+  {
+    "name": "Menu",
+    "category": "navigation",
+    "description": "A floating dropdown list that appears above other content, anchored to a trigger element. Renders a Paper-backed list of MenuItems that closes on selection or outside click.",
+    "whenToUse": "Use for contextual action menus (right-click menus), overflow action menus (kebab/three-dot button), and select-like dropdowns that require icons or rich content. Prefer over Select when the options trigger actions rather than setting a value.",
+    "neverUseFor": "Form field value selection where the chosen value must be submitted — use Select or Autocomplete. Do not use for primary navigation — use Drawer or AppBar instead.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "anchorEl", "type": "element", "note": "The DOM element to anchor the menu to. Typically the button that opened it." },
+      { "name": "open", "type": "bool", "note": "Controls whether the menu is visible." },
+      { "name": "onClose", "type": "func", "note": "Callback fired when the menu should close (outside click, Escape key)." },
+      { "name": "dense", "type": "bool", "default": false, "note": "Reduces vertical padding on MenuItems for compact layouts." },
+      { "name": "anchorOrigin", "type": "object", "note": "Controls which point of the anchorEl the menu is anchored to." },
+      { "name": "transformOrigin", "type": "object", "note": "Controls which point of the menu pops out from." }
+    ],
+    "examples": [
+      "<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>\n  <MenuItem onClick={handleClose}>Profile</MenuItem>\n  <MenuItem onClick={handleClose}>Settings</MenuItem>\n  <MenuItem onClick={handleClose}>Logout</MenuItem>\n</Menu>",
+      "<Menu\n  anchorEl={anchorEl}\n  open={open}\n  onClose={handleClose}\n  anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}\n  transformOrigin={{ vertical: 'top', horizontal: 'right' }}\n>\n  <MenuItem dense onClick={handleEdit}><ListItemIcon><EditIcon fontSize=\"small\" /></ListItemIcon>Edit</MenuItem>\n  <MenuItem dense onClick={handleDelete}><ListItemIcon><DeleteIcon fontSize=\"small\" /></ListItemIcon>Delete</MenuItem>\n</Menu>",
+      "<Menu anchorEl={anchorEl} open={open} onClose={handleClose}>\n  <MenuItem selected>Option A</MenuItem>\n  <MenuItem>Option B</MenuItem>\n  <Divider />\n  <MenuItem disabled>Disabled option</MenuItem>\n</Menu>"
+    ],
+    "relatedComponents": ["MenuItem", "MenuList", "IconButton", "Divider", "ListItemIcon", "ListItemText", "Popover"]
+  },
+  {
+    "name": "MenuItem",
+    "category": "navigation",
+    "description": "A single interactive row inside a Menu or MenuList. Renders as a ListItem-style button, supporting icons, text, dividers, and disabled/selected states.",
+    "whenToUse": "Use as the primary building block inside Menu and MenuList. Add ListItemIcon and ListItemText for icon+label layouts. Set selected when the item reflects the current active choice.",
+    "neverUseFor": "Non-menu list rows that are not part of a dropdown — use ListItem or ListItemButton instead. Do not use outside of Menu/MenuList/Select contexts.",
+    "variants": [],
+    "states": ["enabled", "disabled", "selected"],
+    "keyProps": [
+      { "name": "onClick", "type": "func", "note": "Handler called when the item is clicked; typically also calls onClose on the parent Menu." },
+      { "name": "disabled", "type": "bool", "default": false, "note": "Grays out and prevents interaction with the item." },
+      { "name": "selected", "type": "bool", "default": false, "note": "Applies selected background highlight to indicate the current value." },
+      { "name": "dense", "type": "bool", "default": false, "note": "Reduces the item height for compact menus." },
+      { "name": "divider", "type": "bool", "default": false, "note": "Renders a bottom border to visually separate this item from the next." }
+    ],
+    "examples": [
+      "<MenuItem onClick={handleClose}>Copy</MenuItem>",
+      "<MenuItem onClick={handleClose}>\n  <ListItemIcon><FileCopyIcon fontSize=\"small\" /></ListItemIcon>\n  <ListItemText>Duplicate</ListItemText>\n</MenuItem>",
+      "<MenuItem disabled>Unavailable option</MenuItem>",
+      "<MenuItem selected onClick={handleClose}>Active choice</MenuItem>",
+      "<MenuItem divider onClick={handleClose}>Cut</MenuItem>"
+    ],
+    "relatedComponents": ["Menu", "MenuList", "ListItemIcon", "ListItemText", "Divider"]
+  },
+  {
+    "name": "MenuList",
+    "category": "navigation",
+    "description": "A standalone list wrapper for MenuItems that provides keyboard navigation and ARIA role='menu' without the floating Popover behavior of Menu. It is the inner list component that Menu uses internally.",
+    "whenToUse": "Use when you need a keyboard-navigable list of actions embedded directly in the DOM (not floating) — for example, inside a Popper, a custom dropdown, or a sidebar action panel. Use Menu when you need the full popover/backdrop behavior.",
+    "neverUseFor": "Floating dropdowns anchored to a button — use Menu for that. Do not use as a general navigation list outside of menu-like contexts — use List/ListItem instead.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "dense", "type": "bool", "default": false, "note": "Propagates dense sizing to all child MenuItems." },
+      { "name": "autoFocusItem", "type": "bool", "default": false, "note": "Automatically focuses the first enabled item when the list mounts." },
+      { "name": "variant", "type": "string", "options": ["menu", "selectedMenu"], "default": "selectedMenu", "note": "'selectedMenu' auto-focuses the selected item; 'menu' focuses the list itself." }
+    ],
+    "examples": [
+      "<Paper>\n  <MenuList>\n    <MenuItem>Cut</MenuItem>\n    <MenuItem>Copy</MenuItem>\n    <MenuItem>Paste</MenuItem>\n  </MenuList>\n</Paper>",
+      "<Paper>\n  <MenuList dense>\n    <MenuItem selected>\n      <ListItemIcon><CheckIcon fontSize=\"small\" /></ListItemIcon>\n      <ListItemText>Enabled</ListItemText>\n    </MenuItem>\n    <MenuItem>\n      <ListItemText inset>Disabled</ListItemText>\n    </MenuItem>\n  </MenuList>\n</Paper>",
+      "<Popper open={open} anchorEl={anchorRef.current}>\n  <Paper>\n    <ClickAwayListener onClickAway={handleClose}>\n      <MenuList autoFocusItem={open}>\n        <MenuItem onClick={handleClose}>Option 1</MenuItem>\n        <MenuItem onClick={handleClose}>Option 2</MenuItem>\n      </MenuList>\n    </ClickAwayListener>\n  </Paper>\n</Popper>"
+    ],
+    "relatedComponents": ["Menu", "MenuItem", "Paper", "Popper", "ClickAwayListener", "List"]
+  }
+]

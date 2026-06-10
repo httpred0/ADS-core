@@ -1,0 +1,2397 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Next Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/tokens/core.css" />
+    <link rel="stylesheet" href="../src/tokens/typography.css" />
+    <link rel="stylesheet" href="../src/tokens/themes/light.css" />
+    <link rel="stylesheet" href="../src/tokens/themes/dark.css" />
+    <link rel="stylesheet" href="../src/tokens/component-tokens.css" />
+    <link rel="stylesheet" href="../src/components/Button/Button.tokens.css" />
+    <link rel="stylesheet" href="../src/components/IconButton/IconButton.tokens.css" />
+    <link rel="stylesheet" href="../src/components/ButtonGroup/ButtonGroup.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Checkbox/Checkbox.tokens.css" />
+    <link rel="stylesheet" href="../src/components/FormControlLabel/FormControlLabel.tokens.css" />
+    <link rel="stylesheet" href="../src/components/FormGroup/FormGroup.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Chip/Chip.tokens.css" />
+    <link rel="stylesheet" href="../src/components/MenuItem/MenuItem.tokens.css" />
+    <link rel="stylesheet" href="../src/components/MenuList/MenuList.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Menu/Menu.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Autocomplete/Autocomplete.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Select/Select.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Fab/Fab.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Radio/Radio.tokens.css" />
+    <link rel="stylesheet" href="../src/components/RadioGroup/RadioGroup.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Rating/Rating.tokens.css" />
+    <link rel="stylesheet" href="../src/components/FormLabel/FormLabel.tokens.css" />
+    <link rel="stylesheet" href="../src/components/InputLabel/InputLabel.tokens.css" />
+    <link rel="stylesheet" href="../src/components/FormHelperText/FormHelperText.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Slider/Slider.tokens.css" />
+    <link rel="stylesheet" href="../src/components/Switch/Switch.tokens.css" />
+    <link rel="stylesheet" href="../src/components/TextField/TextField.tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Explorer navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.1 0 2-.9 2-2 0-.54-.2-1.02-.52-1.39-.31-.36-.49-.83-.49-1.29 0-1.1.9-2 2-2h2.35C19.73 15.32 22 12.78 22 9.69 22 5.4 17.52 2 12 2zM6.5 13c-.83 0-1.5-.67-1.5-1.5S5.67 10 6.5 10s1.5.67 1.5 1.5S7.33 13 6.5 13zm3-4C8.67 9 8 8.33 8 7.5S8.67 6 9.5 6s1.5.67 1.5 1.5S10.33 9 9.5 9zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 6 14.5 6s1.5.67 1.5 1.5S15.33 9 14.5 9zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 10 17.5 10s1.5.67 1.5 1.5S18.33 13 17.5 13z"/>
+            </svg>
+          </span>
+          <div>
+            <strong>UI Next</strong>
+            <span>Agentic design system</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sections">
+          <span class="nav-group-label">Atoms</span>
+          <button class="nav-item is-active" type="button" data-section="components">Button</button>
+          <button class="nav-item" type="button" data-section="icon-button">Icon Button</button>
+          <button class="nav-item" type="button" data-section="button-group">Button Group</button>
+          <button class="nav-item" type="button" data-section="checkbox">Checkbox</button>
+          <button class="nav-item" type="button" data-section="fab">FAB</button>
+          <button class="nav-item" type="button" data-section="radio">Radio</button>
+          <button class="nav-item" type="button" data-section="star">Star</button>
+          <button class="nav-item" type="button" data-section="rating">Rating</button>
+          <button class="nav-item" type="button" data-section="form-label">Form Label</button>
+          <button class="nav-item" type="button" data-section="input-label">Input Label</button>
+          <button class="nav-item" type="button" data-section="form-helper-text">Helper Text</button>
+          <button class="nav-item" type="button" data-section="slider">Slider</button>
+          <button class="nav-item" type="button" data-section="switch">Switch</button>
+          <span class="nav-group-label">Molecules</span>
+          <button class="nav-item" type="button" data-section="form-control-label">Form Control Label</button>
+          <button class="nav-item" type="button" data-section="form-control-label-radio">FCL Radio</button>
+          <button class="nav-item" type="button" data-section="switch-fcl">Switch FCL</button>
+          <button class="nav-item" type="button" data-section="form-group">Form Group</button>
+          <button class="nav-item" type="button" data-section="radio-group">Radio Group</button>
+          <button class="nav-item" type="button" data-section="switch-group">Switch Group</button>
+          <button class="nav-item" type="button" data-section="chip">Chip</button>
+          <button class="nav-item" type="button" data-section="menu-item">Menu Item</button>
+          <button class="nav-item" type="button" data-section="menu-list">Menu List</button>
+          <button class="nav-item" type="button" data-section="menu">Menu</button>
+          <button class="nav-item" type="button" data-section="autocomplete">Autocomplete</button>
+          <button class="nav-item" type="button" data-section="select">Select</button>
+          <button class="nav-item" type="button" data-section="text-field">Text Field</button>
+          <button class="nav-item" type="button" data-section="multiline-text-field">Multiline</button>
+          <div id="muiNavGroups"></div>
+          <span class="nav-group-label">System</span>
+          <button class="nav-item" type="button" data-section="mui-catalog">MUI Catalog</button>
+          <button class="nav-item" type="button" data-section="tokens">Tokens</button>
+          <button class="nav-item" type="button" data-section="icons">Icons</button>
+          <button class="nav-item" type="button" data-section="metadata">Metadata</button>
+          <button class="nav-item" type="button" data-section="patterns">Patterns</button>
+          <button class="nav-item" type="button" data-section="updates">Updates</button>
+        </nav>
+
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          <span>26 components ready</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agentic design system</p>
+            <h1>UI Next Explorer</h1>
+          </div>
+          <div class="topbar-actions" aria-label="Global controls">
+            <label class="theme-toggle">
+              <span>Theme</span>
+              <select id="themeSelect">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+          </div>
+        </header>
+
+        <section id="components" class="section is-active" aria-labelledby="components-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="components-title">Button</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6543:36744</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="previewState">contained / primary / medium / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <button id="buttonPreview" class="ui-button ui-button--contained ui-button--primary ui-button--medium ui-button--comfortable" type="button">
+                  <span class="ui-button__label">Save changes</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Button controls">
+              <label>
+                Variant
+                <select id="variantControl">
+                  <option value="contained">Contained</option>
+                  <option value="outlined">Outlined</option>
+                  <option value="text">Text</option>
+                </select>
+              </label>
+
+              <label>
+                Color
+                <select id="colorControl">
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="inherit">Inherit</option>
+                  <option value="inheritWhite">Inherit (white)</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="sizeControl">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </label>
+
+              <label>
+                State preview
+                <select id="stateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="pressed">Pressed</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label>
+                Density
+                <select id="densityControl">
+                  <option value="comfortable">Comfortable</option>
+                  <option value="compact">Compact</option>
+                </select>
+              </label>
+
+              <label>
+                Roundness
+                <select id="radiusControl">
+                  <option value="0px">Sharp — 0</option>
+                  <option value="var(--radius-base)" selected>Default — 4px</option>
+                  <option value="var(--radius-8)">Rounded — 8px</option>
+                  <option value="var(--radius-12)">Large — 12px</option>
+                  <option value="var(--radius-16)">XLarge — 16px</option>
+                  <option value="999px">Pill</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="disabledControl" type="checkbox" />
+                Disabled
+              </label>
+
+              <label class="check-row">
+                <input id="loadingControl" type="checkbox" />
+                Loading
+              </label>
+
+              <label>
+                Icon left
+                <div class="check-input-row">
+                  <input id="leadingIconControl" type="checkbox" />
+                  <input id="leadingIconName" type="search" placeholder="Search icon…" autocomplete="off" list="leadingIconList" value="save" />
+                  <datalist id="leadingIconList"></datalist>
+                </div>
+              </label>
+
+              <label>
+                Icon right
+                <div class="check-input-row">
+                  <input id="trailingIconControl" type="checkbox" />
+                  <input id="trailingIconName" type="search" placeholder="Search icon…" autocomplete="off" list="trailingIconList" value="chevron-right" />
+                  <datalist id="trailingIconList"></datalist>
+                </div>
+              </label>
+            </div>
+          </div>
+
+        </section>
+
+        <section id="icon-button" class="section" aria-labelledby="icon-button-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="icon-button-title">Icon Button</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6557:38545</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="iconButtonPreviewState">standard / primary / medium / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <button id="iconButtonPreview" class="ui-icon-button ui-icon-button--standard ui-icon-button--primary ui-icon-button--medium" type="button" aria-label="Favourite">
+                  <span class="ui-icon-button__icon"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Icon button controls">
+              <label>
+                Variant
+                <select id="ibVariantControl">
+                  <option value="standard">Standard</option>
+                  <option value="contained">Contained</option>
+                  <option value="outlined">Outlined</option>
+                </select>
+              </label>
+
+              <label>
+                Color
+                <select id="ibColorControl">
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="inherit">Inherit</option>
+                  <option value="inheritWhite">Inherit (white)</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="ibSizeControl">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </label>
+
+              <label>
+                State preview
+                <select id="ibStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="pressed">Pressed</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label>
+                Roundness
+                <select id="ibRadiusControl">
+                  <option value="0px">Square — 0</option>
+                  <option value="var(--radius-base)">Sharp — 4px</option>
+                  <option value="var(--radius-8)">Rounded — 8px</option>
+                  <option value="var(--radius-12)">Large — 12px</option>
+                  <option value="var(--radius-16)">XLarge — 16px</option>
+                  <option value="50%" selected>Circle — 50%</option>
+                </select>
+              </label>
+
+              <label>
+                Icon
+                <input id="ibIconControl" type="search" placeholder="Search icon…" autocomplete="off" list="ibIconList" value="heart" />
+                <datalist id="ibIconList"></datalist>
+              </label>
+
+              <label class="check-row">
+                <input id="ibDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+
+              <label class="check-row">
+                <input id="ibLoadingControl" type="checkbox" />
+                Loading
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section id="button-group" class="section" aria-labelledby="button-group-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="button-group-title">Button Group</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6543:39843</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="bgPreviewState">outlined / primary / horizontal / medium / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="bgPreview" class="ui-button-group ui-button-group--outlined ui-button-group--primary ui-button-group--horizontal ui-button-group--medium" role="group" aria-label="Button group">
+                  <!-- injected by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Button group controls">
+              <label>
+                Variant
+                <select id="bgVariantControl">
+                  <option value="contained">Contained</option>
+                  <option value="outlined" selected>Outlined</option>
+                  <option value="text">Text</option>
+                </select>
+              </label>
+
+              <label>
+                Color
+                <select id="bgColorControl">
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="inherit">Inherit</option>
+                </select>
+              </label>
+
+              <label>
+                Orientation
+                <select id="bgOrientationControl">
+                  <option value="horizontal" selected>Horizontal</option>
+                  <option value="vertical">Vertical</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="bgSizeControl">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </label>
+
+              <label>
+                State preview
+                <select id="bgStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="pressed">Pressed</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label>
+                Roundness
+                <select id="bgRadiusControl">
+                  <option value="0px">Sharp — 0</option>
+                  <option value="var(--radius-base)" selected>Default — 4px</option>
+                  <option value="var(--radius-8)">Rounded — 8px</option>
+                  <option value="var(--radius-12)">Large — 12px</option>
+                  <option value="var(--radius-16)">XLarge — 16px</option>
+                  <option value="999px">Pill</option>
+                </select>
+              </label>
+
+              <label>
+                Buttons
+                <select id="bgCountControl">
+                  <option value="2">2 buttons</option>
+                  <option value="3" selected>3 buttons</option>
+                  <option value="4">4 buttons</option>
+                  <option value="5">5 buttons</option>
+                </select>
+              </label>
+
+              <label>
+                Icon left
+                <div class="check-input-row">
+                  <input id="bgLeadingIconControl" type="checkbox" />
+                  <input id="bgLeadingIconName" type="search" placeholder="Search icon…" autocomplete="off" list="bgLeadingIconList" value="save" />
+                  <datalist id="bgLeadingIconList"></datalist>
+                </div>
+              </label>
+
+              <label>
+                Icon right
+                <div class="check-input-row">
+                  <input id="bgTrailingIconControl" type="checkbox" />
+                  <input id="bgTrailingIconName" type="search" placeholder="Search icon…" autocomplete="off" list="bgTrailingIconList" value="chevron-right" />
+                  <datalist id="bgTrailingIconList"></datalist>
+                </div>
+              </label>
+
+              <label class="check-row">
+                <input id="bgDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section id="checkbox" class="section" aria-labelledby="checkbox-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="checkbox-title">Checkbox</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6543:43052</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="cbPreviewState">primary / medium / enabled / unchecked</span>
+              </div>
+              <div class="preview-canvas">
+                <span id="checkboxPreview" class="ui-checkbox ui-checkbox--primary ui-checkbox--medium">
+                  <span class="ui-checkbox__ripple">
+                    <input type="checkbox" id="checkboxPreviewInput" class="ui-checkbox__input" />
+                    <span class="ui-checkbox__box" aria-hidden="true"></span>
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Checkbox controls">
+              <label>
+                Color
+                <select id="cbColorControl">
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="default">Default</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="cbSizeControl">
+                  <option value="small">Small — 38px</option>
+                  <option value="medium" selected>Medium — 42px</option>
+                  <option value="large">Large — 46px</option>
+                </select>
+              </label>
+
+              <label>
+                State preview
+                <select id="cbStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="pressed">Pressed</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="cbCheckedControl" type="checkbox" />
+                Checked
+              </label>
+
+              <label class="check-row">
+                <input id="cbIndeterminateControl" type="checkbox" />
+                Indeterminate
+              </label>
+
+              <label class="check-row">
+                <input id="cbDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Form Label ─── -->
+        <section id="form-label" class="section" aria-labelledby="fl-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="fl-title">Form Label</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 11436:165380</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="flPreviewState">default / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <span id="flPreview" class="ui-form-label">Label</span>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Form Label controls">
+              <label>
+                Color
+                <select id="flColorControl">
+                  <option value="default" selected>Default (text-primary)</option>
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="success">Success</option>
+                </select>
+              </label>
+
+              <label>
+                State
+                <select id="flStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="disabled">Disabled</option>
+                  <option value="error">Error</option>
+                </select>
+              </label>
+
+              <label>
+                Label text
+                <input id="flTextControl" type="text" value="Label" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Input Label ─── -->
+        <section id="input-label" class="section" aria-labelledby="il-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="il-title">Input Label</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 11140:154655</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="ilPreviewState">default / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <label id="ilPreview" class="ui-input-label">Label</label>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Input Label controls">
+              <label>
+                Color
+                <select id="ilColorControl">
+                  <option value="default" selected>Default (text-secondary)</option>
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="success">Success</option>
+                </select>
+              </label>
+
+              <label>
+                State
+                <select id="ilStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="disabled">Disabled</option>
+                  <option value="error">Error</option>
+                </select>
+              </label>
+
+              <label>
+                Label text
+                <input id="ilTextControl" type="text" value="Label" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Form Helper Text ─── -->
+        <section id="form-helper-text" class="section" aria-labelledby="fht-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="fht-title">Form Helper Text</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 11140:154883</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="fhtPreviewState">enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <p id="fhtPreview" class="ui-form-helper-text">Helper text</p>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Form Helper Text controls">
+              <label>
+                State
+                <select id="fhtStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="disabled">Disabled</option>
+                  <option value="error">Error</option>
+                </select>
+              </label>
+
+              <label>
+                Helper text
+                <input id="fhtTextControl" type="text" value="Helper text" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Slider ─── -->
+        <section id="slider" class="section" aria-labelledby="sl-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="sl-title">Slider</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6562:39045</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="slPreviewState">primary / medium / continuous / enabled</span>
+              </div>
+              <div class="preview-canvas" id="slPreviewCanvas" style="padding-top: 56px; padding-bottom: 16px; padding-left: 24px; padding-right: 24px;">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Slider controls">
+              <label>
+                Color
+                <select id="slColorControl">
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                </select>
+              </label>
+              <label>
+                Size
+                <select id="slSizeControl">
+                  <option value="medium">Medium</option>
+                  <option value="small">Small</option>
+                </select>
+              </label>
+              <label>
+                Variant
+                <select id="slVariantControl">
+                  <option value="continuous">Continuous</option>
+                  <option value="marks">Marks</option>
+                  <option value="range">Range</option>
+                </select>
+              </label>
+              <label>
+                State
+                <select id="slStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+              <!-- Single value row (continuous / marks) -->
+              <label id="slSingleValueRow">
+                Value&nbsp;<strong id="slValueDisplay">30</strong>
+                <input type="range" id="slValueControl" min="0" max="100" value="30" style="width:100%;" />
+              </label>
+              <!-- Range rows (range variant only, hidden by default) -->
+              <label id="slLowValueRow" style="display:none;">
+                Low&nbsp;<strong id="slValueLowDisplay">20</strong>
+                <input type="range" id="slValueLowControl" min="0" max="100" value="20" style="width:100%;" />
+              </label>
+              <label id="slHighValueRow" style="display:none;">
+                High&nbsp;<strong id="slValueHighDisplay">70</strong>
+                <input type="range" id="slValueHighControl" min="0" max="100" value="70" style="width:100%;" />
+              </label>
+              <!-- Marks count (marks variant only, hidden by default) -->
+              <label id="slMarksRow" style="display:none;">
+                Mark count
+                <select id="slMarksControl">
+                  <option value="5">5</option>
+                  <option value="3">3</option>
+                  <option value="9">9</option>
+                </select>
+              </label>
+              <label>
+                Tooltip
+                <input type="checkbox" id="slTooltipControl" />
+              </label>
+              <label>
+                Show values
+                <input type="checkbox" id="slValuesControl" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Switch ─── -->
+        <section id="switch" class="section" aria-labelledby="sw-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="sw-title">Switch</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6564:39128</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="swPreviewState">primary / medium / unchecked / enabled</span>
+              </div>
+              <div class="preview-canvas" id="swPreview" style="display:flex;align-items:center;justify-content:center;">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Switch controls">
+              <label>
+                Color
+                <select id="swColorControl">
+                  <option value="primary">Primary</option>
+                  <option value="default">Default</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="success">Success</option>
+                </select>
+              </label>
+              <label>
+                Size
+                <select id="swSizeControl">
+                  <option value="medium">Medium</option>
+                  <option value="small">Small</option>
+                </select>
+              </label>
+              <label>
+                State
+                <select id="swStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+              <label>
+                Checked
+                <input type="checkbox" id="swCheckedControl" checked />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section id="form-control-label" class="section" aria-labelledby="fcl-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="fcl-title">Form Control Label</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 642:114394</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="fclPreviewState">end / primary / medium / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <label id="fclPreview" class="ui-form-control-label ui-form-control-label--end">
+                  <span id="fclCheckbox" class="ui-checkbox ui-checkbox--primary ui-checkbox--medium">
+                    <span class="ui-checkbox__ripple">
+                      <input type="checkbox" id="fclInput" class="ui-checkbox__input" />
+                      <span class="ui-checkbox__box" aria-hidden="true"></span>
+                    </span>
+                  </span>
+                  <span class="ui-form-control-label__label" id="fclLabelText">Label</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Form Control Label controls">
+              <label>
+                Label placement
+                <select id="fclPlacementControl">
+                  <option value="end" selected>End (label right)</option>
+                  <option value="start">Start (label left)</option>
+                  <option value="top">Top (label above)</option>
+                  <option value="bottom">Bottom (label below)</option>
+                </select>
+              </label>
+
+              <label>
+                Control color
+                <select id="fclColorControl">
+                  <option value="primary" selected>Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="default">Default</option>
+                </select>
+              </label>
+
+              <label>
+                Control size
+                <select id="fclSizeControl">
+                  <option value="small">Small — 38px</option>
+                  <option value="medium" selected>Medium — 42px</option>
+                  <option value="large">Large — 46px</option>
+                </select>
+              </label>
+
+              <label>
+                Label text
+                <input id="fclLabelControl" type="text" value="Label" />
+              </label>
+
+              <label class="check-row">
+                <input id="fclCheckedControl" type="checkbox" />
+                Checked
+              </label>
+
+              <label class="check-row">
+                <input id="fclIndeterminateControl" type="checkbox" />
+                Indeterminate
+              </label>
+
+              <label class="check-row">
+                <input id="fclDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── FormControlLabel Radio ─── -->
+        <section id="form-control-label-radio" class="section" aria-labelledby="fcl-radio-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="fcl-radio-title">Form Control Label · Radio</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 634:100262</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="fclrPreviewState">end / primary / medium / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <label id="fclrPreview" class="ui-form-control-label ui-form-control-label--end">
+                  <!-- injected by app.js -->
+                </label>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Form Control Label Radio controls">
+              <label>
+                Label placement
+                <select id="fclrPlacementControl">
+                  <option value="end" selected>End (label right)</option>
+                  <option value="start">Start (label left)</option>
+                  <option value="top">Top (label above)</option>
+                  <option value="bottom">Bottom (label below)</option>
+                </select>
+              </label>
+
+              <label>
+                Radio color
+                <select id="fclrColorControl">
+                  <option value="primary" selected>Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="default">Default</option>
+                </select>
+              </label>
+
+              <label>
+                Radio size
+                <select id="fclrSizeControl">
+                  <option value="small">Small — 38px</option>
+                  <option value="medium" selected>Medium — 42px</option>
+                  <option value="large">Large — 46px</option>
+                </select>
+              </label>
+
+              <label>
+                Label text
+                <input id="fclrLabelControl" type="text" value="Label" />
+              </label>
+
+              <label class="check-row">
+                <input id="fclrCheckedControl" type="checkbox" />
+                Checked
+              </label>
+
+              <label class="check-row">
+                <input id="fclrDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Switch FCL ─── -->
+        <section id="switch-fcl" class="section" aria-labelledby="sfcl-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="sfcl-title">Switch Form Control Label</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 642:114423</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="sfclPreviewState">end / primary / medium / unchecked / enabled</span>
+              </div>
+              <div class="preview-canvas" id="sfclPreview" style="display:flex;align-items:center;justify-content:center;">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Switch FCL controls">
+              <label>
+                Placement
+                <select id="sfclPlacementControl">
+                  <option value="end">End</option>
+                  <option value="start">Start</option>
+                  <option value="top">Top</option>
+                  <option value="bottom">Bottom</option>
+                </select>
+              </label>
+              <label>
+                Color
+                <select id="sfclColorControl">
+                  <option value="primary">Primary</option>
+                  <option value="default">Default</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="success">Success</option>
+                </select>
+              </label>
+              <label>
+                Size
+                <select id="sfclSizeControl">
+                  <option value="medium">Medium</option>
+                  <option value="small">Small</option>
+                </select>
+              </label>
+              <label>
+                State
+                <select id="sfclStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+              <label>
+                Checked
+                <input type="checkbox" id="sfclCheckedControl" checked />
+              </label>
+              <label>
+                Label text
+                <input type="text" id="sfclLabelControl" value="Label" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section id="form-group" class="section" aria-labelledby="fg-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="fg-title">Form Group</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6543:43147</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="fgPreviewState">enabled / 3 items / column</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="fgComposed">
+                  <label id="fgLabel" class="ui-form-label">Label</label>
+                  <div id="fgGroup" class="ui-form-group" role="group"></div>
+                  <p id="fgHelperText" class="ui-form-helper-text">Helper text</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Form Group controls">
+              <label>
+                State
+                <select id="fgStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="disabled">Disabled</option>
+                  <option value="error">Error</option>
+                </select>
+              </label>
+
+              <label>
+                Items
+                <select id="fgItemsControl">
+                  <option value="3" selected>3 items</option>
+                  <option value="5">5 items</option>
+                </select>
+              </label>
+
+              <label>
+                Layout
+                <select id="fgLayoutControl">
+                  <option value="column" selected>Column (default)</option>
+                  <option value="row">Row (horizontal)</option>
+                </select>
+              </label>
+
+              <label>
+                Control size
+                <select id="fgSizeControl">
+                  <option value="small">Small — 38px</option>
+                  <option value="medium" selected>Medium — 42px</option>
+                  <option value="large">Large — 46px</option>
+                </select>
+              </label>
+
+              <label>
+                Control color
+                <select id="fgColorControl">
+                  <option value="primary" selected>Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="default">Default</option>
+                </select>
+              </label>
+
+              <label>
+                Checked items
+                <select id="fgCheckedControl">
+                  <option value="first" selected>First only</option>
+                  <option value="none">None</option>
+                  <option value="half">Half</option>
+                  <option value="all">All</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="fgShowLabelControl" type="checkbox" checked />
+                Show FormLabel
+              </label>
+
+              <label class="check-row">
+                <input id="fgShowHelperControl" type="checkbox" checked />
+                Show FormHelperText
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── RadioGroup ─── -->
+        <section id="radio-group" class="section" aria-labelledby="rg-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="rg-title">Radio Group</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6558:39344</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="rgPreviewState">enabled / 3 items / primary / column</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="rgComposed">
+                  <label id="rgLabel" class="ui-form-label">Label</label>
+                  <div id="rgGroup" class="ui-radio-group" role="radiogroup" aria-labelledby="rgLabel"></div>
+                  <p id="rgHelperText" class="ui-form-helper-text">Helper text</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Radio Group controls">
+              <label>
+                State
+                <select id="rgStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="disabled">Disabled</option>
+                  <option value="error">Error</option>
+                </select>
+              </label>
+
+              <label>
+                Items
+                <select id="rgItemsControl">
+                  <option value="3" selected>3 items</option>
+                  <option value="5">5 items</option>
+                </select>
+              </label>
+
+              <label>
+                Layout
+                <select id="rgLayoutControl">
+                  <option value="column" selected>Column (default)</option>
+                  <option value="row">Row (horizontal)</option>
+                </select>
+              </label>
+
+              <label>
+                Radio size
+                <select id="rgSizeControl">
+                  <option value="small">Small — 38px</option>
+                  <option value="medium" selected>Medium — 42px</option>
+                  <option value="large">Large — 46px</option>
+                </select>
+              </label>
+
+              <label>
+                Radio color
+                <select id="rgColorControl">
+                  <option value="primary" selected>Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="default">Default</option>
+                </select>
+              </label>
+
+              <label>
+                Selected item
+                <select id="rgSelectedControl">
+                  <option value="0" selected>First</option>
+                  <option value="1">Second</option>
+                  <option value="2">Third</option>
+                  <option value="3">Fourth</option>
+                  <option value="4">Fifth</option>
+                  <option value="-1">None</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="rgShowLabelControl" type="checkbox" checked />
+                Show FormLabel
+              </label>
+
+              <label class="check-row">
+                <input id="rgShowHelperControl" type="checkbox" checked />
+                Show FormHelperText
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Switch Group ─── -->
+        <section id="switch-group" class="section" aria-labelledby="sg-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="sg-title">Switch Group</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 642:108242</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="sgPreviewState">enabled / 3 items / primary</span>
+              </div>
+              <div class="preview-canvas" id="sgPreview">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Switch Group controls">
+              <label>
+                State
+                <select id="sgStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="disabled">Disabled</option>
+                  <option value="error">Error</option>
+                </select>
+              </label>
+              <label>
+                Count
+                <select id="sgCountControl">
+                  <option value="3">3</option>
+                  <option value="5">5</option>
+                </select>
+              </label>
+              <label>
+                Color
+                <select id="sgColorControl">
+                  <option value="primary">Primary</option>
+                  <option value="default">Default</option>
+                  <option value="secondary">Secondary</option>
+                </select>
+              </label>
+              <label>
+                Checked
+                <select id="sgCheckedControl">
+                  <option value="first">First</option>
+                  <option value="none">None</option>
+                  <option value="half">Half</option>
+                  <option value="all">All</option>
+                </select>
+              </label>
+              <label>
+                Row layout
+                <input type="checkbox" id="sgRowControl" />
+              </label>
+              <label>
+                Show label
+                <input type="checkbox" id="sgShowLabelControl" checked />
+              </label>
+              <label>
+                Show helper
+                <input type="checkbox" id="sgShowHelperControl" checked />
+              </label>
+              <label>
+                Label text
+                <input type="text" id="sgLabelControl" value="Label" />
+              </label>
+              <label>
+                Helper text
+                <input type="text" id="sgHelperControl" value="Helper text" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Chip ─── -->
+        <section id="chip" class="section" aria-labelledby="chip-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="chip-title">Chip</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6588:47683</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="chipPreviewState">medium / default / filled</span>
+              </div>
+              <div class="preview-canvas" id="chipPreview">
+                <!-- injected by app.js -->
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Chip controls">
+              <label>
+                Size
+                <select id="chipSizeControl">
+                  <option value="medium" selected>Medium — 32px</option>
+                  <option value="small">Small — 24px</option>
+                </select>
+              </label>
+
+              <label>
+                Color
+                <select id="chipColorControl">
+                  <option value="default" selected>Default</option>
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                </select>
+              </label>
+
+              <label>
+                Variant
+                <select id="chipVariantControl">
+                  <option value="filled" selected>Filled</option>
+                  <option value="outlined">Outlined</option>
+                </select>
+              </label>
+
+              <label>
+                Label text
+                <input id="chipLabelControl" type="text" value="Chip" />
+              </label>
+
+              <label class="check-row">
+                <input id="chipDeleteControl" type="checkbox" checked />
+                Show delete icon
+              </label>
+
+              <label class="check-row">
+                <input id="chipAvatarControl" type="checkbox" />
+                Show avatar
+              </label>
+
+              <label class="check-row">
+                <input id="chipClickableControl" type="checkbox" />
+                Clickable
+              </label>
+
+              <label class="check-row">
+                <input id="chipDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── FAB ─── -->
+        <section id="fab" class="section" aria-labelledby="fab-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="fab-title">FAB</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6556:38264</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="fabPreviewState">round / large / primary</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="fabPreview">
+                  <!-- injected by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="FAB controls">
+              <label>
+                Variant
+                <select id="fabVariantControl">
+                  <option value="round" selected>Round (icon only)</option>
+                  <option value="extended">Extended (icon + label)</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="fabSizeControl">
+                  <option value="large" selected>Large</option>
+                  <option value="medium">Medium</option>
+                  <option value="small">Small</option>
+                </select>
+              </label>
+
+              <label>
+                Color
+                <select id="fabColorControl">
+                  <option value="primary" selected>Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="default">Default</option>
+                  <option value="inherit">Inherit</option>
+                </select>
+              </label>
+
+              <label id="fabLabelRow">
+                Label text
+                <input id="fabLabelControl" type="text" value="Label" />
+              </label>
+
+              <label class="check-row">
+                <input id="fabIconControl" type="checkbox" checked />
+                Show icon
+              </label>
+
+              <label class="check-row">
+                <input id="fabDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Radio ─── -->
+        <section id="radio" class="section" aria-labelledby="radio-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="radio-title">Radio</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6558:39273</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="radioPreviewState">primary / medium / enabled / unchecked</span>
+              </div>
+              <div class="preview-canvas">
+                <span id="radioPreview" class="ui-radio ui-radio--primary ui-radio--medium">
+                  <span class="ui-radio__ripple">
+                    <input type="radio" id="radioPreviewInput" class="ui-radio__input" />
+                    <span class="ui-radio__circle" aria-hidden="true"></span>
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Radio controls">
+              <label>
+                Color
+                <select id="radioColorControl">
+                  <option value="primary" selected>Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="error">Error</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                  <option value="info">Info</option>
+                  <option value="default">Default</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="radioSizeControl">
+                  <option value="small">Small — 38px</option>
+                  <option value="medium" selected>Medium — 42px</option>
+                  <option value="large">Large — 46px</option>
+                </select>
+              </label>
+
+              <label>
+                State preview
+                <select id="radioStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="pressed">Pressed</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="radioCheckedControl" type="checkbox" />
+                Checked
+              </label>
+
+              <label class="check-row">
+                <input id="radioDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Star ─── -->
+        <section id="star" class="section" aria-labelledby="star-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="star-title">Star</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6562:39569</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="starPreviewState">full / medium</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="starPreview">
+                  <!-- injected by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Star controls">
+              <label>
+                Active
+                <select id="starActiveControl">
+                  <option value="full" selected>Full (gold)</option>
+                  <option value="half">Half (gold + grey)</option>
+                  <option value="empty">Empty (grey outline)</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="starSizeControl">
+                  <option value="small">Small — 18px</option>
+                  <option value="medium" selected>Medium — 24px</option>
+                  <option value="large">Large — 30px</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="starHoveredControl" type="checkbox" />
+                Hovered (ripple ring)
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Rating ─── -->
+        <section id="rating" class="section" aria-labelledby="rating-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="rating-title">Rating</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6562:39624</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="ratingPreviewState">2.5 / 5 · medium · interactive</span>
+              </div>
+              <div class="preview-canvas">
+                <span id="ratingPreview" class="ui-rating ui-rating--medium ui-rating--interactive" role="img" aria-label="2.5 out of 5 stars">
+                  <!-- injected by app.js -->
+                </span>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Rating controls">
+              <label>
+                Value
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <input id="ratingValueControl" type="range" min="0" max="5" step="0.5" value="2.5" style="flex:1;" />
+                  <span id="ratingValueDisplay" style="min-width:24px; text-align:right;">2.5</span>
+                </div>
+              </label>
+
+              <label>
+                Size
+                <select id="ratingSizeControl">
+                  <option value="small">Small — 18px</option>
+                  <option value="medium" selected>Medium — 24px</option>
+                  <option value="large">Large — 30px</option>
+                </select>
+              </label>
+
+              <label>
+                Precision
+                <select id="ratingPrecisionControl">
+                  <option value="0.5" selected>Half (0.5 step)</option>
+                  <option value="1">Whole (1 step)</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="ratingDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+
+              <label class="check-row">
+                <input id="ratingReadOnlyControl" type="checkbox" />
+                Read-only
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── MenuItem ─── -->
+        <section id="menu-item" class="section" aria-labelledby="menu-item-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Atoms</p>
+              <h2 id="menu-item-title">Menu Item</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6576:50735</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="menuItemPreviewState">enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <!-- Bare list wrapper for semantic correctness; no paper/shadow — that belongs to MenuList -->
+                <ul id="menuItemPreview" role="menu" style="list-style:none;margin:0;padding:0;min-width:180px;max-width:280px;">
+                  <!-- injected by app.js -->
+                </ul>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="MenuItem controls">
+              <label>
+                Label
+                <input id="miLabelControl" type="text" value="Menu Item" />
+              </label>
+
+              <label>
+                State
+                <select id="miStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="selected">Selected</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="miDenseControl" type="checkbox" />
+                Dense
+              </label>
+
+              <label class="check-row">
+                <input id="miDividerControl" type="checkbox" />
+                Divider
+              </label>
+
+              <label class="check-row">
+                <input id="miIconControl" type="checkbox" />
+                Left icon
+              </label>
+
+              <label>
+                Right text
+                <input id="miRightTextControl" type="text" value="" placeholder="e.g. ⌘C" />
+              </label>
+
+              <label class="check-row">
+                <input id="miDisableGuttersControl" type="checkbox" />
+                Disable gutters
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── MenuList ─── -->
+        <section id="menu-list" class="section" aria-labelledby="menu-list-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="menu-list-title">Menu List</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 11404:174321</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="menuListPreviewState">default / 3 items</span>
+              </div>
+              <div class="preview-canvas">
+                <!-- Paper wrapper provides the visual surface; MenuList is just the <ul> -->
+                <div id="menuListPaper" style="background:var(--color-background-paper,#fff);border-radius:4px;box-shadow:0px 2px 1px -1px rgba(0,0,0,.2),0px 1px 1px 0px rgba(0,0,0,.14),0px 1px 3px 0px rgba(0,0,0,.12);display:inline-block;min-width:180px;">
+                  <ul id="menuListPreview" class="ui-menu-list" role="menu">
+                    <!-- injected by app.js -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="MenuList controls">
+              <label>
+                Items
+                <select id="mlCountControl">
+                  <option value="3" selected>3 items</option>
+                  <option value="5">5 items</option>
+                </select>
+              </label>
+
+              <label>
+                Selected
+                <select id="mlSelectedControl">
+                  <option value="-1" selected>None</option>
+                  <option value="0">1st item</option>
+                  <option value="1">2nd item</option>
+                  <option value="2">3rd item</option>
+                </select>
+              </label>
+
+              <label>
+                Disabled
+                <select id="mlDisabledControl">
+                  <option value="-1" selected>None</option>
+                  <option value="0">1st item</option>
+                  <option value="1">2nd item</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="mlDenseControl" type="checkbox" />
+                Dense
+              </label>
+
+              <label class="check-row">
+                <input id="mlDisableGuttersControl" type="checkbox" />
+                Disable gutters
+              </label>
+
+              <label>
+                Dividers
+                <select id="mlDividerControl">
+                  <option value="none" selected>None</option>
+                  <option value="first">After 1st item</option>
+                  <option value="all">All items</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="mlIconControl" type="checkbox" />
+                Left icon
+              </label>
+
+              <label>
+                Right text
+                <input id="mlRightTextControl" type="text" value="" placeholder="e.g. ⌘C" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Menu ─── -->
+        <section id="menu" class="section" aria-labelledby="menu-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="menu-title">Menu</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 11402:158079</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="menuPreviewState">fixed-width / 3 items</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="menuPreview" class="ui-menu ui-menu--fixed-width">
+                  <ul class="ui-menu-list" role="menu">
+                    <!-- injected by app.js -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Menu controls">
+              <label>
+                Items
+                <select id="menuCountControl">
+                  <option value="3" selected>3 items</option>
+                  <option value="5">5 items</option>
+                  <option value="7">7 items</option>
+                </select>
+              </label>
+
+              <label>
+                Selected
+                <select id="menuSelectedControl">
+                  <option value="-1" selected>None</option>
+                  <option value="0">1st item</option>
+                  <option value="1">2nd item</option>
+                  <option value="2">3rd item</option>
+                </select>
+              </label>
+
+              <label>
+                Dividers
+                <select id="menuDividerControl">
+                  <option value="none" selected>None</option>
+                  <option value="first">After 1st item</option>
+                  <option value="all">All items</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="menuAutoWidthControl" type="checkbox" />
+                Auto width
+              </label>
+
+              <label class="check-row">
+                <input id="menuMaxHeightControl" type="checkbox" />
+                Max height (scroll)
+              </label>
+
+              <label class="check-row">
+                <input id="menuDenseControl" type="checkbox" />
+                Dense
+              </label>
+
+              <label class="check-row">
+                <input id="menuIconControl" type="checkbox" />
+                Left icon
+              </label>
+
+              <label>
+                Right text
+                <input id="menuRightTextControl" type="text" value="" placeholder="e.g. ⌘C" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── Autocomplete ─── -->
+        <section id="autocomplete" class="section" aria-labelledby="ac-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="ac-title">Autocomplete</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6570:49856</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="acPreviewState">single / closed / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="acPreview" class="ui-autocomplete" style="width:280px;">
+                  <!-- injected by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Autocomplete controls">
+              <label>
+                Mode
+                <select id="acModeControl">
+                  <option value="single" selected>Single value</option>
+                  <option value="multiple">Multiple (chips)</option>
+                </select>
+              </label>
+
+              <label>
+                State
+                <select id="acStateControl">
+                  <option value="closed" selected>Closed</option>
+                  <option value="open">Open (dropdown visible)</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="acSizeControl">
+                  <option value="medium" selected>Medium — 56px</option>
+                  <option value="small">Small — 40px</option>
+                </select>
+              </label>
+
+              <label>
+                Value
+                <input id="acValueControl" type="text" value="Option 1" />
+              </label>
+
+              <label>
+                Chips (multiple mode)
+                <select id="acChipsControl">
+                  <option value="0">None</option>
+                  <option value="1">1 chip</option>
+                  <option value="2" selected>2 chips</option>
+                  <option value="3">3 chips</option>
+                </select>
+              </label>
+
+              <label>
+                Label
+                <input id="acLabelControl" type="text" value="Option" />
+              </label>
+
+              <label>
+                Start icon
+                <div class="check-input-row">
+                  <input id="acStartAdornControl" type="checkbox" />
+                  <input id="acStartIconControl" type="search" placeholder="icon name" autocomplete="off" list="acIconList" value="search" />
+                  <datalist id="acIconList"></datalist>
+                </div>
+              </label>
+
+              <label>
+                Helper text
+                <div class="check-input-row">
+                  <input id="acHelperShowControl" type="checkbox" checked />
+                  <input id="acHelperTextControl" type="text" value="Helper text" />
+                </div>
+              </label>
+
+              <label>
+                Helper / field state
+                <select id="acHelperStateControl">
+                  <option value="normal" selected>Normal</option>
+                  <option value="error">Error</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="acDisabledControl" type="checkbox" />
+                Disabled
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Select -->
+        <section id="select" class="section" aria-labelledby="select-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="select-title">Select</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6570:41424</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="selectPreviewState">outlined / medium / enabled / value</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="selectPreview" class="ui-select ui-select--outlined ui-select--medium ui-select--enabled ui-select--has-value">
+                  <!-- injected by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Select controls">
+              <label>
+                Variant
+                <select id="selectVariantControl">
+                  <option value="standard">Standard</option>
+                  <option value="filled">Filled</option>
+                  <option value="outlined" selected>Outlined</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="selectSizeControl">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                </select>
+              </label>
+
+              <label>
+                State preview
+                <select id="selectStateControl">
+                  <option value="enabled">Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="error">Error</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label>
+                Value
+                <input id="selectValueControl" type="text" value="Value" />
+              </label>
+
+              <label>
+                Indicator icon
+                <input id="selectIndicatorIconControl" type="search" placeholder="icon name" autocomplete="off" list="selectIconList" value="chevron-down" />
+              </label>
+
+              <label>
+                Roundness
+                <select id="selectRadiusControl">
+                  <option value="0px">Sharp — 0</option>
+                  <option value="var(--radius-base)" selected>Default — 4px</option>
+                  <option value="var(--radius-8)">8px</option>
+                  <option value="var(--radius-12)">12px</option>
+                  <option value="var(--radius-16)">16px</option>
+                  <option value="var(--radius-20)">20px</option>
+                  <option value="var(--radius-24)">24px</option>
+                  <option value="var(--radius-32)">32px</option>
+                  <option value="var(--radius-36)">36px</option>
+                  <option value="var(--radius-40)">40px</option>
+                  <option value="var(--radius-48)">48px</option>
+                  <option value="var(--radius-56)">56px</option>
+                </select>
+              </label>
+
+              <label class="check-row">
+                <input id="selectOpenControl" type="checkbox" />
+                Open menu
+              </label>
+
+              <label class="check-row">
+                <input id="selectActiveControl" type="checkbox" />
+                Active
+              </label>
+
+              <label class="check-row">
+                <input id="selectHelperControl" type="checkbox" />
+                Helper text
+              </label>
+
+              <label>
+                Start adornment
+                <div class="check-input-row">
+                  <input id="selectStartAdornControl" type="checkbox" checked />
+                  <input id="selectStartIconControl" type="search" placeholder="icon name" autocomplete="off" list="selectIconList" value="mail" />
+                  <datalist id="selectIconList"></datalist>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Text Field ──────────────────────────────────────────────────── -->
+        <section id="text-field" class="section" aria-labelledby="text-field-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="text-field-title">Text Field</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 6570:48313</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="tfPreviewState">outlined / medium / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="tfPreview">
+                  <!-- injected by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Text Field controls">
+              <label>
+                Variant
+                <select id="tfVariantControl">
+                  <option value="outlined" selected>Outlined</option>
+                  <option value="filled">Filled</option>
+                  <option value="standard">Standard</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="tfSizeControl">
+                  <option value="medium" selected>Medium</option>
+                  <option value="small">Small</option>
+                </select>
+              </label>
+
+              <label>
+                State
+                <select id="tfStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="error">Error</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label>
+                Label
+                <input id="tfLabelControl" type="text" value="Label" />
+              </label>
+
+              <label>
+                Value
+                <div class="check-input-row">
+                  <input id="tfHasValueControl" type="checkbox" checked />
+                  <input id="tfValueControl" type="text" value="Value" />
+                </div>
+              </label>
+
+              <label class="check-row">
+                <input id="tfHelperControl" type="checkbox" />
+                Helper text
+              </label>
+              <label>
+                <input id="tfHelperTextControl" type="text" value="Helper text" />
+              </label>
+
+              <label>
+                Start adornment
+                <div class="check-input-row">
+                  <input id="tfStartAdornControl" type="checkbox" />
+                  <input id="tfStartIconControl" type="search" placeholder="icon name" autocomplete="off" list="tfIconList" value="search" />
+                  <datalist id="tfIconList"></datalist>
+                </div>
+              </label>
+
+              <label>
+                End adornment
+                <div class="check-input-row">
+                  <input id="tfEndAdornControl" type="checkbox" />
+                  <input id="tfEndIconControl" type="search" placeholder="icon name" autocomplete="off" list="tfIconList" value="circle-x" />
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Multiline Text Field ─────────────────────────────────────────── -->
+        <section id="multiline-text-field" class="section" aria-labelledby="mltf-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Molecules</p>
+              <h2 id="mltf-title">Text Field Multiline</h2>
+            </div>
+            <span class="badge">MUI for Figma v7.2 - node 7551:51690</span>
+          </div>
+
+          <div class="component-layout">
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span>Canvas</span>
+                <span id="mltfPreviewState">outlined / rows-4 / enabled</span>
+              </div>
+              <div class="preview-canvas">
+                <div id="mltfPreview">
+                  <!-- injected by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel" aria-label="Multiline Text Field controls">
+              <label>
+                Variant
+                <select id="mltfVariantControl">
+                  <option value="outlined" selected>Outlined</option>
+                  <option value="filled">Filled</option>
+                  <option value="standard">Standard</option>
+                </select>
+              </label>
+
+              <label>
+                Size
+                <select id="mltfSizeControl">
+                  <option value="medium" selected>Medium</option>
+                  <option value="small">Small</option>
+                </select>
+              </label>
+
+              <label>
+                State
+                <select id="mltfStateControl">
+                  <option value="enabled" selected>Enabled</option>
+                  <option value="hovered">Hovered</option>
+                  <option value="focused">Focused</option>
+                  <option value="error">Error</option>
+                  <option value="disabled">Disabled</option>
+                </select>
+              </label>
+
+              <label>
+                Row mode
+                <select id="mltfRowModeControl">
+                  <option value="flexible">Flexible (auto)</option>
+                  <option value="rows" selected>Fixed rows</option>
+                  <option value="minRows">Min rows</option>
+                  <option value="maxRows">Max rows</option>
+                </select>
+              </label>
+
+              <label>
+                Row count
+                <select id="mltfRowCountControl">
+                  <option value="4" selected>4 rows</option>
+                  <option value="6">6 rows</option>
+                  <option value="8">8 rows</option>
+                </select>
+              </label>
+
+              <label>
+                Value
+                <div class="check-input-row">
+                  <input id="mltfHasValueControl" type="checkbox" checked />
+                  <textarea id="mltfValueControl" rows="2">First line&#10;Second line</textarea>
+                </div>
+              </label>
+
+              <label class="check-row">
+                <input id="mltfHelperControl" type="checkbox" />
+                Helper text
+              </label>
+              <label>
+                <input id="mltfHelperTextControl" type="text" value="Helper text" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div id="muiComponentSections"></div>
+
+        <section id="mui-catalog" class="section" aria-labelledby="mui-catalog-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">No-Figma expansion</p>
+              <h2 id="mui-catalog-title">MUI component catalog</h2>
+            </div>
+            <span class="badge" id="muiCatalogCount">Material UI</span>
+          </div>
+
+          <div class="catalog-hero section-body">
+            <div>
+              <p class="eyebrow">Expanded source</p>
+              <h3>Original Figma-built components plus every MUI component now available from ui-next.</h3>
+              <p>
+                Filled chips mark components this explorer already had from the Figma workflow.
+                Outlined chips mark new components now available directly from Material UI.
+              </p>
+            </div>
+            <label class="search-field">
+              <span>Search components</span>
+              <input id="muiCatalogSearch" type="search" placeholder="Button, Dialog, Table..." />
+            </label>
+          </div>
+
+          <div class="mui-catalog-grid" id="muiCatalogGrid"></div>
+
+          <div class="mui-all-preview-wrap">
+            <div class="mui-preview-frame-head">
+              <div>
+                <p class="eyebrow">All exported previews</p>
+                <h3>Every MUI component available in ui-next</h3>
+              </div>
+              <span class="badge" id="muiPreviewCount">Preview grid</span>
+            </div>
+            <div class="mui-all-preview-grid" id="muiAllPreviewGrid"></div>
+          </div>
+
+          <div class="mui-preview-frame-wrap">
+            <div class="mui-preview-frame-head">
+              <div>
+                <p class="eyebrow">Rendered previews</p>
+                <h3>Live Material UI gallery</h3>
+              </div>
+              <span class="badge">React render</span>
+            </div>
+            <iframe
+              class="mui-preview-frame"
+              title="Live Material UI component previews"
+              src="../mui-explorer/dist/index.html"
+            ></iframe>
+          </div>
+        </section>
+
+        <section id="tokens" class="section" aria-labelledby="tokens-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Design tokens</p>
+              <h2 id="tokens-title">Token inventory</h2>
+            </div>
+            <span class="badge">Generated from Figma</span>
+          </div>
+          <div class="token-grid" id="tokenGrid"></div>
+          <div class="type-specimen" id="typeSpecimen" aria-label="Typography specimen"></div>
+        </section>
+
+        <section id="icons" class="section" aria-labelledby="icons-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Lucide</p>
+              <h2 id="icons-title">Icon registry</h2>
+            </div>
+            <span class="badge" id="iconCount">0 icons</span>
+          </div>
+
+          <div class="icon-toolbar">
+            <label>
+              Search icons
+              <input id="iconSearch" type="search" placeholder="Search by name, e.g. arrow, save, menu" />
+            </label>
+            <span id="iconStatus">Showing all icons</span>
+          </div>
+
+          <div class="icon-grid" id="iconGrid" aria-label="Lucide icon grid"></div>
+        </section>
+
+        <section id="metadata" class="section" aria-labelledby="metadata-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">AI contract</p>
+              <h2 id="metadata-title">Button metadata</h2>
+            </div>
+            <span class="badge">ComponentMeta</span>
+          </div>
+          <div class="metadata-grid" id="metadataGrid"></div>
+        </section>
+
+        <section id="patterns" class="section" aria-labelledby="patterns-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Composition</p>
+              <h2 id="patterns-title">Reusable patterns</h2>
+            </div>
+            <span class="badge">AI-readable</span>
+          </div>
+          <div class="pattern-list" id="patternList"></div>
+        </section>
+
+        <section id="updates" class="section" aria-labelledby="updates-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Roadmap</p>
+              <h2 id="updates-title">What gets updated here</h2>
+            </div>
+            <span class="badge">Living system</span>
+          </div>
+          <div class="update-grid" id="updateGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./lucide-icons.generated.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

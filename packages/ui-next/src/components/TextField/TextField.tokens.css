@@ -1,0 +1,588 @@
+/* ═══════════════════════════════════════════════════
+   TextField  (covers TextField + MultilineTextField)
+   Figma node: 6570-48313  /  7551-51690
+   ═══════════════════════════════════════════════════
+
+   Three variants  ×  two sizes  ×  five states
+   ─────────────────────────────────────────────────
+   Variants : outlined | filled | standard
+   Sizes    : medium (56 px)  |  small (40 / 48 px)
+   States   : enabled | hovered | focused | error | disabled
+
+   Class convention
+   ─────────────────────────────────────────────────
+   .ui-text-field                — root
+   .ui-text-field--outlined      — variant modifier
+   .ui-text-field--filled
+   .ui-text-field--standard
+   .ui-text-field--small         — size modifier (default = medium)
+   .ui-text-field--hovered       — state modifiers
+   .ui-text-field--focused
+   .ui-text-field--error
+   .ui-text-field--disabled
+   .ui-text-field--active        — has-value OR focused (label floats)
+   .ui-text-field--multiline     — multiline modifier
+   .ui-text-field--has-start-adornment
+   .ui-text-field--has-end-adornment
+
+   Children
+   ─────────────────────────────────────────────────
+   .ui-text-field__field         — main flex row (position: relative)
+     .ui-text-field__label       — floating label (position: absolute)
+     .ui-text-field__start-adornment
+     .ui-text-field__content     — value / placeholder area
+     .ui-text-field__end-adornment
+     .ui-text-field__fieldset    — outlined notch border (absolute)
+       .ui-text-field__legend    — creates the notch gap
+     .ui-text-field__underline   — filled / standard active indicator
+   .ui-text-field__helper        — helper / error text below field
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Root ─────────────────────────────────────────────────────────────────── */
+
+.ui-text-field {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 200px;
+  vertical-align: top;
+}
+
+/* ─── Field ────────────────────────────────────────────────────────────────── */
+
+.ui-text-field__field {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  position: relative;
+  box-sizing: border-box;
+  cursor: text;
+}
+
+/* ═══════════════════════════════════════════════════
+   OUTLINED
+   ═══════════════════════════════════════════════════ */
+
+.ui-text-field--outlined .ui-text-field__field {
+  border-radius: 4px;
+  padding: 0 14px;
+  min-height: 56px;
+}
+
+.ui-text-field--outlined.ui-text-field--small .ui-text-field__field {
+  min-height: 40px;
+}
+
+/* When start adornment is present, remove left padding (adornment provides it) */
+.ui-text-field--outlined.ui-text-field--has-start-adornment .ui-text-field__field {
+  padding-left: 0;
+}
+
+/* When end adornment is present, keep right padding to match Autocomplete */
+.ui-text-field--outlined.ui-text-field--has-end-adornment .ui-text-field__field {
+  padding-right: 40px;
+}
+
+/* ── Notched fieldset border ── */
+
+.ui-text-field--outlined .ui-text-field__fieldset {
+  position: absolute;
+  inset: -5px 0 0;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+  pointer-events: none;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.ui-text-field--outlined.ui-text-field--hovered .ui-text-field__fieldset {
+  border-color: rgba(0, 0, 0, 0.87);
+}
+
+.ui-text-field--outlined.ui-text-field--focused .ui-text-field__fieldset {
+  border: 2px solid #1976d2;
+}
+
+.ui-text-field--outlined.ui-text-field--error .ui-text-field__fieldset {
+  border-color: #d32f2f !important;
+}
+
+.ui-text-field--outlined.ui-text-field--focused.ui-text-field--error .ui-text-field__fieldset {
+  border: 2px solid #d32f2f;
+}
+
+.ui-text-field--outlined.ui-text-field--disabled .ui-text-field__fieldset {
+  border-color: rgba(0, 0, 0, 0.26) !important;
+}
+
+/* ── Legend creates the notch gap ── */
+
+.ui-text-field--outlined .ui-text-field__legend {
+  float: unset;
+  width: auto;
+  max-width: 0.01px;
+  height: 11px;
+  padding: 0;
+  font-size: 0.75rem;
+  visibility: hidden;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: max-width 100ms cubic-bezier(0, 0, 0.2, 1) 50ms;
+  line-height: 0;
+}
+
+.ui-text-field--outlined .ui-text-field__legend > span {
+  display: inline-block;
+  padding: 0 5px;
+  visibility: hidden;
+}
+
+.ui-text-field--outlined.ui-text-field--active .ui-text-field__legend {
+  max-width: 1000px;
+  transition: max-width 100ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+}
+
+/* ── Floating label — outlined ── */
+
+.ui-text-field--outlined .ui-text-field__label {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  transform: translate(0, 17px) scale(1);
+  transform-origin: top left;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: 1rem;
+  line-height: 1.4375em;
+  color: rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1), color 200ms ease;
+}
+
+.ui-text-field--outlined.ui-text-field--small .ui-text-field__label {
+  transform: translate(0, 8px) scale(1);
+}
+
+.ui-text-field--outlined.ui-text-field--active .ui-text-field__label {
+  transform: translate(0, -9px) scale(0.75);
+  background-color: var(--color-background-paper, #fff);
+  padding: 0 2px;
+}
+
+.ui-text-field--outlined.ui-text-field--focused .ui-text-field__label {
+  color: #1976d2;
+}
+
+.ui-text-field--outlined.ui-text-field--error .ui-text-field__label {
+  color: #d32f2f;
+}
+
+.ui-text-field--outlined.ui-text-field--disabled .ui-text-field__label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* With start adornment, shift resting label to the right */
+.ui-text-field--outlined.ui-text-field--has-start-adornment .ui-text-field__label {
+  left: 40px; /* 14px adornment-pad-left + 20px icon + 6px gap */
+}
+
+.ui-text-field--outlined.ui-text-field--has-start-adornment.ui-text-field--active .ui-text-field__label {
+  left: 14px; /* float back to notch position */
+}
+
+/* ── Content — outlined ── */
+
+.ui-text-field--outlined .ui-text-field__content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  /* Active: push value down below the floating label's 14px top padding */
+  padding: 14px 0 10px;
+}
+
+.ui-text-field--outlined:not(.ui-text-field--active) .ui-text-field__content {
+  padding: 0;
+  align-self: center;
+}
+
+.ui-text-field--outlined.ui-text-field--small .ui-text-field__content {
+  padding: 9px 0 7px;
+}
+
+.ui-text-field--outlined.ui-text-field--small:not(.ui-text-field--active) .ui-text-field__content {
+  padding: 0;
+  align-self: center;
+}
+
+/* ═══════════════════════════════════════════════════
+   FILLED
+   ═══════════════════════════════════════════════════ */
+
+.ui-text-field--filled .ui-text-field__field {
+  border-radius: 4px 4px 0 0;
+  background-color: rgba(0, 0, 0, 0.06);
+  padding: 0 12px;
+  min-height: 56px;
+  overflow: hidden;
+}
+
+.ui-text-field--filled.ui-text-field--small .ui-text-field__field {
+  min-height: 48px;
+}
+
+.ui-text-field--filled.ui-text-field--hovered .ui-text-field__field {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+.ui-text-field--filled.ui-text-field--disabled .ui-text-field__field {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+/* ── Floating label — filled ── */
+
+.ui-text-field--filled .ui-text-field__label {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  transform: translate(0, 16px) scale(1);
+  transform-origin: top left;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: 1rem;
+  line-height: 1.4375em;
+  color: rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1), color 200ms ease;
+}
+
+.ui-text-field--filled.ui-text-field--small .ui-text-field__label {
+  transform: translate(0, 13px) scale(1);
+}
+
+.ui-text-field--filled.ui-text-field--active .ui-text-field__label {
+  transform: translate(0, 7px) scale(0.75);
+}
+
+.ui-text-field--filled.ui-text-field--focused .ui-text-field__label {
+  color: #1976d2;
+}
+
+.ui-text-field--filled.ui-text-field--error .ui-text-field__label {
+  color: #d32f2f;
+}
+
+.ui-text-field--filled.ui-text-field--disabled .ui-text-field__label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* With start adornment, shift resting label right */
+.ui-text-field--filled.ui-text-field--has-start-adornment .ui-text-field__label {
+  left: 40px;
+}
+
+.ui-text-field--filled.ui-text-field--has-start-adornment.ui-text-field--active .ui-text-field__label {
+  left: 12px;
+}
+
+/* ── Content — filled ── */
+
+.ui-text-field--filled .ui-text-field__content {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+  /* Push value text below the label area:
+     24px (shrunken label) + 4px gap → start at 28px → pad to ~25px */
+  padding: 25px 0 8px;
+}
+
+.ui-text-field--filled.ui-text-field--small .ui-text-field__content {
+  padding: 20px 0 4px;
+}
+
+/* ── Underline — filled ── */
+
+.ui-text-field--filled .ui-text-field__underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+  transition: background-color 0.15s ease, height 0.15s ease;
+}
+
+.ui-text-field--filled.ui-text-field--hovered .ui-text-field__underline {
+  background-color: rgba(0, 0, 0, 0.87);
+}
+
+.ui-text-field--filled.ui-text-field--focused .ui-text-field__underline {
+  height: 2px;
+  background-color: #1976d2;
+}
+
+.ui-text-field--filled.ui-text-field--error .ui-text-field__underline {
+  height: 2px;
+  background-color: #d32f2f;
+}
+
+.ui-text-field--filled.ui-text-field--disabled .ui-text-field__underline {
+  background-color: transparent;
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.42);
+  height: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   STANDARD
+   ═══════════════════════════════════════════════════ */
+
+.ui-text-field--standard .ui-text-field__field {
+  padding: 0;
+  min-height: 48px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+  transition: border-bottom-color 0.15s ease;
+}
+
+.ui-text-field--standard.ui-text-field--hovered .ui-text-field__field {
+  border-bottom-color: rgba(0, 0, 0, 0.87);
+}
+
+.ui-text-field--standard.ui-text-field--focused .ui-text-field__field {
+  border-bottom: 2px solid #1976d2;
+  /* Compensate for extra 1 px so content doesn't jump */
+  margin-bottom: -1px;
+}
+
+.ui-text-field--standard.ui-text-field--error .ui-text-field__field {
+  border-bottom: 2px solid #d32f2f;
+  margin-bottom: -1px;
+}
+
+.ui-text-field--standard.ui-text-field--disabled .ui-text-field__field {
+  border-bottom-style: dotted;
+}
+
+/* ── Floating label — standard ── */
+
+.ui-text-field--standard .ui-text-field__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(0, 20px) scale(1);
+  transform-origin: top left;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: 1rem;
+  line-height: 1.4375em;
+  color: rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1), color 200ms ease;
+}
+
+.ui-text-field--standard.ui-text-field--small .ui-text-field__label {
+  transform: translate(0, 16px) scale(1);
+}
+
+.ui-text-field--standard.ui-text-field--active .ui-text-field__label {
+  transform: translate(0, 0) scale(0.75);
+}
+
+.ui-text-field--standard.ui-text-field--focused .ui-text-field__label {
+  color: #1976d2;
+}
+
+.ui-text-field--standard.ui-text-field--error .ui-text-field__label {
+  color: #d32f2f;
+}
+
+.ui-text-field--standard.ui-text-field--disabled .ui-text-field__label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* ── Content — standard ── */
+
+.ui-text-field--standard .ui-text-field__content {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+  padding: 20px 0 4px;
+}
+
+.ui-text-field--standard.ui-text-field--small .ui-text-field__content {
+  padding: 16px 0 4px;
+}
+
+/* ═══════════════════════════════════════════════════
+   VALUE / PLACEHOLDER
+   ═══════════════════════════════════════════════════ */
+
+.ui-text-field__value {
+  display: block;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: 1rem;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: rgba(0, 0, 0, 0.87);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-text-field--disabled .ui-text-field__value {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.ui-text-field__placeholder {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* ═══════════════════════════════════════════════════
+   START / END ADORNMENTS
+   ═══════════════════════════════════════════════════ */
+
+.ui-text-field__start-adornment,
+.ui-text-field__end-adornment {
+  display: flex;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.54);
+  flex-shrink: 0;
+}
+
+/* ── Outlined adornments ── */
+
+.ui-text-field--outlined .ui-text-field__start-adornment {
+  padding: 0 8px 0 14px;
+  align-self: center;
+}
+
+/* When label is active, stretch so the icon aligns with the value text */
+.ui-text-field--outlined.ui-text-field--active .ui-text-field__start-adornment {
+  align-self: stretch;
+  padding-top: 14px;
+  padding-bottom: 10px;
+  align-items: center;
+}
+
+/* End adornment: absolute-positioned like Autocomplete */
+.ui-text-field--outlined .ui-text-field__end-adornment {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ui-text-field--outlined.ui-text-field--active .ui-text-field__end-adornment {
+  top: calc(50% + 2px);
+}
+
+/* ── Filled / Standard adornments ── */
+
+.ui-text-field--filled .ui-text-field__start-adornment,
+.ui-text-field--standard .ui-text-field__start-adornment {
+  align-self: flex-end;
+  padding: 0 8px 8px 0;
+}
+
+.ui-text-field--filled .ui-text-field__end-adornment,
+.ui-text-field--standard .ui-text-field__end-adornment {
+  align-self: flex-end;
+  padding: 0 0 8px;
+}
+
+/* Disable adornment color when field is disabled */
+.ui-text-field--disabled .ui-text-field__start-adornment,
+.ui-text-field--disabled .ui-text-field__end-adornment {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.ui-text-field__start-adornment svg,
+.ui-text-field__end-adornment svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════
+   HELPER TEXT
+   ═══════════════════════════════════════════════════ */
+
+.ui-text-field__helper {
+  margin: 3px 0 0;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.66;
+  letter-spacing: 0.4px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+
+.ui-text-field__helper--error {
+  color: #d32f2f;
+}
+
+.ui-text-field--disabled .ui-text-field__helper {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* ═══════════════════════════════════════════════════
+   MULTILINE
+   ═══════════════════════════════════════════════════ */
+
+/* Value wraps instead of truncating */
+.ui-text-field--multiline .ui-text-field__value {
+  white-space: pre-wrap;
+  overflow: visible;
+  text-overflow: initial;
+  word-break: break-word;
+}
+
+/* Content area becomes block-level to grow with text */
+.ui-text-field--multiline .ui-text-field__content {
+  align-items: flex-start;
+}
+
+/* Fixed row heights (1 line-height = 24px) */
+.ui-text-field--multiline.ui-text-field--rows-4 .ui-text-field__content {
+  min-height: calc(24px * 4);
+}
+.ui-text-field--multiline.ui-text-field--rows-6 .ui-text-field__content {
+  min-height: calc(24px * 6);
+}
+.ui-text-field--multiline.ui-text-field--rows-8 .ui-text-field__content {
+  min-height: calc(24px * 8);
+}
+
+/* minRows mode: same min-height, but can grow */
+.ui-text-field--multiline.ui-text-field--min-rows-4 .ui-text-field__content {
+  min-height: calc(24px * 4);
+}
+.ui-text-field--multiline.ui-text-field--min-rows-6 .ui-text-field__content {
+  min-height: calc(24px * 6);
+}
+.ui-text-field--multiline.ui-text-field--min-rows-8 .ui-text-field__content {
+  min-height: calc(24px * 8);
+}
+
+/* maxRows mode: max-height + scroll */
+.ui-text-field--multiline.ui-text-field--max-rows-4 .ui-text-field__content {
+  max-height: calc(24px * 4);
+  overflow-y: auto;
+}
+.ui-text-field--multiline.ui-text-field--max-rows-6 .ui-text-field__content {
+  max-height: calc(24px * 6);
+  overflow-y: auto;
+}
+.ui-text-field--multiline.ui-text-field--max-rows-8 .ui-text-field__content {
+  max-height: calc(24px * 8);
+  overflow-y: auto;
+}

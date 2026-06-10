@@ -1,0 +1,64 @@
+/* ═══════════════════════════════════════════════════
+   InputLabel
+   Figma node: 11140-154655
+   ═══════════════════════════════════════════════════
+
+   The floating/shrunk label that sits above a TextField.
+   Rendered at 0.75rem — MUI's "shrunk" state typography.
+
+   Typography (input/label):
+     font-size:      0.75rem  (12px)
+     line-height:    12px     (1em at 12px)
+     letter-spacing: 0.15px
+     font-weight:    400
+
+   Default color: text-secondary — rgba(0,0,0,0.6)
+   (dimmer than FormLabel's text-primary to indicate it
+   is a helper, not a heading)
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Base ─────────────────────────────────────────── */
+
+.ui-input-label {
+  display: block;
+  font-family: var(--font-family-base, "Roboto", "Helvetica", "Arial", sans-serif);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 12px;
+  letter-spacing: 0.15px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ─── States ─────────────────────────────────────── */
+
+.ui-input-label--disabled {
+  color: var(--color-text-disabled, rgba(0, 0, 0, 0.38));
+}
+
+.ui-input-label--error {
+  color: var(--color-error-main, #d32f2f);
+}
+
+/* ─── Palette color modifiers ────────────────────── */
+
+.ui-input-label--primary {
+  color: var(--color-primary-main, #1976d2);
+}
+
+.ui-input-label--secondary {
+  color: var(--color-secondary-main, #9c27b0);
+}
+
+.ui-input-label--warning {
+  color: var(--color-warning-main, #ef6c00);
+}
+
+.ui-input-label--info {
+  color: var(--color-info-main, #0288d1);
+}
+
+.ui-input-label--success {
+  color: var(--color-success-main, #2e7d32);
+}

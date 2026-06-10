@@ -1,0 +1,283 @@
+/* ─── Switch tokens (covers Switch, SwitchFormControlLabel, SwitchGroup) ─── */
+
+/* ── Medium container ───────────────────────────────────────────────────── */
+/* `color` here sets the THUMB colour via background-color:currentColor below */
+.ui-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 58px;
+  height: 38px;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+  vertical-align: middle;
+  color: #fff; /* default thumb = white (unchecked, any color) */
+}
+
+.ui-switch--small {
+  width: 40px;
+  height: 24px;
+}
+
+.ui-switch--disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ── Track ──────────────────────────────────────────────────────────────── */
+/* In Figma: 12px padding wrapper → inner track 34×14px */
+.ui-switch__track {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 14px;
+  border-radius: 7px;
+  background-color: rgba(0, 0, 0, 0.38); /* unchecked: black @ 38% opacity */
+  transition: background-color 0.2s ease;
+  pointer-events: none;
+}
+
+.ui-switch--small .ui-switch__track {
+  left: 8px;
+  width: 24px;
+  height: 10px;
+  border-radius: 5px;
+}
+
+/* Checked track — default color */
+.ui-switch--checked .ui-switch__track {
+  background-color: rgba(0, 0, 0, 0.50);
+}
+
+/* Checked track — palette colors (primary/main @ 50% — matches Figma opacity-50) */
+.ui-switch--checked.ui-switch--primary .ui-switch__track {
+  background-color: rgba(25, 118, 210, 0.50);
+}
+
+.ui-switch--checked.ui-switch--secondary .ui-switch__track {
+  background-color: rgba(156, 39, 176, 0.50);
+}
+
+.ui-switch--checked.ui-switch--error .ui-switch__track {
+  background-color: rgba(211, 47, 47, 0.50);
+}
+
+.ui-switch--checked.ui-switch--warning .ui-switch__track {
+  background-color: rgba(237, 108, 2, 0.50);
+}
+
+.ui-switch--checked.ui-switch--info .ui-switch__track {
+  background-color: rgba(2, 136, 209, 0.50);
+}
+
+.ui-switch--checked.ui-switch--success .ui-switch__track {
+  background-color: rgba(46, 125, 50, 0.50);
+}
+
+/* Disabled track (from Figma: action/disabledBackground) */
+.ui-switch--disabled .ui-switch__track {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+/* ── Checked thumb colour (via `color` → currentColor on thumb) ─────────── */
+/* Unchecked (any variant): inherits #fff from .ui-switch — white thumb      */
+/* Checked palette: thumb becomes the full-saturation palette colour          */
+.ui-switch--checked.ui-switch--primary   { color: #1976d2; }
+.ui-switch--checked.ui-switch--secondary { color: #9c27b0; }
+.ui-switch--checked.ui-switch--error     { color: #d32f2f; }
+.ui-switch--checked.ui-switch--warning   { color: #ed6c02; }
+.ui-switch--checked.ui-switch--info      { color: #0288d1; }
+.ui-switch--checked.ui-switch--success   { color: #2e7d32; }
+
+/* ── Knob wrapper (38×38 touch area + ripple host) ─────────────────────── */
+/* In Figma: Knob div is 38×38, left=0 unchecked, left=20 checked */
+.ui-switch__knob-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.ui-switch--small .ui-switch__knob-wrap {
+  width: 24px;
+  height: 24px;
+}
+
+/* Checked: translate knob to right */
+.ui-switch--checked .ui-switch__knob-wrap {
+  transform: translateX(20px);
+}
+
+.ui-switch--small.ui-switch--checked .ui-switch__knob-wrap {
+  transform: translateX(15px);
+}
+
+/* ── Ripple ring on knob-wrap ────────────────────────────────────────────── */
+.ui-switch__knob-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+/* Hovered unchecked: neutral ring */
+.ui-switch--hovered .ui-switch__knob-wrap::before {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Hovered checked primary */
+.ui-switch--checked.ui-switch--primary.ui-switch--hovered .ui-switch__knob-wrap::before {
+  background-color: rgba(25, 118, 210, 0.08);
+}
+
+.ui-switch--checked.ui-switch--secondary.ui-switch--hovered .ui-switch__knob-wrap::before {
+  background-color: rgba(156, 39, 176, 0.08);
+}
+
+.ui-switch--checked.ui-switch--error.ui-switch--hovered .ui-switch__knob-wrap::before {
+  background-color: rgba(211, 47, 47, 0.08);
+}
+
+.ui-switch--checked.ui-switch--warning.ui-switch--hovered .ui-switch__knob-wrap::before {
+  background-color: rgba(237, 108, 2, 0.08);
+}
+
+.ui-switch--checked.ui-switch--info.ui-switch--hovered .ui-switch__knob-wrap::before {
+  background-color: rgba(2, 136, 209, 0.08);
+}
+
+.ui-switch--checked.ui-switch--success.ui-switch--hovered .ui-switch__knob-wrap::before {
+  background-color: rgba(46, 125, 50, 0.08);
+}
+
+/* ── Thumb ───────────────────────────────────────────────────────────────── */
+/* background-color: currentColor — inherits `color` set on .ui-switch root  */
+/* Unchecked → #fff (white). Checked+primary → #1976d2, etc.                 */
+.ui-switch__thumb {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: currentColor;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    0px 2px 1px -1px rgba(0, 0, 0, 0.20),
+    0px 1px 1px  0px rgba(0, 0, 0, 0.14),
+    0px 1px 3px  0px rgba(0, 0, 0, 0.12); /* elevation/1 */
+  flex-shrink: 0;
+}
+
+.ui-switch--small .ui-switch__thumb {
+  width: 15px;
+  height: 15px;
+}
+
+/* Disabled thumb — grey-400 circle */
+.ui-switch--disabled .ui-switch__thumb {
+  background-color: #bdbdbd;
+  box-shadow:
+    0px 2px 1px -1px rgba(0, 0, 0, 0.10),
+    0px 1px 1px  0px rgba(0, 0, 0, 0.07),
+    0px 1px 3px  0px rgba(0, 0, 0, 0.06);
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Switch Form Control Label                                                  */
+/* ────────────────────────────────────────────────────────────────────────── */
+.ui-switch-fcl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;          /* switch knob-wrap already adds visual space */
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-switch-fcl--disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Column layout (top/bottom placement) */
+.ui-switch-fcl--column {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* placement=start: DOM order is already [label][switch] — no CSS reversal needed */
+
+/* Gap between switch and label in row mode: use margin since switch knob
+   has a 9px overhang on each side via the 38px knob-wrap over 20px thumb */
+.ui-switch-fcl__label {
+  font-size: 1rem;        /* body1 */
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  color: rgba(0, 0, 0, 0.87);
+  padding: 0 4px;
+}
+
+.ui-switch-fcl--disabled .ui-switch-fcl__label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Switch Group                                                                */
+/* ────────────────────────────────────────────────────────────────────────── */
+.ui-switch-group {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ui-switch-group--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+
+/* Group label */
+.ui-switch-group__label {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.ui-switch-group--disabled .ui-switch-group__label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.ui-switch-group--error .ui-switch-group__label {
+  color: var(--color-error-main, #d32f2f);
+}
+
+/* Group helper text */
+.ui-switch-group__helper {
+  font-size: 0.75rem;
+  line-height: 1.66;
+  letter-spacing: 0.4px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 3px;
+}
+
+.ui-switch-group--disabled .ui-switch-group__helper {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.ui-switch-group--error .ui-switch-group__helper {
+  color: var(--color-error-main, #d32f2f);
+}

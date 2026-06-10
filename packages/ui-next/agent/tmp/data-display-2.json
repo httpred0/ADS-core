@@ -1,0 +1,240 @@
+[
+  {
+    "name": "List",
+    "category": "data-display",
+    "description": "A vertical list container that wraps ListItem or ListItemButton children. Renders as a <ul> element and provides consistent spacing, density, and padding context for its children.",
+    "whenToUse": "Use when displaying a vertical collection of related items such as navigation menus, settings options, inbox entries, or any enumerable content where items share a common structure. Prefer over manual stacking when items need consistent padding, dividers, or subheaders.",
+    "neverUseFor": "Do not use for tabular/columnar data — use Table instead. Do not use as a layout wrapper for arbitrary page sections — use Box or Stack.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "dense", "type": "bool", "default": "false", "note": "Reduces vertical padding of all child items for compact UIs." },
+      { "name": "disablePadding", "type": "bool", "default": "false", "note": "Removes the default top/bottom padding from the list container." },
+      { "name": "subheader", "type": "node", "note": "Renders a sticky subheader at the top of the list; pass a <ListSubheader> element." },
+      { "name": "component", "type": "elementType", "default": "\"ul\"", "note": "Override the root element type." },
+      { "name": "sx", "type": "object", "note": "MUI system prop for inline style overrides." }
+    ],
+    "examples": [
+      "<List>\n  <ListItem>\n    <ListItemText primary=\"Inbox\" />\n  </ListItem>\n  <ListItem>\n    <ListItemText primary=\"Drafts\" />\n  </ListItem>\n</List>",
+      "<List dense disablePadding>\n  <ListItem>\n    <ListItemText primary=\"Compact item one\" />\n  </ListItem>\n  <ListItem>\n    <ListItemText primary=\"Compact item two\" />\n  </ListItem>\n</List>",
+      "<List subheader={<ListSubheader>Settings</ListSubheader>}>\n  <ListItem>\n    <ListItemText primary=\"Notifications\" />\n  </ListItem>\n  <ListItem>\n    <ListItemText primary=\"Privacy\" />\n  </ListItem>\n</List>"
+    ],
+    "relatedComponents": ["ListItem", "ListItemButton", "ListItemText", "ListSubheader", "Divider"]
+  },
+  {
+    "name": "ListItem",
+    "category": "data-display",
+    "description": "A single row inside a List. Renders as a <li> element and provides layout, gutters, and alignment for text, icons, avatars, and secondary actions. Use when the row is non-interactive (display-only).",
+    "whenToUse": "Use for read-only list rows that display information without clickable behavior — e.g., a contact detail entry or a read-only setting value. When the row must be clickable, use ListItemButton instead.",
+    "neverUseFor": "Do not use as an interactive button row — use ListItemButton for clickable items. Do not use outside of a List container.",
+    "variants": [],
+    "states": ["enabled", "disabled", "selected"],
+    "keyProps": [
+      { "name": "dense", "type": "bool", "default": "false", "note": "Overrides density at the item level, independent of the parent List." },
+      { "name": "disableGutters", "type": "bool", "default": "false", "note": "Removes left/right padding so content stretches edge-to-edge." },
+      { "name": "alignItems", "type": "string", "options": ["center", "flex-start"], "default": "\"center\"", "note": "Vertical alignment of children; use flex-start for multi-line secondary text." },
+      { "name": "secondaryAction", "type": "node", "note": "Element anchored to the right edge; prefer ListItemSecondaryAction for complex actions." },
+      { "name": "selected", "type": "bool", "default": "false", "note": "Applies selected visual highlight without interactivity." }
+    ],
+    "examples": [
+      "<ListItem>\n  <ListItemText primary=\"Display-only row\" />\n</ListItem>",
+      "<ListItem disableGutters>\n  <ListItemAvatar>\n    <Avatar>J</Avatar>\n  </ListItemAvatar>\n  <ListItemText primary=\"Jane Doe\" secondary=\"jane@example.com\" />\n</ListItem>",
+      "<ListItem selected>\n  <ListItemIcon><InboxIcon /></ListItemIcon>\n  <ListItemText primary=\"Selected item\" />\n</ListItem>",
+      "<ListItem secondaryAction={<Checkbox edge=\"end\" />}>\n  <ListItemText primary=\"With inline secondary action\" />\n</ListItem>"
+    ],
+    "relatedComponents": ["List", "ListItemButton", "ListItemText", "ListItemAvatar", "ListItemIcon", "ListItemSecondaryAction"]
+  },
+  {
+    "name": "ListItemButton",
+    "category": "data-display",
+    "description": "An interactive, clickable list row that extends ListItem with button semantics. Renders with ripple feedback and keyboard focus support, making it suitable for navigation or action triggers inside a list.",
+    "whenToUse": "Use whenever a list row must be clickable — navigation menus, selectable option lists, action lists, or accordion triggers. Prefer over wrapping ListItem in a ButtonBase.",
+    "neverUseFor": "Do not use for purely decorative or read-only rows — use ListItem. Do not use as a standalone button outside of a List context — use Button.",
+    "variants": [],
+    "states": ["enabled", "disabled", "selected", "focused"],
+    "keyProps": [
+      { "name": "selected", "type": "bool", "default": "false", "note": "Highlights the row as the current active/selected item." },
+      { "name": "disabled", "type": "bool", "default": "false", "note": "Disables click and focus interactions." },
+      { "name": "dense", "type": "bool", "default": "false", "note": "Reduces vertical padding for compact lists." },
+      { "name": "alignItems", "type": "string", "options": ["center", "flex-start"], "default": "\"center\"", "note": "Use flex-start when secondary text causes the row to be multi-line." },
+      { "name": "onClick", "type": "func", "note": "Click handler fired when the row is activated by mouse or keyboard." },
+      { "name": "component", "type": "elementType", "default": "\"div\"", "note": "Override root element; pass component={Link} for router integration." }
+    ],
+    "examples": [
+      "<ListItemButton onClick={() => handleSelect('inbox')}>\n  <ListItemText primary=\"Inbox\" />\n</ListItemButton>",
+      "<ListItemButton selected>\n  <ListItemIcon><StarIcon /></ListItemIcon>\n  <ListItemText primary=\"Starred\" />\n</ListItemButton>",
+      "<ListItemButton disabled>\n  <ListItemText primary=\"Disabled option\" />\n</ListItemButton>",
+      "<ListItemButton alignItems=\"flex-start\" onClick={handleClick}>\n  <ListItemAvatar>\n    <Avatar src=\"/avatar.jpg\" />\n  </ListItemAvatar>\n  <ListItemText\n    primary=\"Multi-line row\"\n    secondary=\"Secondary line wrapping to multiple lines\"\n  />\n</ListItemButton>"
+    ],
+    "relatedComponents": ["List", "ListItem", "ListItemText", "ListItemIcon", "ListItemAvatar"]
+  },
+  {
+    "name": "ListItemText",
+    "category": "data-display",
+    "description": "Renders the text content area of a list row — a primary line and an optional secondary line. Handles typography, truncation, and inset alignment automatically within a list row.",
+    "whenToUse": "Use inside ListItem or ListItemButton whenever the row content is text-based. Use the secondary prop for supporting text such as descriptions, timestamps, or subtitles.",
+    "neverUseFor": "Do not use outside of list item context — use Typography directly. Do not use for complex custom content beyond text; compose children manually instead.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "primary", "type": "node", "note": "Main label text; rendered with body1 typography by default." },
+      { "name": "secondary", "type": "node", "note": "Supporting text below primary; rendered with body2 and muted color." },
+      { "name": "inset", "type": "bool", "default": "false", "note": "Adds left padding equal to icon/avatar width to align with adjacent icon rows." },
+      { "name": "primaryTypographyProps", "type": "object", "note": "Props forwarded to the primary Typography element for variant/color overrides." },
+      { "name": "secondaryTypographyProps", "type": "object", "note": "Props forwarded to the secondary Typography element." },
+      { "name": "disableTypography", "type": "bool", "default": "false", "note": "Prevents automatic Typography wrapping so custom elements can be passed." }
+    ],
+    "examples": [
+      "<ListItemText primary=\"Primary only\" />",
+      "<ListItemText primary=\"Email\" secondary=\"user@example.com\" />",
+      "<ListItemText inset primary=\"Inset text (no icon)\" secondary=\"Aligned with icon rows\" />",
+      "<ListItemText\n  primary=\"Custom typography\"\n  primaryTypographyProps={{ variant: 'subtitle1', fontWeight: 600 }}\n  secondary=\"Styled secondary\"\n  secondaryTypographyProps={{ color: 'error' }}\n/>"
+    ],
+    "relatedComponents": ["ListItem", "ListItemButton", "ListItemIcon", "ListItemAvatar", "Typography"]
+  },
+  {
+    "name": "ListItemAvatar",
+    "category": "data-display",
+    "description": "A wrapper that provides consistent sizing and spacing for an Avatar inside a list row. Ensures the avatar is vertically aligned with the list item text and maintains correct gutters.",
+    "whenToUse": "Use when a list row needs a circular avatar (user photo, initials, or icon-avatar). Prefer over placing Avatar directly to get correct padding and alignment out of the box.",
+    "neverUseFor": "Do not use for non-avatar leading elements such as icons — use ListItemIcon instead. Do not use for arbitrary decorative graphics.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "children", "type": "node", "note": "Should be a single Avatar element." },
+      { "name": "sx", "type": "object", "note": "Style overrides for the wrapper element." }
+    ],
+    "examples": [
+      "<ListItem>\n  <ListItemAvatar>\n    <Avatar>A</Avatar>\n  </ListItemAvatar>\n  <ListItemText primary=\"Alice\" />\n</ListItem>",
+      "<ListItem>\n  <ListItemAvatar>\n    <Avatar src=\"/profile.jpg\" alt=\"Bob\" />\n  </ListItemAvatar>\n  <ListItemText primary=\"Bob\" secondary=\"Online\" />\n</ListItem>"
+    ],
+    "relatedComponents": ["ListItem", "ListItemButton", "ListItemText", "Avatar"]
+  },
+  {
+    "name": "ListItemIcon",
+    "category": "data-display",
+    "description": "A wrapper that provides correct sizing, color, and spacing for an icon placed at the start of a list row. Ensures the icon aligns with the list item text baseline.",
+    "whenToUse": "Use to add a leading icon (SvgIcon or MUI icon component) to a list row. It handles min-width and color inheritance so the icon matches the list item state automatically.",
+    "neverUseFor": "Do not use for avatar images — use ListItemAvatar. Do not use for trailing/secondary icons — place those in ListItemSecondaryAction.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "children", "type": "node", "note": "Should be a single MUI SvgIcon or icon component." },
+      { "name": "sx", "type": "object", "note": "Style overrides; useful for changing icon color." }
+    ],
+    "examples": [
+      "<ListItemButton>\n  <ListItemIcon><InboxIcon /></ListItemIcon>\n  <ListItemText primary=\"Inbox\" />\n</ListItemButton>",
+      "<ListItemButton selected>\n  <ListItemIcon sx={{ color: 'primary.main' }}><StarIcon /></ListItemIcon>\n  <ListItemText primary=\"Starred\" />\n</ListItemButton>",
+      "<ListItem>\n  <ListItemIcon><FolderIcon /></ListItemIcon>\n  <ListItemText primary=\"Documents\" />\n</ListItem>"
+    ],
+    "relatedComponents": ["ListItem", "ListItemButton", "ListItemText", "ListItemAvatar"]
+  },
+  {
+    "name": "ListItemSecondaryAction",
+    "category": "data-display",
+    "description": "Absolutely positions a secondary control (IconButton, Checkbox, Switch, etc.) at the right edge of a list row, ensuring it does not interfere with the primary content layout.",
+    "whenToUse": "Use when a list row needs a trailing interactive control such as a delete button, a toggle switch, or a checkbox. Correctly handles padding so the primary text does not overlap the action.",
+    "neverUseFor": "Do not use for decorative trailing text or static info — use the secondaryAction prop on ListItem for simpler cases. Do not use when the action should occupy the full row — use ListItemButton's onClick instead.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "children", "type": "node", "note": "The action element (IconButton, Checkbox, Switch, etc.)." },
+      { "name": "sx", "type": "object", "note": "Style overrides for the absolute-positioned container." }
+    ],
+    "examples": [
+      "<ListItem>\n  <ListItemText primary=\"Notifications\" />\n  <ListItemSecondaryAction>\n    <Switch edge=\"end\" />\n  </ListItemSecondaryAction>\n</ListItem>",
+      "<ListItem>\n  <ListItemText primary=\"Item to delete\" />\n  <ListItemSecondaryAction>\n    <IconButton edge=\"end\" aria-label=\"delete\">\n      <DeleteIcon />\n    </IconButton>\n  </ListItemSecondaryAction>\n</ListItem>",
+      "<ListItem>\n  <ListItemText primary=\"Select item\" />\n  <ListItemSecondaryAction>\n    <Checkbox edge=\"end\" />\n  </ListItemSecondaryAction>\n</ListItem>"
+    ],
+    "relatedComponents": ["ListItem", "ListItemButton", "IconButton", "Checkbox", "Switch"]
+  },
+  {
+    "name": "ListSubheader",
+    "category": "data-display",
+    "description": "A sticky, visually distinct section header rendered inside a List. Typically used to label groups of related list items with a category name.",
+    "whenToUse": "Use to divide a long list into labeled sections (e.g., 'Recent', 'Pinned', 'Alphabetical groups'). Pass it as the subheader prop of List or place it directly as the first child of a section.",
+    "neverUseFor": "Do not use as a page-level heading — use Typography with a heading variant. Do not use for interactive headers that expand/collapse sections — use Accordion.",
+    "variants": ["default", "inset"],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "inset", "type": "bool", "default": "false", "note": "Adds left padding to align text with inset list items (those without icons)." },
+      { "name": "disableGutters", "type": "bool", "default": "false", "note": "Removes left/right padding." },
+      { "name": "disableSticky", "type": "bool", "default": "false", "note": "Disables sticky positioning; subheader scrolls with list content." },
+      { "name": "color", "type": "string", "options": ["default", "primary", "inherit"], "default": "\"default\"", "note": "Sets the text color context." },
+      { "name": "component", "type": "elementType", "default": "\"li\"", "note": "Override the root element." }
+    ],
+    "examples": [
+      "<List subheader={<ListSubheader>Recent</ListSubheader>}>\n  <ListItem><ListItemText primary=\"Item 1\" /></ListItem>\n</List>",
+      "<List>\n  <ListSubheader>Pinned</ListSubheader>\n  <ListItemButton><ListItemText primary=\"Dashboard\" /></ListItemButton>\n  <ListSubheader>General</ListSubheader>\n  <ListItemButton><ListItemText primary=\"Settings\" /></ListItemButton>\n</List>",
+      "<ListSubheader inset disableSticky>Inset non-sticky header</ListSubheader>"
+    ],
+    "relatedComponents": ["List", "ListItem", "ListItemButton", "Divider"]
+  },
+  {
+    "name": "ImageList",
+    "category": "data-display",
+    "description": "A responsive grid container for displaying a collection of images or media cards. Supports standard (uniform grid), woven (alternating row heights), and masonry (Pinterest-style variable height) layouts.",
+    "whenToUse": "Use when presenting a gallery of images, product thumbnails, or media items that benefit from a structured multi-column grid. Choose the variant based on whether images share uniform dimensions (standard), alternate heights (woven), or have fully variable heights (masonry).",
+    "neverUseFor": "Do not use for single images — use the img element or Avatar. Do not use for general card grids that contain rich content beyond media — use Grid with Card components.",
+    "variants": ["standard", "woven", "masonry"],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["standard", "woven", "masonry"], "default": "\"standard\"", "note": "Controls the grid layout algorithm." },
+      { "name": "cols", "type": "number", "default": "2", "note": "Number of columns in the grid." },
+      { "name": "gap", "type": "number", "default": "4", "note": "Gap in pixels between image items." },
+      { "name": "rowHeight", "type": "number | \"auto\"", "default": "164", "note": "Fixed row height in px; use auto for content-driven heights (masonry)." },
+      { "name": "sx", "type": "object", "note": "Style overrides for the container." }
+    ],
+    "examples": [
+      "<ImageList cols={3} gap={8}>\n  {items.map((item) => (\n    <ImageListItem key={item.img}>\n      <img src={item.img} alt={item.title} loading=\"lazy\" />\n    </ImageListItem>\n  ))}\n</ImageList>",
+      "<ImageList variant=\"masonry\" cols={3} gap={8}>\n  {items.map((item) => (\n    <ImageListItem key={item.img}>\n      <img src={item.img} alt={item.title} loading=\"lazy\" />\n    </ImageListItem>\n  ))}\n</ImageList>",
+      "<ImageList variant=\"woven\" cols={3} gap={8}>\n  {items.map((item) => (\n    <ImageListItem key={item.img}>\n      <img src={item.img} alt={item.title} loading=\"lazy\" />\n    </ImageListItem>\n  ))}\n</ImageList>"
+    ],
+    "relatedComponents": ["ImageListItem", "ImageListItemBar"]
+  },
+  {
+    "name": "ImageListItem",
+    "category": "data-display",
+    "description": "A single cell within an ImageList. Wraps the image element and optional ImageListItemBar overlay, managing aspect ratio, span, and overflow within the grid.",
+    "whenToUse": "Use as the direct child of ImageList for each image in the gallery. Pair with ImageListItemBar when you need a title or action overlay on the image.",
+    "neverUseFor": "Do not use outside of an ImageList — it relies on grid context for sizing. Do not use as a general card wrapper — use Card.",
+    "variants": ["standard", "with-bar"],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "cols", "type": "number", "default": "1", "note": "Number of grid columns this item spans." },
+      { "name": "rows", "type": "number", "default": "1", "note": "Number of grid rows this item spans (standard variant only)." },
+      { "name": "component", "type": "elementType", "default": "\"li\"", "note": "Override the root element." },
+      { "name": "sx", "type": "object", "note": "Style overrides." }
+    ],
+    "examples": [
+      "<ImageListItem>\n  <img src=\"/photo.jpg\" alt=\"Landscape\" loading=\"lazy\" />\n</ImageListItem>",
+      "<ImageListItem cols={2} rows={2}>\n  <img src=\"/featured.jpg\" alt=\"Featured\" loading=\"lazy\" />\n  <ImageListItemBar title=\"Featured photo\" />\n</ImageListItem>",
+      "<ImageListItem>\n  <img src=\"/photo.jpg\" alt=\"With bar\" loading=\"lazy\" />\n  <ImageListItemBar\n    title=\"Mountain View\"\n    subtitle=\"Photographer: John\"\n    actionIcon={<IconButton><InfoIcon /></IconButton>}\n  />\n</ImageListItem>"
+    ],
+    "relatedComponents": ["ImageList", "ImageListItemBar"]
+  },
+  {
+    "name": "ImageListItemBar",
+    "category": "data-display",
+    "description": "An overlay bar displayed at the bottom (or top) of an ImageListItem. Can show a title, subtitle, and/or an action icon button, providing contextual metadata directly on a gallery image.",
+    "whenToUse": "Use when a gallery image needs a caption, title, or quick action (like a favorite button or info icon) overlaid on the image. Use the title-and-subtitle variant when both a headline and supporting text are needed.",
+    "neverUseFor": "Do not use outside of an ImageListItem. Do not use for full-content cards with body text and multiple actions — use Card with CardMedia.",
+    "variants": ["title", "title-and-subtitle", "action-icon"],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "title", "type": "node", "note": "Primary text rendered in the bar." },
+      { "name": "subtitle", "type": "node", "note": "Secondary supporting text below the title." },
+      { "name": "actionIcon", "type": "node", "note": "Icon or button element positioned at the side of the bar." },
+      { "name": "actionPosition", "type": "string", "options": ["left", "right"], "default": "\"right\"", "note": "Side where the actionIcon is placed." },
+      { "name": "position", "type": "string", "options": ["bottom", "top", "below"], "default": "\"bottom\"", "note": "Where the bar appears relative to the image." },
+      { "name": "sx", "type": "object", "note": "Style overrides for the bar container." }
+    ],
+    "examples": [
+      "<ImageListItemBar title=\"Sunset\" />",
+      "<ImageListItemBar\n  title=\"Mountain Lake\"\n  subtitle=\"Patagonia, 2024\"\n/>",
+      "<ImageListItemBar\n  title=\"Desert Dunes\"\n  actionIcon={\n    <IconButton sx={{ color: 'rgba(255,255,255,0.54)' }} aria-label=\"info\">\n      <InfoIcon />\n    </IconButton>\n  }\n/>",
+      "<ImageListItemBar\n  title=\"Portrait\"\n  subtitle=\"By Alice\"\n  position=\"top\"\n  actionIcon={<IconButton><FavoriteIcon /></IconButton>}\n  actionPosition=\"left\"\n/>"
+    ],
+    "relatedComponents": ["ImageListItem", "ImageList", "IconButton"]
+  }
+]

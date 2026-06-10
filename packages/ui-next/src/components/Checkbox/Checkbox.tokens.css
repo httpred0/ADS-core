@@ -1,0 +1,204 @@
+/* ═══════════════════════════════════════════════════
+   Checkbox
+   Figma node: 6543-43052
+   ═══════════════════════════════════════════════════
+
+   Structure:
+     .ui-checkbox             — root wrapper (inline-flex)
+     .ui-checkbox__ripple     — touch target + hover/focus bg (rounded circle)
+       input.ui-checkbox__input — native input (absolute, opacity:0)
+       .ui-checkbox__box      — visual 24px icon box
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Root wrapper ─── */
+
+.ui-checkbox {
+  display: inline-flex;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.ui-checkbox--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Ripple / touch-target area ─────────────────────
+   border-radius: 50% creates the circular hover bg.
+   padding + icon-size = total touch target:
+   sm(9+20=38px) / md(9+24=42px) / lg(9+28=46px).
+──────────────────────────────────────────────────── */
+
+.ui-checkbox__ripple {
+  align-items: center;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  padding: var(--checkbox-padding);
+  position: relative;
+  transition: background-color var(--motion-duration-slow) var(--motion-ease-hover);
+}
+
+/* ─── Hidden native input ─────────────────────────────
+   Covers the entire ripple area so any click activates it.
+   opacity: 0 hides it visually while keeping it accessible.
+──────────────────────────────────────────────────── */
+
+.ui-checkbox__input {
+  cursor: inherit;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+/* ─── Visual icon box ─── */
+
+.ui-checkbox__box {
+  border: 2px solid var(--checkbox-color);
+  border-radius: 2px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  height: var(--checkbox-icon-size);
+  pointer-events: none;
+  position: relative;
+  transition:
+    background-color var(--motion-duration-slow) var(--motion-ease-hover),
+    border-color var(--motion-duration-slow) var(--motion-ease-hover);
+  width: var(--checkbox-icon-size);
+}
+
+/* ─── Checked state ───────────────────────────────────
+   Fills the box with the theme color and overlays the
+   white checkmark via an SVG data URI background.
+──────────────────────────────────────────────────── */
+
+.ui-checkbox__input:checked ~ .ui-checkbox__box {
+  background-color: var(--checkbox-color);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-color: var(--checkbox-color);
+}
+
+/* ─── Indeterminate state ─────────────────────────────
+   Class-driven (not :indeterminate pseudo) so the React
+   component sets this via useEffect on the native input.
+   Placed after :checked rules — equal specificity means
+   later declaration wins, so indeterminate always prevails.
+──────────────────────────────────────────────────── */
+
+.ui-checkbox--indeterminate .ui-checkbox__box {
+  background-color: var(--checkbox-color);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='11' fill='white' width='16' height='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-color: var(--checkbox-color);
+}
+
+/* ─── Hover ─── */
+
+.ui-checkbox:not(.ui-checkbox--disabled):hover .ui-checkbox__ripple {
+  background-color: var(--checkbox-hover-bg);
+}
+
+/* ─── Focus visible ─── */
+
+.ui-checkbox:has(.ui-checkbox__input:focus-visible) .ui-checkbox__ripple {
+  background-color: var(--checkbox-hover-bg);
+  box-shadow: 0 0 0 4px var(--checkbox-hover-bg);
+}
+
+/* ─── Disabled ─── */
+
+.ui-checkbox--disabled .ui-checkbox__box {
+  border-color: var(--color-text-disabled);
+}
+
+.ui-checkbox--disabled .ui-checkbox__input:checked ~ .ui-checkbox__box,
+.ui-checkbox--disabled.ui-checkbox--indeterminate .ui-checkbox__box {
+  background-color: var(--color-text-disabled);
+  border-color: var(--color-text-disabled);
+}
+
+/* ─── Sizes ───────────────────────────────────────────
+   Icon grows with size; padding compensates to keep
+   touch targets constant (all resolve to 38/42/46px total):
+     small:  18px icon + 10px pad → 38px
+     medium: 22px icon + 10px pad → 42px
+     large:  26px icon + 10px pad → 46px
+──────────────────────────────────────────────────── */
+
+.ui-checkbox--small {
+  --checkbox-icon-size: 18px;
+  --checkbox-padding: 10px;
+}
+
+.ui-checkbox--medium {
+  --checkbox-icon-size: 22px;
+  --checkbox-padding: 10px;
+}
+
+.ui-checkbox--large {
+  --checkbox-icon-size: 26px;
+  --checkbox-padding: 10px;
+}
+
+/* ─── Colors ──────────────────────────────────────────
+   Each color class sets:
+     --checkbox-color     → border on unchecked, fill on checked/indeterminate
+     --checkbox-hover-bg  → ripple background on hover/focus
+──────────────────────────────────────────────────── */
+
+.ui-checkbox--default {
+  --checkbox-color: var(--color-text-secondary);
+  --checkbox-hover-bg: rgba(0, 0, 0, 0.04);
+}
+
+.ui-checkbox--primary {
+  --checkbox-color: var(--color-primary-main);
+  --checkbox-hover-bg: var(--color-primary-hover);
+}
+
+.ui-checkbox--secondary {
+  --checkbox-color: var(--color-secondary-main);
+  --checkbox-hover-bg: var(--color-secondary-hover);
+}
+
+.ui-checkbox--error {
+  --checkbox-color: var(--color-error-main);
+  --checkbox-hover-bg: var(--color-error-hover);
+}
+
+.ui-checkbox--success {
+  --checkbox-color: var(--color-success-main);
+  --checkbox-hover-bg: var(--color-success-hover);
+}
+
+.ui-checkbox--warning {
+  --checkbox-color: var(--color-warning-main);
+  --checkbox-hover-bg: var(--color-warning-hover);
+}
+
+.ui-checkbox--info {
+  --checkbox-color: var(--color-info-main);
+  --checkbox-hover-bg: var(--color-info-hover);
+}
+
+/* ─── Preview states (explorer only) ─── */
+
+.ui-checkbox--preview-hovered .ui-checkbox__ripple {
+  background-color: var(--checkbox-hover-bg);
+}
+
+.ui-checkbox--preview-focused .ui-checkbox__ripple {
+  background-color: var(--checkbox-hover-bg);
+  box-shadow: 0 0 0 4px var(--checkbox-hover-bg);
+}
+
+.ui-checkbox--preview-pressed .ui-checkbox__ripple {
+  background-color: var(--checkbox-hover-bg);
+  opacity: 0.8;
+}

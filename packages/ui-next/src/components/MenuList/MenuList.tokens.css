@@ -1,0 +1,46 @@
+/* ═══════════════════════════════════════════════════
+   MenuList
+   Figma node: 11404-174321
+   ═══════════════════════════════════════════════════
+
+   Structure:
+     ul.ui-menu-list          — the container (no shadow/bg — Paper's job)
+       li.ui-menu-item        — individual rows (MenuItem component)
+
+   MenuList owns:
+     • 8px vertical padding
+     • dense context → propagates to child MenuItems
+     • disableGutters context → strips horizontal padding from children
+   ═══════════════════════════════════════════════════ */
+
+.ui-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  outline: 0;
+  position: relative;
+}
+
+/* ─── Dense context ──────────────────────────────────────────
+   When the list is dense, all child MenuItems tighten up.
+   Mirrors .ui-menu-item--dense but driven from the container.
+──────────────────────────────────────────────────────────── */
+
+.ui-menu-list--dense .ui-menu-item {
+  min-height: 32px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  font-size: 0.875rem;
+  line-height: 24px;
+  letter-spacing: 0.17px;
+}
+
+/* ─── Disable gutters context ────────────────────────────────
+   Strips horizontal padding from all child items.
+   Mirrors .ui-menu-item--no-gutters but driven from the container.
+──────────────────────────────────────────────────────────── */
+
+.ui-menu-list--disable-gutters .ui-menu-item {
+  padding-left: 0;
+  padding-right: 0;
+}

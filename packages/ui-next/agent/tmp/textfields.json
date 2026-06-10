@@ -1,0 +1,294 @@
+[
+  {
+    "name": "TextField",
+    "category": "inputs",
+    "description": "A complete, form-ready text input that composes a label, input, helper text, and error message into a single controlled or uncontrolled field. Renders as an <input> (or <textarea> when multiline) wrapped in the chosen variant's chrome (outlined, filled, or standard).",
+    "whenToUse": "Use TextField as the default choice for any single-line or multiline text input in a form. Prefer it over raw Input/FilledInput/OutlinedInput whenever you need a label and/or helper text co-located with the input, or when you need to switch variants via a single prop. It is the highest-level, most feature-complete text input in MUI.",
+    "neverUseFor": "Never use TextField as a non-editable display element — use Typography instead. Never use it for rich text or HTML editing; use a dedicated rich-text library.",
+    "variants": ["outlined", "filled", "standard"],
+    "states": ["enabled", "disabled", "error", "focused", "readOnly"],
+    "keyProps": [
+      {
+        "name": "variant",
+        "type": "string",
+        "options": ["outlined", "filled", "standard"],
+        "default": "outlined",
+        "note": "Controls the visual chrome around the input."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium"],
+        "default": "medium",
+        "note": "Adjusts padding and font size. Use small in dense UIs."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "note": "Floating label text that animates above the input on focus."
+      },
+      {
+        "name": "multiline",
+        "type": "boolean",
+        "default": "false",
+        "note": "Switches the underlying element to a <textarea> with auto-resize support."
+      },
+      {
+        "name": "InputProps",
+        "type": "object",
+        "note": "Pass startAdornment or endAdornment here to add icons or text decorators inside the input."
+      },
+      {
+        "name": "error",
+        "type": "boolean",
+        "default": "false",
+        "note": "Turns the field red and visually signals a validation error; pair with helperText for the message."
+      }
+    ],
+    "examples": [
+      "<TextField label=\"Full name\" />",
+      "<TextField variant=\"filled\" label=\"Email\" size=\"small\" />",
+      "<TextField label=\"Password\" error helperText=\"Incorrect password\" type=\"password\" />",
+      "<TextField label=\"Bio\" multiline minRows={3} InputProps={{ startAdornment: <InputAdornment position=\"start\"><PersonIcon /></InputAdornment> }} />"
+    ],
+    "relatedComponents": ["FilledInput", "OutlinedInput", "Input", "InputAdornment", "FormControl", "FormHelperText", "InputLabel"]
+  },
+  {
+    "name": "FilledInput",
+    "category": "inputs",
+    "description": "A lower-level filled-variant input element without a built-in label or helper text. Renders a shaded, underlined input box with a filled background, matching Material Design's filled text field specification.",
+    "whenToUse": "Use FilledInput when you need the filled visual style but require manual composition with FormControl, InputLabel, and FormHelperText for custom layout control. Also useful when integrating with third-party form libraries that manage wrapper components separately.",
+    "neverUseFor": "Never use FilledInput as a drop-in replacement for TextField in standard forms — it lacks a label and helper text, which increases accessibility risk. Never use it when you need outlined or standard chrome.",
+    "variants": ["filled"],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium"],
+        "default": "medium",
+        "note": "Controls padding density."
+      },
+      {
+        "name": "startAdornment",
+        "type": "node",
+        "note": "Element rendered at the start of the input (e.g., an icon wrapped in InputAdornment)."
+      },
+      {
+        "name": "endAdornment",
+        "type": "node",
+        "note": "Element rendered at the end of the input (e.g., a visibility toggle icon)."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Prevents user interaction and reduces opacity."
+      },
+      {
+        "name": "error",
+        "type": "boolean",
+        "default": "false",
+        "note": "Applies error color styling; must be paired with FormHelperText for user-visible message."
+      }
+    ],
+    "examples": [
+      "<FormControl variant=\"filled\"><InputLabel>Name</InputLabel><FilledInput /></FormControl>",
+      "<FormControl variant=\"filled\" size=\"small\"><InputLabel>Search</InputLabel><FilledInput startAdornment={<InputAdornment position=\"start\"><SearchIcon /></InputAdornment>} /></FormControl>",
+      "<FormControl variant=\"filled\" error><InputLabel>Email</InputLabel><FilledInput /><FormHelperText>Invalid email</FormHelperText></FormControl>",
+      "<FilledInput disabled value=\"Read only content\" />"
+    ],
+    "relatedComponents": ["TextField", "FormControl", "InputLabel", "FormHelperText", "InputAdornment"]
+  },
+  {
+    "name": "OutlinedInput",
+    "category": "inputs",
+    "description": "A lower-level outlined-variant input element that renders the characteristic border-notch label cutout. It must be composed manually with FormControl and InputLabel to achieve the full outlined text field appearance.",
+    "whenToUse": "Use OutlinedInput when you need the outlined visual style with precise control over FormControl composition — for example, embedding custom label components, building compound select inputs, or integrating with libraries like React Hook Form that control the wrapper layer independently.",
+    "neverUseFor": "Never use OutlinedInput in place of a Select component for dropdown choices. Never use it without wrapping in FormControl when a floating label is needed, as the label notch will not render correctly.",
+    "variants": ["outlined"],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      {
+        "name": "label",
+        "type": "string",
+        "note": "Must match the InputLabel text exactly so the border notch is sized correctly."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium"],
+        "default": "medium"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "options": ["primary", "secondary", "error", "warning", "info", "success"],
+        "default": "primary",
+        "note": "Sets the focused border and label color."
+      },
+      {
+        "name": "startAdornment",
+        "type": "node",
+        "note": "Node rendered inside the input before the text."
+      },
+      {
+        "name": "endAdornment",
+        "type": "node",
+        "note": "Node rendered inside the input after the text."
+      },
+      {
+        "name": "notched",
+        "type": "boolean",
+        "note": "Controls the border notch cutout; normally managed automatically by the focused/shrunk label state."
+      }
+    ],
+    "examples": [
+      "<FormControl><InputLabel>Username</InputLabel><OutlinedInput label=\"Username\" /></FormControl>",
+      "<FormControl size=\"small\" color=\"secondary\"><InputLabel>Tag</InputLabel><OutlinedInput label=\"Tag\" /></FormControl>",
+      "<FormControl error><InputLabel>Password</InputLabel><OutlinedInput label=\"Password\" type=\"password\" endAdornment={<InputAdornment position=\"end\"><VisibilityIcon /></InputAdornment>} /><FormHelperText>Required</FormHelperText></FormControl>",
+      "<FormControl disabled><InputLabel>Locked</InputLabel><OutlinedInput label=\"Locked\" value=\"immutable\" /></FormControl>"
+    ],
+    "relatedComponents": ["TextField", "FormControl", "InputLabel", "FormHelperText", "InputAdornment", "Select"]
+  },
+  {
+    "name": "Input",
+    "category": "inputs",
+    "description": "A lower-level standard-variant (underline only) input element. Renders a minimal text field with only a bottom border, corresponding to Material Design's standard / legacy text field style.",
+    "whenToUse": "Use Input when the standard (underline-only) visual style is explicitly required by a design spec, or when composing a custom form element that uses the standard variant and needs direct access to the input node. Prefer TextField with variant='standard' for simpler cases.",
+    "neverUseFor": "Never use Input where outlined or filled chrome is required. Never use Input as a display-only text element — use Typography or Chip instead.",
+    "variants": ["standard"],
+    "states": ["enabled", "disabled", "error", "focused"],
+    "keyProps": [
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium"],
+        "default": "medium"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "options": ["primary", "secondary", "error", "warning", "info", "success"],
+        "default": "primary"
+      },
+      {
+        "name": "startAdornment",
+        "type": "node",
+        "note": "Prepends a node (icon, text) inside the input."
+      },
+      {
+        "name": "endAdornment",
+        "type": "node",
+        "note": "Appends a node inside the input."
+      },
+      {
+        "name": "disableUnderline",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the bottom border line entirely — use when embedding in a custom styled container."
+      }
+    ],
+    "examples": [
+      "<FormControl variant=\"standard\"><InputLabel>City</InputLabel><Input /></FormControl>",
+      "<FormControl variant=\"standard\" size=\"small\"><InputLabel>Amount</InputLabel><Input startAdornment={<InputAdornment position=\"start\">$</InputAdornment>} /></FormControl>",
+      "<FormControl variant=\"standard\" error><InputLabel>Code</InputLabel><Input /><FormHelperText>Invalid code</FormHelperText></FormControl>",
+      "<Input disabled value=\"disabled value\" />"
+    ],
+    "relatedComponents": ["TextField", "FormControl", "InputLabel", "FormHelperText", "InputAdornment"]
+  },
+  {
+    "name": "InputBase",
+    "category": "inputs",
+    "description": "The unstyled, lowest-level MUI input primitive. Renders a plain <input> (or <textarea>) with reset styles, providing only the core behavior (controlled/uncontrolled value, events, refs) without any MUI visual chrome.",
+    "whenToUse": "Use InputBase as the foundation when building fully custom-styled inputs — for example, inside a search bar, a chip input, or any design that departs entirely from Material Design. It is also the base used internally by TextField, Input, FilledInput, and OutlinedInput.",
+    "neverUseFor": "Never use InputBase directly in standard forms where a label and validation state are needed — use TextField instead. Never use it to recreate what TextField already provides; that adds unnecessary complexity.",
+    "variants": [],
+    "states": ["enabled", "disabled", "error", "focused", "readOnly"],
+    "keyProps": [
+      {
+        "name": "value",
+        "type": "string | number",
+        "note": "Controlled value; pair with onChange for controlled usage."
+      },
+      {
+        "name": "onChange",
+        "type": "function",
+        "note": "Callback fired when input value changes."
+      },
+      {
+        "name": "inputComponent",
+        "type": "elementType",
+        "note": "Replaces the underlying <input> element — use to integrate masked input or custom textarea libraries."
+      },
+      {
+        "name": "startAdornment",
+        "type": "node",
+        "note": "Prepended node rendered inside the input container."
+      },
+      {
+        "name": "endAdornment",
+        "type": "node",
+        "note": "Appended node rendered inside the input container."
+      },
+      {
+        "name": "inputProps",
+        "type": "object",
+        "note": "Props spread directly onto the underlying <input> element (e.g., aria-label, maxLength)."
+      }
+    ],
+    "examples": [
+      "<InputBase placeholder=\"Search…\" inputProps={{ 'aria-label': 'search' }} />",
+      "<InputBase startAdornment={<SearchIcon />} placeholder=\"Find…\" sx={{ border: '1px solid #ccc', borderRadius: 1, px: 1 }} />",
+      "<InputBase disabled value=\"locked\" inputProps={{ 'aria-label': 'locked field' }} />",
+      "<InputBase multiline minRows={2} placeholder=\"Custom textarea\" sx={{ width: '100%', fontFamily: 'inherit' }} />"
+    ],
+    "relatedComponents": ["TextField", "Input", "FilledInput", "OutlinedInput", "InputAdornment"]
+  },
+  {
+    "name": "TextareaAutosize",
+    "category": "inputs",
+    "description": "A plain <textarea> element that automatically adjusts its height as the user types, with configurable minimum and maximum row constraints. It is a utility component with no MUI visual styling applied.",
+    "whenToUse": "Use TextareaAutosize when you need an auto-growing textarea and you are either applying fully custom CSS or embedding it inside an InputBase / TextField with multiline. It is also appropriate for lightweight non-MUI contexts where only the auto-resize behavior is needed without any design system chrome.",
+    "neverUseFor": "Never use TextareaAutosize as a styled form field directly visible to end users without wrapping it in TextField (multiline) or applying custom styling — it renders without borders, labels, or error states. Never use it for single-line inputs.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      {
+        "name": "minRows",
+        "type": "number",
+        "options": [2, 3, 4, 6],
+        "default": "1",
+        "note": "Minimum number of visible rows before the textarea starts to grow."
+      },
+      {
+        "name": "maxRows",
+        "type": "number",
+        "note": "Maximum number of rows the textarea will expand to before scrolling."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "note": "Placeholder text shown when the textarea is empty."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Disables user interaction."
+      },
+      {
+        "name": "style",
+        "type": "object",
+        "note": "Inline styles; commonly used to set width, font, and border since no MUI styles are applied."
+      }
+    ],
+    "examples": [
+      "<TextareaAutosize minRows={3} placeholder=\"Enter description…\" />",
+      "<TextareaAutosize minRows={2} maxRows={6} style={{ width: '100%', fontFamily: 'inherit', fontSize: '1rem' }} />",
+      "<TextareaAutosize minRows={4} disabled placeholder=\"Read only content\" />",
+      "<TextField multiline minRows={3} label=\"Notes\" InputProps={{ inputComponent: TextareaAutosize }} />"
+    ],
+    "relatedComponents": ["TextField", "InputBase", "Input", "FilledInput", "OutlinedInput"]
+  }
+]

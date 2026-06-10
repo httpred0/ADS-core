@@ -1,0 +1,217 @@
+[
+  {
+    "name": "Avatar",
+    "category": "data-display",
+    "description": "Displays a user or entity representation as an image, initials, or icon inside a shaped container. Renders a circular (default), rounded, or square container with an image, text, or icon fallback.",
+    "whenToUse": "Use when you need to visually represent a person, team, or entity — in user lists, comments, chat messages, profile headers, or table rows. Prefer Avatar over a raw img tag whenever the content may be missing and a fallback (initials/icon) is needed.",
+    "neverUseFor": "Do not use as a decorative illustration or product image; use Card media or an img element instead. Do not use to display logos at large sizes — use an img with explicit dimensions.",
+    "variants": ["circular", "rounded", "square"],
+    "states": ["default", "with-image", "with-initials", "with-icon"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["circular", "rounded", "square"], "default": "circular", "note": "Shape of the avatar container." },
+      { "name": "src", "type": "string", "note": "URL of the image to display. Falls back to children or icon when broken or absent." },
+      { "name": "alt", "type": "string", "note": "Alt text for the image; also used to derive initials when src is missing." },
+      { "name": "sx", "type": "object", "note": "MUI system prop for inline style overrides including width, height, bgcolor, fontSize." },
+      { "name": "children", "type": "node", "note": "Rendered when src is absent — typically a string of 1-2 initials or an icon component." }
+    ],
+    "examples": [
+      "<Avatar src=\"/static/images/avatar/1.jpg\" alt=\"Jane Doe\" />",
+      "<Avatar variant=\"rounded\" src=\"/static/images/avatar/2.jpg\" alt=\"Team Alpha\" />",
+      "<Avatar variant=\"square\" sx={{ bgcolor: 'primary.main' }}>JD</Avatar>",
+      "<Avatar sx={{ bgcolor: 'secondary.main' }}><PersonIcon /></Avatar>"
+    ],
+    "relatedComponents": ["AvatarGroup", "Badge", "Chip", "ListItemAvatar", "Tooltip"]
+  },
+  {
+    "name": "AvatarGroup",
+    "category": "data-display",
+    "description": "Renders a horizontally stacked group of Avatar components with overlap, automatically collapsing extras into a numeric overflow indicator. Useful for showing a compact list of participants or contributors.",
+    "whenToUse": "Use when displaying 2 or more avatars that belong to a set — e.g., project collaborators, message thread participants, or reaction contributors — and screen space is limited. Prefer AvatarGroup over a manual flex row whenever you need the overflow counter.",
+    "neverUseFor": "Do not use for a single avatar — use Avatar directly. Do not use when the full list of members must always be visible; use a List with ListItemAvatar instead.",
+    "variants": ["circular", "rounded", "square"],
+    "states": ["default", "with-overflow"],
+    "keyProps": [
+      { "name": "max", "type": "number", "default": 5, "note": "Maximum number of avatars shown before collapsing the rest into a '+N' counter. Control values: 2–5." },
+      { "name": "total", "type": "number", "note": "Override the total count used in the overflow indicator, useful when avatars are paginated." },
+      { "name": "variant", "type": "string", "options": ["circular", "rounded", "square"], "default": "circular", "note": "Shape applied to all child Avatar components." },
+      { "name": "spacing", "type": "string | number", "options": ["small", "medium"], "default": "medium", "note": "Controls the negative overlap between avatars." },
+      { "name": "sx", "type": "object", "note": "System prop for layout/size overrides applied to the group wrapper." }
+    ],
+    "examples": [
+      "<AvatarGroup max={3}>\n  <Avatar src=\"/a1.jpg\" alt=\"A\" />\n  <Avatar src=\"/a2.jpg\" alt=\"B\" />\n  <Avatar src=\"/a3.jpg\" alt=\"C\" />\n  <Avatar src=\"/a4.jpg\" alt=\"D\" />\n</AvatarGroup>",
+      "<AvatarGroup max={4} variant=\"rounded\">\n  <Avatar>JD</Avatar>\n  <Avatar>KL</Avatar>\n  <Avatar>MN</Avatar>\n  <Avatar>OP</Avatar>\n  <Avatar>QR</Avatar>\n</AvatarGroup>",
+      "<AvatarGroup max={2} spacing=\"small\">\n  <Avatar src=\"/a1.jpg\" alt=\"Alice\" />\n  <Avatar src=\"/a2.jpg\" alt=\"Bob\" />\n  <Avatar src=\"/a3.jpg\" alt=\"Carol\" />\n</AvatarGroup>"
+    ],
+    "relatedComponents": ["Avatar", "Tooltip", "Badge", "Stack"]
+  },
+  {
+    "name": "Badge",
+    "category": "data-display",
+    "description": "Generates a small status indicator or numeric counter overlaid on a child element, anchored to its corner. Renders as a filled dot or a number badge positioned over the wrapped content.",
+    "whenToUse": "Use to communicate count (unread messages, cart items) or status (online, error) on icons, avatars, or navigation items. Pick Badge over a manual overlay whenever the indicator must be tightly coupled to and positioned relative to another element.",
+    "neverUseFor": "Do not use Badge as a standalone label or tag — use Chip instead. Do not use to annotate large content blocks; use Alert or a status Typography label.",
+    "variants": ["standard", "dot"],
+    "states": ["visible", "invisible", "enabled", "disabled"],
+    "keyProps": [
+      { "name": "badgeContent", "type": "node", "note": "Content rendered inside the badge — typically a number or short string. Ignored when variant is 'dot'." },
+      { "name": "variant", "type": "string", "options": ["standard", "dot"], "default": "standard", "note": "'dot' renders a small circle with no content, useful for simple presence indicators." },
+      { "name": "color", "type": "string", "options": ["default", "primary", "secondary", "error", "info", "success", "warning"], "default": "default", "note": "Semantic color of the badge pill." },
+      { "name": "max", "type": "number", "default": 99, "note": "Caps the displayed number; values above max show as 'N+'. Control options: 9, 99, 999." },
+      { "name": "invisible", "type": "boolean", "default": false, "note": "Hides the badge without unmounting it, allowing CSS transitions." },
+      { "name": "overlap", "type": "string", "options": ["rectangular", "circular"], "default": "rectangular", "note": "Adjusts badge anchor positioning for circular vs rectangular children." }
+    ],
+    "examples": [
+      "<Badge badgeContent={4} color=\"primary\">\n  <MailIcon />\n</Badge>",
+      "<Badge variant=\"dot\" color=\"error\">\n  <NotificationsIcon />\n</Badge>",
+      "<Badge badgeContent={120} max={99} color=\"secondary\">\n  <ShoppingCartIcon />\n</Badge>",
+      "<Badge badgeContent={3} color=\"success\" overlap=\"circular\">\n  <Avatar src=\"/a1.jpg\" alt=\"User\" />\n</Badge>"
+    ],
+    "relatedComponents": ["Avatar", "Icon", "IconButton", "Tooltip", "Chip"]
+  },
+  {
+    "name": "Chip",
+    "category": "data-display",
+    "description": "Renders a compact, interactive or read-only element representing an attribute, tag, or action. Supports labels, icons, avatars, and an optional delete button in a pill or outlined shape.",
+    "whenToUse": "Use for tags, filters, selected values, input tokens, or compact action triggers where a full Button would be too heavy. Prefer Chip over Button when the element lives inline with text or other chips. Use clickable Chip for toggle-style selections and deletable Chip for removable tags.",
+    "neverUseFor": "Do not use Chip for primary page-level actions — use Button. Do not use to display multi-line content; use Card or ListItem instead.",
+    "variants": ["filled", "outlined"],
+    "states": ["enabled", "disabled", "focused", "clickable", "deletable", "error"],
+    "keyProps": [
+      { "name": "label", "type": "string", "note": "Text content of the chip. Required for accessible chips." },
+      { "name": "variant", "type": "string", "options": ["filled", "outlined"], "default": "filled", "note": "'outlined' gives a transparent background with a border." },
+      { "name": "color", "type": "string", "options": ["default", "primary", "secondary", "error", "info", "success", "warning"], "default": "default", "note": "Semantic color applied to background (filled) or border/text (outlined)." },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium", "note": "Controls overall height and font size." },
+      { "name": "onClick", "type": "function", "note": "Makes the chip clickable with hover/active states. Pass null or omit for read-only." },
+      { "name": "onDelete", "type": "function", "note": "Renders a delete icon on the right; the handler fires when it is clicked or backspace pressed." },
+      { "name": "avatar", "type": "node", "note": "An Avatar component shown before the label." },
+      { "name": "icon", "type": "node", "note": "An Icon component shown before the label (mutually exclusive with avatar)." }
+    ],
+    "examples": [
+      "<Chip label=\"React\" />",
+      "<Chip label=\"Outlined\" variant=\"outlined\" color=\"primary\" />",
+      "<Chip label=\"Disabled\" disabled />",
+      "<Chip\n  label=\"Alice\"\n  avatar={<Avatar>A</Avatar>}\n  onDelete={() => {}}\n  color=\"secondary\"\n/>",
+      "<Chip\n  label=\"Filter\"\n  icon={<FilterListIcon />}\n  variant=\"outlined\"\n  size=\"small\"\n  onClick={() => {}}\n/>"
+    ],
+    "relatedComponents": ["Avatar", "Badge", "TextField", "Autocomplete", "Stack"]
+  },
+  {
+    "name": "Divider",
+    "category": "data-display",
+    "description": "Renders a thin horizontal or vertical line that visually separates content sections. Can optionally display centered, left-aligned, or right-aligned text or a node within the line.",
+    "whenToUse": "Use to separate groups of related content in lists, menus, cards, or form sections. Prefer Divider over a CSS border hack whenever you need consistent theming or a text-in-line separator. Use vertical orientation inside flexbox rows to separate inline elements.",
+    "neverUseFor": "Do not use as a primary layout spacer — use Box/Stack with spacing or margin instead. Do not use inside tables to separate rows; let TableRow borders handle that.",
+    "variants": ["fullWidth", "inset", "middle"],
+    "states": ["default", "with-text", "vertical", "horizontal"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["fullWidth", "inset", "middle"], "default": "fullWidth", "note": "'inset' indents the left end (aligns with list content); 'middle' insets both ends." },
+      { "name": "orientation", "type": "string", "options": ["horizontal", "vertical"], "default": "horizontal", "note": "Set to 'vertical' to use inside a flex row as a column separator." },
+      { "name": "textAlign", "type": "string", "options": ["center", "left", "right"], "default": "center", "note": "Alignment of child text/node when children are provided." },
+      { "name": "flexItem", "type": "boolean", "default": false, "note": "Must be true when the Divider is a flex child (e.g., inside a Stack row)." },
+      { "name": "children", "type": "node", "note": "Optional content (text, Chip, Icon) embedded within the divider line." }
+    ],
+    "examples": [
+      "<Divider />",
+      "<Divider variant=\"middle\" />",
+      "<Divider textAlign=\"left\">Section Title</Divider>",
+      "<Stack direction=\"row\" sx={{ height: 40 }} alignItems=\"center\" spacing={1}>\n  <span>Left</span>\n  <Divider orientation=\"vertical\" flexItem />\n  <span>Right</span>\n</Stack>"
+    ],
+    "relatedComponents": ["List", "ListItem", "Card", "Stack", "Box"]
+  },
+  {
+    "name": "Tooltip",
+    "category": "data-display",
+    "description": "Displays an informative text label that appears when the user hovers, focuses, or taps the wrapped child element. Renders as a floating surface anchored to the child with configurable placement.",
+    "whenToUse": "Use to expose supplemental information about icon buttons, truncated text, or abbreviated labels without cluttering the UI. Prefer Tooltip over a custom popover for single-line descriptive text. Required for icon-only controls to meet accessibility standards.",
+    "neverUseFor": "Do not use Tooltip for interactive content (links, buttons inside the tooltip) — use Popover instead. Do not use for long-form help text; use a dedicated helper text or Dialog.",
+    "variants": [],
+    "states": ["open", "closed", "disabled-child"],
+    "keyProps": [
+      { "name": "title", "type": "node", "note": "Content displayed inside the tooltip. Pass an empty string to disable the tooltip." },
+      { "name": "placement", "type": "string", "options": ["bottom", "bottom-end", "bottom-start", "left", "left-end", "left-start", "right", "right-end", "right-start", "top", "top-end", "top-start"], "default": "bottom", "note": "Preferred position relative to the child. Flips automatically when near viewport edge." },
+      { "name": "arrow", "type": "boolean", "default": false, "note": "Renders a small directional arrow pointing from the tooltip to the child." },
+      { "name": "open", "type": "boolean", "note": "Controls tooltip visibility in controlled mode." },
+      { "name": "enterDelay", "type": "number", "default": 100, "note": "Milliseconds before the tooltip appears on hover." },
+      { "name": "disableHoverListener", "type": "boolean", "default": false, "note": "Useful when you want keyboard-only or touch-only tooltips." }
+    ],
+    "examples": [
+      "<Tooltip title=\"Delete\">\n  <IconButton><DeleteIcon /></IconButton>\n</Tooltip>",
+      "<Tooltip title=\"Top arrow\" placement=\"top\" arrow>\n  <Button>Hover me</Button>\n</Tooltip>",
+      "<Tooltip title=\"Always visible\" open arrow placement=\"right\">\n  <span>Anchored</span>\n</Tooltip>",
+      "<Tooltip title=\"Disabled button tooltip\">\n  <span>\n    <Button disabled>Disabled</Button>\n  </span>\n</Tooltip>"
+    ],
+    "relatedComponents": ["IconButton", "Icon", "Popover", "Typography", "Badge"]
+  },
+  {
+    "name": "Typography",
+    "category": "data-display",
+    "description": "Renders text with consistent MUI theme-driven styles for all textual roles — headings, body copy, captions, labels, and more. Maps to semantic HTML elements by default based on the chosen variant.",
+    "whenToUse": "Use Typography for all visible text in the UI to ensure theme consistency (font family, size, weight, line-height, color). Pick the variant that matches the text's role in the visual hierarchy. Prefer Typography over raw HTML tags whenever theme-aware styling is needed.",
+    "neverUseFor": "Do not use Typography for purely structural/invisible text; use visually-hidden spans or aria attributes instead. Do not use a heading variant (h1–h6) purely for visual sizing when the element is not semantically a heading — use the component prop to override the rendered tag.",
+    "variants": ["h1", "h2", "h3", "h4", "h5", "h6", "subtitle1", "subtitle2", "body1", "body2", "caption", "overline", "button"],
+    "states": ["default", "disabled", "noWrap", "gutterBottom"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["h1","h2","h3","h4","h5","h6","subtitle1","subtitle2","body1","body2","caption","overline","button"], "default": "body1", "note": "Determines the visual style and default HTML element." },
+      { "name": "component", "type": "elementType", "note": "Override the rendered HTML element independently of the visual variant (e.g., variant='h3' component='p')." },
+      { "name": "color", "type": "string", "options": ["text.primary","text.secondary","text.disabled","primary","secondary","error","warning","info","success"], "note": "Theme-aware text color token." },
+      { "name": "gutterBottom", "type": "boolean", "default": false, "note": "Adds bottom margin equal to 0.35em; useful for stacked text blocks." },
+      { "name": "noWrap", "type": "boolean", "default": false, "note": "Prevents text from wrapping and adds text-overflow: ellipsis. Requires a constrained container width." },
+      { "name": "align", "type": "string", "options": ["inherit","left","center","right","justify"], "default": "inherit", "note": "Text alignment shorthand." }
+    ],
+    "examples": [
+      "<Typography variant=\"h4\">Page Title</Typography>",
+      "<Typography variant=\"body2\" color=\"text.secondary\">Supporting description text goes here.</Typography>",
+      "<Typography variant=\"caption\" color=\"error\">* Required field</Typography>",
+      "<Typography variant=\"overline\" gutterBottom>Section Label</Typography>",
+      "<Typography variant=\"body1\" noWrap sx={{ maxWidth: 200 }}>This text will be truncated with an ellipsis when it overflows.</Typography>"
+    ],
+    "relatedComponents": ["Divider", "Link", "Chip", "Box", "Stack"]
+  },
+  {
+    "name": "Icon",
+    "category": "data-display",
+    "description": "Renders a Material Design icon using the font ligature system (requires the Material Icons font loaded). Outputs a styled span that displays a single glyph from the Material icon set.",
+    "whenToUse": "Use when the Material Icons font is already loaded in the project and you need a quick inline icon by name without importing an individual SVG component. Prefer SvgIcon or the specific @mui/icons-material import for tree-shaking in production builds.",
+    "neverUseFor": "Do not use Icon in performance-critical bundles where tree-shaking matters — every ligature name fetches from the font file. Do not use for custom or brand icons that are not in the Material icon set; use SvgIcon instead.",
+    "variants": [],
+    "states": ["default", "disabled", "colored"],
+    "keyProps": [
+      { "name": "children", "type": "string", "note": "The Material icon ligature name as a string, e.g. 'star', 'home', 'delete'." },
+      { "name": "color", "type": "string", "options": ["inherit","action","disabled","error","primary","secondary","info","success","warning"], "default": "inherit", "note": "Applies a theme color to the icon glyph." },
+      { "name": "fontSize", "type": "string", "options": ["inherit","small","medium","large"], "default": "medium", "note": "Controls the icon size via font-size." },
+      { "name": "sx", "type": "object", "note": "System prop for additional style customization." },
+      { "name": "baseClassName", "type": "string", "default": "material-icons", "note": "CSS class controlling which icon font variant (outlined, rounded, sharp) is used." }
+    ],
+    "examples": [
+      "<Icon>star</Icon>",
+      "<Icon color=\"primary\" fontSize=\"large\">home</Icon>",
+      "<Icon color=\"error\">delete</Icon>",
+      "<Icon fontSize=\"small\" color=\"action\">info</Icon>"
+    ],
+    "relatedComponents": ["SvgIcon", "IconButton", "Tooltip", "Badge", "Typography"]
+  },
+  {
+    "name": "SvgIcon",
+    "category": "data-display",
+    "description": "Renders a custom SVG as a theme-aware MUI icon component, providing consistent sizing, color, and accessibility attributes. Wraps an svg element so custom paths benefit from the same color and fontSize props as built-in MUI icons.",
+    "whenToUse": "Use when you have a custom SVG shape or a brand icon not available in @mui/icons-material, and you need it to behave like a standard MUI icon (color tokens, fontSize scale, sx prop). Also use as the base for creating reusable icon components from raw SVG paths.",
+    "neverUseFor": "Do not use SvgIcon when the icon already exists in @mui/icons-material — import the specific component directly for better tree-shaking. Do not use to embed complex multi-color illustrations; use a plain img or next/image for those.",
+    "variants": [],
+    "states": ["default", "disabled", "colored"],
+    "keyProps": [
+      { "name": "children", "type": "node", "note": "SVG path or shape elements rendered inside the viewBox (default viewBox is '0 0 24 24')." },
+      { "name": "color", "type": "string", "options": ["inherit","action","disabled","error","primary","secondary","info","success","warning"], "default": "inherit", "note": "Theme color applied via fill: currentColor." },
+      { "name": "fontSize", "type": "string", "options": ["inherit","small","medium","large"], "default": "medium", "note": "Controls icon size via font-size; matches Icon component scale." },
+      { "name": "viewBox", "type": "string", "default": "0 0 24 24", "note": "SVG viewBox attribute; adjust when your path uses a different coordinate system." },
+      { "name": "titleAccess", "type": "string", "note": "Adds an accessible svg title element; set when the icon conveys meaning without adjacent text." },
+      { "name": "sx", "type": "object", "note": "System prop for additional style overrides." }
+    ],
+    "examples": [
+      "<SvgIcon>\n  <path d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z\" />\n</SvgIcon>",
+      "<SvgIcon color=\"primary\" fontSize=\"large\">\n  <path d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\" />\n</SvgIcon>",
+      "<SvgIcon color=\"error\" titleAccess=\"Error indicator\">\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</SvgIcon>",
+      "<SvgIcon color=\"action\" fontSize=\"small\">\n  <path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z\" />\n</SvgIcon>"
+    ],
+    "relatedComponents": ["Icon", "IconButton", "Tooltip", "Badge", "Typography"]
+  }
+]

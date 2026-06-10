@@ -1,0 +1,32 @@
+{
+  "client": "Default",
+  "palette": {
+    "primary":    "#1976D2",
+    "secondary":  "#9C27B0",
+    "error":      "#D32F2F",
+    "warning":    "#ED6C02",
+    "info":       "#0288D1",
+    "success":    "#2E7D32",
+    "background": "#FFFFFF",
+    "paper":      "#FFFFFF"
+  },
+  "typography": {
+    "fontFamily":        "\"Roboto\", \"Helvetica\", \"Arial\", sans-serif",
+    "fontUrl":           "",
+    "buttonTransform":   "uppercase",
+    "headingWeight":     400
+  },
+  "shape": {
+    "borderRadius": 4
+  },
+  "overrides": {
+    "buttonElevation": true,
+    "cardVariant":     "elevation",
+    "inputVariant":    "outlined"
+  },
+  "brand": {
+    "ctaLabels":     ["Submit", "Save", "Confirm"],
+    "avoidPatterns": [],
+    "notes":         ""
+  }
+}

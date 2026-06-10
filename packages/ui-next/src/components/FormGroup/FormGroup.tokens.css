@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════════
+   FormGroup composition
+   Figma node: 6543-43147
+   ═══════════════════════════════════════════════════
+
+   Three atoms — FormLabel, FormGroup, FormHelperText —
+   that compose into the full FormControl pattern:
+
+     .ui-form-label          — group header (body1)
+     .ui-form-group          — flex column of FormControlLabels
+     .ui-form-helper-text    — assistive footer (caption / 0.75rem)
+   ═══════════════════════════════════════════════════ */
+
+/* ─── FormLabel ──────────────────────────────────────
+   body1: 1rem / 1.5 / 400 / 0.15px
+──────────────────────────────────────────────────── */
+
+.ui-form-label {
+  display: block;
+  font-family: var(--font-family-base, "Roboto", "Helvetica", "Arial", sans-serif);
+  font-size: var(--typography-body1, 1rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  color: var(--color-text-primary);
+  user-select: none;
+}
+
+.ui-form-label--disabled {
+  color: var(--color-text-disabled);
+}
+
+.ui-form-label--error {
+  color: var(--color-error-main);
+}
+
+/* ─── FormGroup ──────────────────────────────────────
+   Default: column stack. Row: horizontal wrap.
+──────────────────────────────────────────────────── */
+
+.ui-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-form-group--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+/* ─── FormHelperText ─────────────────────────────────
+   caption: 0.75rem / 1.66 / 400 / 0.4px
+   Figma: pt-[3px] → margin-top to separate from group
+──────────────────────────────────────────────────── */
+
+.ui-form-helper-text {
+  margin: 3px 0 0;
+  font-family: var(--font-family-base, "Roboto", "Helvetica", "Arial", sans-serif);
+  font-size: var(--typography-caption, 0.75rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.66;
+  letter-spacing: 0.4px;
+  color: var(--color-text-secondary);
+}
+
+.ui-form-helper-text--disabled {
+  color: var(--color-text-disabled);
+}
+
+.ui-form-helper-text--error {
+  color: var(--color-error-main);
+}

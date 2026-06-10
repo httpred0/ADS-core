@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════
+   FormHelperText
+   Figma node: 11140-154883
+   ═══════════════════════════════════════════════════
+
+   Assistive text rendered below a TextField or form
+   control. Uses caption typography — smaller and lighter
+   than body1, with wider letter-spacing (0.4px).
+
+   Typography (input/helper):
+     font-size:      0.75rem  (12px)
+     line-height:    1.66
+     letter-spacing: 0.4px    ← distinct from InputLabel's 0.15px
+     font-weight:    400
+     margin-top:     3px      (Figma pt-[3px])
+
+   Only three states — no palette color variants
+   (color is inherited from the parent FormControl state).
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Base ─────────────────────────────────────────── */
+
+.ui-form-helper-text {
+  display: block;
+  font-family: var(--font-family-base, "Roboto", "Helvetica", "Arial", sans-serif);
+  font-size: var(--typography-caption, 0.75rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.66;
+  letter-spacing: 0.4px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  margin-top: 3px;
+}
+
+/* ─── States ─────────────────────────────────────── */
+
+.ui-form-helper-text--disabled {
+  color: var(--color-text-disabled, rgba(0, 0, 0, 0.38));
+}
+
+.ui-form-helper-text--error {
+  color: var(--color-error-main, #d32f2f);
+}

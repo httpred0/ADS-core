@@ -1,0 +1,60 @@
+/* ═══════════════════════════════════════════════════
+   FormControlLabel
+   Figma node: 642-114394
+   ═══════════════════════════════════════════════════
+
+   Structure:
+     label.ui-form-control-label        — root <label> (inline-flex)
+       [control]                         — slotted control (Checkbox, Radio, Switch…)
+       span.ui-form-control-label__label — text label
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Root ─── */
+
+.ui-form-control-label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  vertical-align: middle;
+  /* No explicit gap — the control's own ripple/padding creates natural spacing */
+}
+
+/* ─── Disabled ─── */
+
+.ui-form-control-label--disabled {
+  cursor: default;
+}
+
+/* ─── Placements ──────────────────────────────────────
+   end / start  → horizontal row
+   top / bottom → vertical column (centered)
+──────────────────────────────────────────────────── */
+
+.ui-form-control-label--end,
+.ui-form-control-label--start {
+  flex-direction: row;
+}
+
+.ui-form-control-label--top,
+.ui-form-control-label--bottom {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Label text ──────────────────────────────────────
+   body1: 1rem / 1.5 / 400 / 0.15px
+──────────────────────────────────────────────────── */
+
+.ui-form-control-label__label {
+  font-family: var(--font-family-base, "Roboto", "Helvetica", "Arial", sans-serif);
+  font-size: var(--typography-body1, 1rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  color: var(--color-text-primary);
+  user-select: none;
+}
+
+.ui-form-control-label--disabled .ui-form-control-label__label {
+  color: var(--color-text-disabled);
+}

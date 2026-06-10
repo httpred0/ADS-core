@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Table",
+    "category": "data-display",
+    "description": "Root container for a tabular data structure. Renders an HTML <table> element and serves as the semantic wrapper for all other Table* sub-components.",
+    "whenToUse": "Use whenever structured, multi-column relational data needs to be displayed — especially when users need to scan, sort, or compare rows. Prefer Table over a list when data has two or more meaningful columns.",
+    "neverUseFor": "Do not use for single-column lists or simple key-value pairs where a DescriptionList or List component is more appropriate. Never use to create page layout grids — use Box/Grid for layout.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium", "note": "Controls row density; 'small' is preferred for data-heavy UIs." },
+      { "name": "stickyHeader", "type": "boolean", "default": "false", "note": "Enables sticky column headers. Requires TableContainer with a fixed height." },
+      { "name": "aria-label", "type": "string", "note": "Accessibility label describing the table's content." },
+      { "name": "padding", "type": "string", "options": ["normal", "checkbox", "none"], "default": "normal", "note": "Controls default cell padding." }
+    ],
+    "examples": [
+      "<Table>\n  <TableHead>\n    <TableRow>\n      <TableCell>Name</TableCell>\n      <TableCell>Age</TableCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableCell>Alice</TableCell>\n      <TableCell>30</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>",
+      "<Table size=\"small\" aria-label=\"compact table\">\n  <TableHead>\n    <TableRow>\n      <TableCell>ID</TableCell>\n      <TableCell>Status</TableCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableCell>001</TableCell>\n      <TableCell>Active</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>",
+      "<TableContainer component={Paper} sx={{ maxHeight: 400 }}>\n  <Table stickyHeader aria-label=\"sticky table\">\n    <TableHead>\n      <TableRow>\n        <TableCell>Column A</TableCell>\n        <TableCell>Column B</TableCell>\n      </TableRow>\n    </TableHead>\n    <TableBody>\n      {rows.map((row) => (\n        <TableRow key={row.id}>\n          <TableCell>{row.a}</TableCell>\n          <TableCell>{row.b}</TableCell>\n        </TableRow>\n      ))}\n    </TableBody>\n  </Table>\n</TableContainer>"
+    ],
+    "relatedComponents": ["TableContainer", "TableHead", "TableBody", "TableRow", "TableCell", "TablePagination", "TableSortLabel", "TableFooter", "Paper"]
+  },
+  {
+    "name": "TableContainer",
+    "category": "data-display",
+    "description": "Wrapper component that provides overflow scrolling and optional elevation for a Table. Renders a div (or a custom component like Paper) that constrains the table's size and enables horizontal/vertical scrolling.",
+    "whenToUse": "Use whenever a Table may overflow its container — particularly when using stickyHeader, when the table is wider than the viewport, or when you need to cap the table height and allow vertical scrolling. Pair with Paper to add elevation.",
+    "neverUseFor": "Do not use as a generic scrollable container unrelated to Table. Never skip TableContainer when using stickyHeader — stickyHeader requires a constrained scroll parent to function correctly.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "component", "type": "elementType", "default": "div", "note": "The root element; commonly set to Paper for elevation." },
+      { "name": "sx", "type": "object", "note": "Set maxHeight here when using stickyHeader, e.g. sx={{ maxHeight: 440 }}." }
+    ],
+    "examples": [
+      "<TableContainer>\n  <Table>\n    <TableBody>\n      <TableRow><TableCell>Basic</TableCell></TableRow>\n    </TableBody>\n  </Table>\n</TableContainer>",
+      "<TableContainer component={Paper} sx={{ maxHeight: 440 }}>\n  <Table stickyHeader>\n    <TableHead>\n      <TableRow><TableCell>Header</TableCell></TableRow>\n    </TableHead>\n    <TableBody>\n      {rows.map(r => <TableRow key={r.id}><TableCell>{r.name}</TableCell></TableRow>)}\n    </TableBody>\n  </Table>\n</TableContainer>"
+    ],
+    "relatedComponents": ["Table", "Paper", "TableHead", "TableBody"]
+  },
+  {
+    "name": "TableHead",
+    "category": "data-display",
+    "description": "Semantic header section of a Table. Renders an HTML <thead> element and groups header rows. Provides the correct HTML semantics for assistive technologies and visual styling cues.",
+    "whenToUse": "Always include exactly one TableHead per Table to define column headers. Use it to host TableSortLabel components for sortable columns.",
+    "neverUseFor": "Do not place data rows inside TableHead — only header rows belong here. Never use TableHead as a visual styling shortcut if the row is not semantically a header.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "sx", "type": "object", "note": "Use to customise header background or typography, e.g. sx={{ backgroundColor: 'grey.100' }}." }
+    ],
+    "examples": [
+      "<TableHead>\n  <TableRow>\n    <TableCell>Name</TableCell>\n    <TableCell align=\"right\">Calories</TableCell>\n  </TableRow>\n</TableHead>",
+      "<TableHead>\n  <TableRow>\n    <TableCell sortDirection=\"asc\">\n      <TableSortLabel active direction=\"asc\" onClick={handleSort}>\n        Name\n      </TableSortLabel>\n    </TableCell>\n    <TableCell>Value</TableCell>\n  </TableRow>\n</TableHead>"
+    ],
+    "relatedComponents": ["Table", "TableRow", "TableCell", "TableSortLabel"]
+  },
+  {
+    "name": "TableBody",
+    "category": "data-display",
+    "description": "Semantic body section of a Table. Renders an HTML <tbody> element and contains the data rows. Handles row iteration and is the primary location for dynamic row rendering.",
+    "whenToUse": "Always present in a Table to wrap data rows. When rendering lists of objects as table rows, map inside TableBody. For very large datasets, use alongside TablePagination to limit rendered rows.",
+    "neverUseFor": "Do not place header or footer rows inside TableBody. Never use TableBody outside of a Table component.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "sx", "type": "object", "note": "Apply zebra-stripe or hover styles here if not handled at the TableRow level." }
+    ],
+    "examples": [
+      "<TableBody>\n  <TableRow>\n    <TableCell>Row 1, Col 1</TableCell>\n    <TableCell>Row 1, Col 2</TableCell>\n  </TableRow>\n</TableBody>",
+      "<TableBody>\n  {rows.map((row) => (\n    <TableRow key={row.id} selected={selectedId === row.id} hover>\n      <TableCell>{row.name}</TableCell>\n      <TableCell align=\"right\">{row.value}</TableCell>\n    </TableRow>\n  ))}\n</TableBody>"
+    ],
+    "relatedComponents": ["Table", "TableRow", "TableCell", "TablePagination"]
+  },
+  {
+    "name": "TableRow",
+    "category": "data-display",
+    "description": "Represents a single row in a Table. Renders an HTML <tr> element and supports hover highlighting and selected state for row-selection patterns.",
+    "whenToUse": "Use for every row inside TableHead, TableBody, and TableFooter. Apply hover and selected props to implement interactive row-selection UIs. Handle onClick to enable row clicks.",
+    "neverUseFor": "Do not nest TableRows. Never use TableRow outside of Table context — it will break semantic markup.",
+    "variants": [],
+    "states": ["enabled", "selected", "hover", "disabled"],
+    "keyProps": [
+      { "name": "hover", "type": "boolean", "default": "false", "note": "Enables mouse-over highlight; use for clickable rows." },
+      { "name": "selected", "type": "boolean", "default": "false", "note": "Applies selected background; drive from component state for multi-select tables." },
+      { "name": "onClick", "type": "function", "note": "Attach row-click handler for selection or navigation." },
+      { "name": "sx", "type": "object", "note": "Use for zebra striping or custom row styles." }
+    ],
+    "examples": [
+      "<TableRow>\n  <TableCell>Default row</TableCell>\n</TableRow>",
+      "<TableRow hover onClick={() => handleSelect(row.id)}>\n  <TableCell>{row.name}</TableCell>\n</TableRow>",
+      "<TableRow selected>\n  <TableCell>Selected row</TableCell>\n</TableRow>",
+      "<TableRow sx={{ '&:last-child td': { border: 0 } }}>\n  <TableCell>No bottom border on last row</TableCell>\n</TableRow>"
+    ],
+    "relatedComponents": ["TableCell", "TableBody", "TableHead", "Checkbox"]
+  },
+  {
+    "name": "TableCell",
+    "category": "data-display",
+    "description": "Individual cell within a TableRow. Renders either <td> or <th> depending on context, and supports text alignment and padding size control.",
+    "whenToUse": "Use for every data or header cell. Set component='th' and scope for header cells outside TableHead if needed. Use align='right' for numeric columns to align digits correctly.",
+    "neverUseFor": "Do not use TableCell outside a TableRow. Never rely on TableCell for complex layout — keep cell content simple; use Box inside the cell for complex layouts.",
+    "variants": [],
+    "states": ["enabled", "disabled", "focused"],
+    "keyProps": [
+      { "name": "align", "type": "string", "options": ["left", "center", "right", "justify", "inherit"], "default": "inherit", "note": "Text alignment; use 'right' for numeric values." },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium", "note": "Overrides Table-level size for individual cells." },
+      { "name": "component", "type": "elementType", "default": "td", "note": "Set to 'th' for header semantics when outside TableHead." },
+      { "name": "padding", "type": "string", "options": ["normal", "checkbox", "none"], "default": "normal", "note": "Set to 'checkbox' for Checkbox cells; 'none' to remove padding." },
+      { "name": "scope", "type": "string", "note": "Set to 'col' or 'row' on header cells for accessibility." },
+      { "name": "sx", "type": "object", "note": "Apply custom typography, max-width, or truncation styles." }
+    ],
+    "examples": [
+      "<TableCell>Default cell</TableCell>",
+      "<TableCell align=\"right\">42</TableCell>",
+      "<TableCell padding=\"checkbox\">\n  <Checkbox checked={isSelected} onChange={handleChange} />\n</TableCell>",
+      "<TableCell component=\"th\" scope=\"col\">\n  Column Header\n</TableCell>"
+    ],
+    "relatedComponents": ["TableRow", "TableSortLabel", "Checkbox", "Typography"]
+  },
+  {
+    "name": "TableSortLabel",
+    "category": "data-display",
+    "description": "Interactive label for sortable column headers. Renders a button-like element with a directional arrow icon that indicates the current sort direction and column.",
+    "whenToUse": "Place inside a header TableCell when the column is sortable. Toggle the active prop for the currently sorted column and cycle direction between 'asc' and 'desc' on click.",
+    "neverUseFor": "Do not use TableSortLabel in body cells or footer cells. Never use it as a general sort control outside of a Table header context.",
+    "variants": [],
+    "states": ["enabled", "disabled", "active", "focused", "hover"],
+    "keyProps": [
+      { "name": "active", "type": "boolean", "default": "false", "note": "Highlights the label and shows the sort icon when true — only active on the currently sorted column." },
+      { "name": "direction", "type": "string", "options": ["asc", "desc"], "default": "asc", "note": "Arrow direction; update on click to toggle sort order." },
+      { "name": "onClick", "type": "function", "note": "Handler to update sort column and direction in parent state." },
+      { "name": "hideSortIcon", "type": "boolean", "default": "false", "note": "Hides the icon when the column is not active; reduces visual noise in wide tables." }
+    ],
+    "examples": [
+      "<TableCell sortDirection={orderBy === 'name' ? order : false}>\n  <TableSortLabel\n    active={orderBy === 'name'}\n    direction={orderBy === 'name' ? order : 'asc'}\n    onClick={() => handleSort('name')}\n  >\n    Name\n  </TableSortLabel>\n</TableCell>",
+      "<TableCell>\n  <TableSortLabel active direction=\"desc\" onClick={handleSort}>\n    Date\n  </TableSortLabel>\n</TableCell>",
+      "<TableCell>\n  <TableSortLabel active={false} direction=\"asc\" hideSortIcon onClick={handleSort}>\n    Status\n  </TableSortLabel>\n</TableCell>"
+    ],
+    "relatedComponents": ["TableCell", "TableHead", "TableRow"]
+  },
+  {
+    "name": "TablePagination",
+    "category": "data-display",
+    "description": "Pagination control for Table data. Renders rows-per-page selector and page navigation buttons, and is designed to be placed inside a TableFooter or below the TableContainer.",
+    "whenToUse": "Use when a dataset has more rows than can be displayed at once. Provide count (total rows), page (0-indexed), rowsPerPage, onPageChange, and onRowsPerPageChange props to enable full controlled pagination.",
+    "neverUseFor": "Do not use TablePagination for generic list pagination unrelated to a Table — use the standalone Pagination component instead. Never pass client-side-filtered counts; always use the true total record count.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "count", "type": "number", "note": "Total number of rows. Use -1 for unknown counts (lazy loading)." },
+      { "name": "page", "type": "number", "note": "Current 0-indexed page. Must be controlled." },
+      { "name": "rowsPerPage", "type": "number", "options": [5, 10, 25, 50, 100], "default": 10, "note": "Rows shown per page." },
+      { "name": "rowsPerPageOptions", "type": "array", "default": "[10, 25, 50, 100]", "note": "Available rows-per-page choices shown in the selector." },
+      { "name": "onPageChange", "type": "function", "note": "Callback (event, newPage) called when the user changes page." },
+      { "name": "onRowsPerPageChange", "type": "function", "note": "Callback (event) called when rows-per-page selection changes." }
+    ],
+    "examples": [
+      "<TablePagination\n  component=\"div\"\n  count={100}\n  page={page}\n  rowsPerPage={rowsPerPage}\n  onPageChange={(e, newPage) => setPage(newPage)}\n  onRowsPerPageChange={(e) => { setRowsPerPage(+e.target.value); setPage(0); }}\n/>",
+      "<TableFooter>\n  <TableRow>\n    <TablePagination\n      count={500}\n      page={page}\n      rowsPerPage={rowsPerPage}\n      rowsPerPageOptions={[5, 10, 25]}\n      onPageChange={handlePageChange}\n      onRowsPerPageChange={handleRowsPerPageChange}\n    />\n  </TableRow>\n</TableFooter>",
+      "<TablePagination\n  component=\"div\"\n  count={-1}\n  page={page}\n  rowsPerPage={25}\n  onPageChange={handlePageChange}\n  labelDisplayedRows={({ from, to }) => `${from}-${to}`}\n/>"
+    ],
+    "relatedComponents": ["TableFooter", "TableRow", "Table", "Pagination"]
+  },
+  {
+    "name": "TableFooter",
+    "category": "data-display",
+    "description": "Semantic footer section of a Table. Renders an HTML <tfoot> element, typically used to host TablePagination or summary rows at the bottom of the table.",
+    "whenToUse": "Use when you need to render pagination controls inside the table element itself (required when TablePagination is a direct child of the table DOM structure). Also use for summary/totals rows.",
+    "neverUseFor": "Do not use TableFooter for repeat header rows — use a second TableHead or sticky headers instead. Never omit TableRow inside TableFooter; always wrap cells in a row.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "sx", "type": "object", "note": "Apply border-top or background customisation for the footer area." }
+    ],
+    "examples": [
+      "<TableFooter>\n  <TableRow>\n    <TableCell colSpan={4} align=\"right\">Total: 1,240</TableCell>\n  </TableRow>\n</TableFooter>",
+      "<TableFooter>\n  <TableRow>\n    <TablePagination\n      count={rows.length}\n      page={page}\n      rowsPerPage={rowsPerPage}\n      onPageChange={handlePageChange}\n      onRowsPerPageChange={handleRowsPerPageChange}\n    />\n  </TableRow>\n</TableFooter>"
+    ],
+    "relatedComponents": ["Table", "TablePagination", "TableRow", "TableCell"]
+  }
+]

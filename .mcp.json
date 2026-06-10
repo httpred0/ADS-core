@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mui-design-system": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["packages/ui-next/agent/mcp-server/index.js"]
+    }
+  }
+}

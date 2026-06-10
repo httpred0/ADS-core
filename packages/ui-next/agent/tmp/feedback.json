@@ -1,0 +1,289 @@
+[
+  {
+    "name": "Alert",
+    "category": "feedback",
+    "description": "A colored banner that communicates a short, important message to the user. Renders a styled box with an icon, message text, and optional close button based on severity.",
+    "whenToUse": "Use when you need to inform the user about a status outcome — success after form submission, a warning before a destructive action, an error from an API call, or informational guidance. Prefer Alert over Snackbar when the message must persist on the page until dismissed.",
+    "neverUseFor": "Do not use for transient toast-style notifications that should auto-dismiss — use Snackbar instead. Do not use for primary page content or decorative colored sections.",
+    "variants": ["standard", "filled", "outlined"],
+    "states": ["enabled", "with-title", "closable"],
+    "keyProps": [
+      { "name": "severity", "type": "string", "options": ["success", "info", "warning", "error"], "default": "success", "note": "Controls icon and color theme of the alert." },
+      { "name": "variant", "type": "string", "options": ["standard", "filled", "outlined"], "default": "standard", "note": "Visual style — standard is subtle, filled is high-contrast, outlined uses a border." },
+      { "name": "onClose", "type": "func", "note": "Providing this prop adds a close (X) button. Call setState to hide the alert." },
+      { "name": "icon", "type": "node | false", "note": "Override the default severity icon or pass false to remove it entirely." },
+      { "name": "action", "type": "node", "note": "Optional action element (e.g. a Button) rendered at the end of the alert." }
+    ],
+    "examples": [
+      "<Alert severity=\"success\">Your changes have been saved.</Alert>",
+      "<Alert severity=\"error\" variant=\"filled\">Failed to connect to the server.</Alert>",
+      "<Alert severity=\"warning\" variant=\"outlined\" onClose={() => setOpen(false)}>Your session will expire in 5 minutes.</Alert>",
+      "<Alert severity=\"info\" icon={<InfoIcon fontSize=\"inherit\" />} action={<Button color=\"inherit\" size=\"small\">UNDO</Button>}>File moved to trash.</Alert>"
+    ],
+    "relatedComponents": ["AlertTitle", "Snackbar", "SnackbarContent"]
+  },
+  {
+    "name": "AlertTitle",
+    "category": "feedback",
+    "description": "A bold title element rendered inside an Alert component. Provides a short heading that precedes the alert body text.",
+    "whenToUse": "Use inside an Alert when the message has both a headline and a descriptive body. Improves scannability for multi-line alerts where the type of issue should be immediately clear.",
+    "neverUseFor": "Do not use outside of an Alert component. Do not use as a standalone heading or section title.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "children", "type": "node", "note": "The title text content rendered in bold above the alert message." }
+    ],
+    "examples": [
+      "<Alert severity=\"error\"><AlertTitle>Error</AlertTitle>The request could not be completed.</Alert>",
+      "<Alert severity=\"warning\" variant=\"filled\"><AlertTitle>Warning</AlertTitle>This action cannot be undone.</Alert>"
+    ],
+    "relatedComponents": ["Alert"]
+  },
+  {
+    "name": "Backdrop",
+    "category": "feedback",
+    "description": "A semi-transparent overlay that dims the page behind a foreground element such as a loading indicator or modal. Renders a full-viewport dark layer.",
+    "whenToUse": "Use when a background process blocks user interaction and you need to visually communicate that the UI is temporarily unavailable. Pair with CircularProgress inside the Backdrop to indicate loading. Also used implicitly by Dialog and Modal.",
+    "neverUseFor": "Do not use as a standalone click-blocker without a visible child element — always include a progress indicator or message. Do not use for partial-section loading; prefer Skeleton for content placeholders.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "bool", "default": "false", "note": "Controls whether the backdrop is visible." },
+      { "name": "onClick", "type": "func", "note": "Callback fired when the backdrop is clicked — typically used to close it." },
+      { "name": "invisible", "type": "bool", "default": "false", "note": "Makes the overlay transparent — useful when you want click-blocking without dimming." },
+      { "name": "sx", "type": "object", "note": "Style overrides; commonly used to set zIndex or color." }
+    ],
+    "examples": [
+      "<Backdrop open={loading}><CircularProgress color=\"inherit\" /></Backdrop>",
+      "<Backdrop open={open} onClick={handleClose} sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}><CircularProgress color=\"inherit\" /></Backdrop>"
+    ],
+    "relatedComponents": ["CircularProgress", "Modal", "Dialog"]
+  },
+  {
+    "name": "CircularProgress",
+    "category": "feedback",
+    "description": "A circular spinner that indicates loading or progress. Can show indeterminate spinning or a determinate percentage arc.",
+    "whenToUse": "Use for loading states where the duration is unknown (indeterminate) or where you can express completion as a percentage (determinate). Ideal inside Backdrop, buttons, or inline next to content being loaded.",
+    "neverUseFor": "Do not use for multi-step process flows — use Stepper instead. Do not use when progress can be better represented as a bar across a page section — use LinearProgress.",
+    "variants": ["indeterminate", "determinate"],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["indeterminate", "determinate"], "default": "indeterminate", "note": "indeterminate spins continuously; determinate requires a value prop." },
+      { "name": "value", "type": "number", "note": "Percentage (0–100) for determinate variant." },
+      { "name": "color", "type": "string", "options": ["primary", "secondary", "error", "info", "success", "warning", "inherit"], "default": "primary", "note": "Use inherit when placing inside a colored container like Backdrop." },
+      { "name": "size", "type": "number | string", "default": "40", "note": "Pixel size of the spinner; accepts CSS string or number." },
+      { "name": "thickness", "type": "number", "default": "3.6", "note": "Stroke width of the circle arc." }
+    ],
+    "examples": [
+      "<CircularProgress />",
+      "<CircularProgress variant=\"determinate\" value={75} />",
+      "<CircularProgress color=\"secondary\" size={24} />",
+      "<Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}><CircularProgress size={20} /><Typography>Loading…</Typography></Box>"
+    ],
+    "relatedComponents": ["LinearProgress", "Backdrop", "Skeleton"]
+  },
+  {
+    "name": "LinearProgress",
+    "category": "feedback",
+    "description": "A horizontal progress bar that spans its container. Supports indeterminate animation, determinate percentage fill, buffer state, and query (reverse indeterminate) animation.",
+    "whenToUse": "Use at the top of a page or card to indicate a file upload, form submission, or multi-step background task. Use determinate when you can report a real percentage, indeterminate when you cannot. Use buffer when streaming data in chunks.",
+    "neverUseFor": "Do not use inside small inline components — CircularProgress fits better in tight spaces. Do not replace a Stepper for multi-step wizard flows.",
+    "variants": ["indeterminate", "determinate", "buffer", "query"],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["indeterminate", "determinate", "buffer", "query"], "default": "indeterminate", "note": "Selects the animation and fill behavior." },
+      { "name": "value", "type": "number", "note": "Primary fill percentage (0–100); required for determinate, used for buffer." },
+      { "name": "valueBuffer", "type": "number", "note": "Secondary lighter fill for buffer variant, representing buffered amount." },
+      { "name": "color", "type": "string", "options": ["primary", "secondary", "error", "info", "success", "warning", "inherit"], "default": "primary" },
+      { "name": "sx", "type": "object", "note": "Commonly used to set height or border-radius for custom styling." }
+    ],
+    "examples": [
+      "<LinearProgress />",
+      "<LinearProgress variant=\"determinate\" value={60} />",
+      "<LinearProgress variant=\"buffer\" value={40} valueBuffer={55} />",
+      "<Box sx={{ width: '100%' }}><LinearProgress color=\"secondary\" /></Box>"
+    ],
+    "relatedComponents": ["CircularProgress", "Skeleton"]
+  },
+  {
+    "name": "Skeleton",
+    "category": "feedback",
+    "description": "A placeholder preview that mimics the shape of content while it loads. Renders animated gray shapes in text, circular, rectangular, or rounded styles.",
+    "whenToUse": "Use to prevent layout shift and reduce perceived load time when fetching data. Replace text lines, avatars, images, and cards with Skeleton shapes matching the final content dimensions before data arrives.",
+    "neverUseFor": "Do not use for indefinite blocking operations where no content shape is known — use CircularProgress or Backdrop. Do not show Skeleton alongside real loaded content.",
+    "variants": ["text", "circular", "rectangular", "rounded"],
+    "states": ["pulse", "wave", "none"],
+    "keyProps": [
+      { "name": "variant", "type": "string", "options": ["text", "circular", "rectangular", "rounded"], "default": "text", "note": "text auto-scales to typography line height; circular for avatars; rectangular for images/cards." },
+      { "name": "animation", "type": "string", "options": ["pulse", "wave", "false"], "default": "pulse", "note": "Pass false to disable animation entirely." },
+      { "name": "width", "type": "number | string", "note": "Explicit width; text variant stretches to 100% by default." },
+      { "name": "height", "type": "number | string", "note": "Explicit height; required for rectangular and rounded variants." },
+      { "name": "sx", "type": "object", "note": "Use for margin, borderRadius overrides, or responsive sizing." }
+    ],
+    "examples": [
+      "<Skeleton variant=\"text\" sx={{ fontSize: '1rem' }} />",
+      "<Skeleton variant=\"circular\" width={40} height={40} />",
+      "<Skeleton variant=\"rectangular\" width={210} height={118} />",
+      "<Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}><Skeleton variant=\"circular\" width={40} height={40} /><Box sx={{ flex: 1 }}><Skeleton variant=\"text\" /><Skeleton variant=\"text\" width=\"60%\" /></Box></Box>"
+    ],
+    "relatedComponents": ["CircularProgress", "LinearProgress", "Avatar", "Card"]
+  },
+  {
+    "name": "Dialog",
+    "category": "feedback",
+    "description": "A modal overlay window that interrupts the user with critical information, a confirmation prompt, or a short form. Renders a centered, elevated panel above a Backdrop.",
+    "whenToUse": "Use for actions that require a decision before proceeding — delete confirmations, form dialogs, or detail panels that shouldn't navigate away from the current page. Prefer Dialog over Modal when structured title/content/actions layout is needed.",
+    "neverUseFor": "Do not use for non-blocking notifications — use Snackbar. Do not use as a full-page overlay for complex workflows; navigate to a new page instead.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "bool", "default": "false", "note": "Controls dialog visibility." },
+      { "name": "onClose", "type": "func", "note": "Fired when the user presses Escape or clicks the backdrop. Typically sets open to false." },
+      { "name": "maxWidth", "type": "string", "options": ["xs", "sm", "md", "lg", "xl", "false"], "default": "sm", "note": "Constrains dialog width; false removes the max-width cap." },
+      { "name": "fullWidth", "type": "bool", "default": "false", "note": "Expands dialog to fill the maxWidth breakpoint." },
+      { "name": "fullScreen", "type": "bool", "default": "false", "note": "Makes the dialog cover the entire viewport — suitable for mobile." }
+    ],
+    "examples": [
+      "<Dialog open={open} onClose={handleClose}><DialogTitle>Confirm</DialogTitle><DialogContent><DialogContentText>Are you sure?</DialogContentText></DialogContent><DialogActions><Button onClick={handleClose}>Cancel</Button><Button onClick={handleConfirm}>OK</Button></DialogActions></Dialog>",
+      "<Dialog open={open} onClose={handleClose} maxWidth=\"md\" fullWidth><DialogTitle>Edit Profile</DialogTitle><DialogContent><TextField label=\"Name\" fullWidth margin=\"dense\" /></DialogContent><DialogActions><Button onClick={handleClose}>Cancel</Button><Button variant=\"contained\">Save</Button></DialogActions></Dialog>"
+    ],
+    "relatedComponents": ["DialogTitle", "DialogContent", "DialogContentText", "DialogActions", "Backdrop", "Modal", "Button"]
+  },
+  {
+    "name": "DialogTitle",
+    "category": "feedback",
+    "description": "The header section of a Dialog. Renders a bold title and optionally an icon button for closing the dialog.",
+    "whenToUse": "Use as the first child of a Dialog to provide a clear, concise heading for what the dialog is about. Add a close IconButton here for dialogs where the user should be able to dismiss without taking an action.",
+    "neverUseFor": "Do not use outside of a Dialog component. Do not use for section headings within page content.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "children", "type": "node", "note": "The title text or a combination of text and icon." },
+      { "name": "sx", "type": "object", "note": "Use to add padding adjustments when placing a close button." },
+      { "name": "id", "type": "string", "note": "Provide for aria-labelledby on the parent Dialog for accessibility." }
+    ],
+    "examples": [
+      "<DialogTitle>Delete Item</DialogTitle>",
+      "<DialogTitle sx={{ m: 0, p: 2 }}>Settings<IconButton onClick={onClose} sx={{ position: 'absolute', right: 8, top: 8 }}><CloseIcon /></IconButton></DialogTitle>"
+    ],
+    "relatedComponents": ["Dialog", "DialogContent", "DialogActions"]
+  },
+  {
+    "name": "DialogContent",
+    "category": "feedback",
+    "description": "The scrollable body section of a Dialog. Wraps the main content between the title and actions areas.",
+    "whenToUse": "Use to contain the primary message, form fields, or any content that makes up the body of a Dialog. Handles overflow scrolling automatically when content exceeds the dialog height.",
+    "neverUseFor": "Do not use outside a Dialog. Do not place action buttons here — put them in DialogActions.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "dividers", "type": "bool", "default": "false", "note": "Adds top and bottom borders to visually separate content from title and actions." },
+      { "name": "sx", "type": "object", "note": "Use to adjust padding for dense or custom layouts." }
+    ],
+    "examples": [
+      "<DialogContent><DialogContentText>This will permanently delete the file.</DialogContentText></DialogContent>",
+      "<DialogContent dividers><TextField label=\"Email\" fullWidth /><TextField label=\"Password\" type=\"password\" fullWidth sx={{ mt: 2 }} /></DialogContent>"
+    ],
+    "relatedComponents": ["Dialog", "DialogTitle", "DialogContentText", "DialogActions"]
+  },
+  {
+    "name": "DialogContentText",
+    "category": "feedback",
+    "description": "A Typography wrapper for plain text inside DialogContent. Applies appropriate color and size for secondary dialog body text.",
+    "whenToUse": "Use for the descriptive text body of a simple confirmation or informational dialog. Wraps a string so it inherits correct dialog typography without manual styling.",
+    "neverUseFor": "Do not use for form labels or headings. Do not use outside of DialogContent.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "children", "type": "node", "note": "The prose text of the dialog message." },
+      { "name": "id", "type": "string", "note": "Pair with aria-describedby on the parent Dialog for accessibility." }
+    ],
+    "examples": [
+      "<DialogContentText>Are you sure you want to delete this item? This action cannot be undone.</DialogContentText>",
+      "<DialogContentText id=\"alert-dialog-description\">Proceeding will log you out of all active sessions.</DialogContentText>"
+    ],
+    "relatedComponents": ["DialogContent", "Dialog"]
+  },
+  {
+    "name": "DialogActions",
+    "category": "feedback",
+    "description": "The footer section of a Dialog that holds action buttons. Renders buttons right-aligned at the bottom of the dialog.",
+    "whenToUse": "Use as the last child of a Dialog to present confirm and cancel (or other) actions. Keep to 1–3 buttons; the rightmost button should be the primary action.",
+    "neverUseFor": "Do not place form inputs or long content here. Do not use as a generic button row outside of a Dialog.",
+    "variants": [],
+    "states": ["enabled"],
+    "keyProps": [
+      { "name": "disableSpacing", "type": "bool", "default": "false", "note": "Removes the default spacing between buttons." },
+      { "name": "sx", "type": "object", "note": "Use for custom padding or alignment overrides." }
+    ],
+    "examples": [
+      "<DialogActions><Button onClick={handleClose}>Cancel</Button><Button onClick={handleConfirm} variant=\"contained\">Delete</Button></DialogActions>",
+      "<DialogActions disableSpacing sx={{ px: 3, pb: 2 }}><Button onClick={handleClose}>Disagree</Button><Button onClick={handleAgree} autoFocus>Agree</Button></DialogActions>"
+    ],
+    "relatedComponents": ["Dialog", "DialogTitle", "DialogContent", "Button"]
+  },
+  {
+    "name": "Modal",
+    "category": "feedback",
+    "description": "A low-level primitive that renders children in a portal above the page with a Backdrop. Does not impose any layout or styling on its children.",
+    "whenToUse": "Use when building a custom overlay that does not fit the structured Dialog pattern — e.g. a lightbox, custom drawer, or image preview. Use Dialog for standard confirm/form overlays.",
+    "neverUseFor": "Do not use Modal as a substitute for Dialog when you need title/content/action structure — Dialog is the correct component. Do not use for tooltips or inline popovers.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "bool", "default": "false", "note": "Controls whether the modal is rendered and visible." },
+      { "name": "onClose", "type": "func", "note": "Callback fired on backdrop click or Escape key — use to set open to false." },
+      { "name": "disableEscapeKeyDown", "type": "bool", "default": "false", "note": "Prevents Escape from closing the modal." },
+      { "name": "keepMounted", "type": "bool", "default": "false", "note": "Keeps children in the DOM when closed — useful for performance or animation." },
+      { "name": "container", "type": "node | func", "note": "Target DOM node for the portal; defaults to document.body." }
+    ],
+    "examples": [
+      "<Modal open={open} onClose={handleClose}><Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', bgcolor: 'background.paper', p: 4 }}>Custom content here</Box></Modal>",
+      "<Modal open={open} onClose={handleClose} disableEscapeKeyDown><Box sx={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 400, bgcolor: 'background.paper', boxShadow: 24, p: 4 }}><Typography variant=\"h6\">Image Preview</Typography><img src={imgSrc} alt=\"preview\" style={{ width: '100%' }} /></Box></Modal>"
+    ],
+    "relatedComponents": ["Dialog", "Backdrop", "Fade", "Box"]
+  },
+  {
+    "name": "Snackbar",
+    "category": "feedback",
+    "description": "A brief, auto-dismissing notification that appears at the edge of the screen. Typically used to confirm an action or surface a non-critical error.",
+    "whenToUse": "Use for transient feedback after a user action — 'Message sent', 'Item deleted', 'Changes saved'. Auto-dismiss after a few seconds. Use Alert inside Snackbar to add severity color. Prefer over Alert when the message does not need to persist.",
+    "neverUseFor": "Do not use for critical errors that require user acknowledgment — use Dialog or a persistent Alert instead. Do not stack multiple Snackbars simultaneously.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      { "name": "open", "type": "bool", "default": "false", "note": "Controls visibility of the snackbar." },
+      { "name": "onClose", "type": "func", "note": "Callback fired on timeout, Escape, or clickaway. Receives (event, reason)." },
+      { "name": "autoHideDuration", "type": "number", "default": "null", "note": "Milliseconds before auto-dismissal. 4000–6000 is typical." },
+      { "name": "anchorOrigin", "type": "object", "note": "Position object with vertical ('top'|'bottom') and horizontal ('left'|'center'|'right'). Default: {vertical:'bottom',horizontal:'left'}." },
+      { "name": "message", "type": "node", "note": "Simple string message when not using a custom children/SnackbarContent." },
+      { "name": "action", "type": "node", "note": "Action element (e.g. an Undo button) rendered at the end of the snackbar." }
+    ],
+    "examples": [
+      "<Snackbar open={open} autoHideDuration={4000} onClose={handleClose} message=\"Changes saved\" />",
+      "<Snackbar open={open} anchorOrigin={{ vertical: 'top', horizontal: 'center' }} autoHideDuration={3000} onClose={handleClose} message=\"Link copied!\" />",
+      "<Snackbar open={open} onClose={handleClose} autoHideDuration={6000}><Alert onClose={handleClose} severity=\"error\" variant=\"filled\">Upload failed. Please try again.</Alert></Snackbar>",
+      "<Snackbar open={open} message=\"Item deleted\" action={<Button color=\"secondary\" size=\"small\" onClick={handleUndo}>UNDO</Button>} onClose={handleClose} autoHideDuration={5000} />"
+    ],
+    "relatedComponents": ["SnackbarContent", "Alert", "Button"]
+  },
+  {
+    "name": "SnackbarContent",
+    "category": "feedback",
+    "description": "The inner content component of a Snackbar. Renders a dark pill-shaped container with a message string and optional action button.",
+    "whenToUse": "Use when you need direct control over the Snackbar's visual content — custom message markup or a specific action layout — without wrapping in an Alert. Most commonly used as a direct child of Snackbar.",
+    "neverUseFor": "Do not use as a standalone status banner outside of a Snackbar context. Do not use when you need severity-colored feedback — use Alert inside Snackbar instead.",
+    "variants": [],
+    "states": ["enabled", "with-action"],
+    "keyProps": [
+      { "name": "message", "type": "node", "note": "The text or element to display as the main message." },
+      { "name": "action", "type": "node", "note": "Optional action element, typically an IconButton or text Button, rendered at the end." },
+      { "name": "sx", "type": "object", "note": "Style overrides for background color, border-radius, etc." }
+    ],
+    "examples": [
+      "<Snackbar open={open}><SnackbarContent message=\"Your file has been uploaded.\" /></Snackbar>",
+      "<Snackbar open={open} onClose={handleClose}><SnackbarContent message={<span>Note archived.</span>} action={<IconButton size=\"small\" color=\"inherit\" onClick={handleClose}><CloseIcon fontSize=\"small\" /></IconButton>} /></Snackbar>"
+    ],
+    "relatedComponents": ["Snackbar", "Alert", "IconButton"]
+  }
+]

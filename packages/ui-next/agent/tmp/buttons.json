@@ -1,0 +1,255 @@
+[
+  {
+    "name": "Button",
+    "category": "buttons",
+    "description": "A clickable button component that triggers an action or event. Renders as a styled <button> element with support for text, outlined, and contained visual variants.",
+    "whenToUse": "Use for primary, secondary, or tertiary call-to-action triggers in forms, dialogs, toolbars, and page sections. Prefer 'contained' for the single most important action per context, 'outlined' for secondary actions, and 'text' for low-emphasis or inline actions.",
+    "neverUseFor": "Never use Button for navigation between pages — use a Link or MenuItem instead. Never use it as a toggle switch or checkbox replacement; use ToggleButton or Checkbox for that.",
+    "variants": ["text", "outlined", "contained"],
+    "states": ["enabled", "disabled", "loading", "hover", "focus", "active"],
+    "keyProps": [
+      {
+        "name": "variant",
+        "type": "string",
+        "options": ["text", "outlined", "contained"],
+        "default": "text",
+        "note": "Visual style of the button. 'contained' has the highest emphasis; 'text' the lowest."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "options": ["primary", "secondary", "success", "error", "info", "warning", "inherit"],
+        "default": "primary",
+        "note": "Maps to the theme palette. Use 'error' for destructive actions."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium", "large"],
+        "default": "medium",
+        "note": "Controls padding and font size."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Prevents interaction and applies disabled styling."
+      },
+      {
+        "name": "startIcon",
+        "type": "node",
+        "note": "Icon rendered before the label text. Accepts any React element, typically an MUI SvgIcon."
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean",
+        "default": "false",
+        "note": "Stretches the button to fill its container width. Useful in form footers or mobile layouts."
+      }
+    ],
+    "examples": [
+      "<Button variant=\"contained\" color=\"primary\">Save</Button>",
+      "<Button variant=\"outlined\" color=\"secondary\" size=\"large\">Cancel</Button>",
+      "<Button variant=\"contained\" disabled>Submit</Button>",
+      "<Button variant=\"contained\" startIcon={<SaveIcon />} disableElevation>Save Draft</Button>"
+    ],
+    "relatedComponents": ["ButtonGroup", "IconButton", "Fab", "LoadingButton", "Link"]
+  },
+  {
+    "name": "ButtonBase",
+    "category": "buttons",
+    "description": "A stripped-down, unstyled button primitive that provides ripple effects, accessibility semantics, and focus management. Renders as a <button> by default but can be polymorphic via the 'component' prop.",
+    "whenToUse": "Use as a foundational building block when creating custom interactive elements (e.g., card click targets, image tiles, custom chips) that need correct button accessibility and ripple behavior without any MUI visual styling applied.",
+    "neverUseFor": "Never use ButtonBase when a styled Button, IconButton, or MenuItem already satisfies the requirement — ButtonBase requires you to supply all visual styles manually. Never use it purely for icon-only actions; use IconButton instead.",
+    "variants": [],
+    "states": ["enabled", "disabled", "selected"],
+    "keyProps": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Disables interaction and prevents the ripple from firing."
+      },
+      {
+        "name": "component",
+        "type": "elementType",
+        "default": "button",
+        "note": "Polymorphic root element. Set to 'a' with href for link semantics, or any custom component."
+      },
+      {
+        "name": "disableRipple",
+        "type": "boolean",
+        "default": "false",
+        "note": "Turns off the Material ripple feedback effect."
+      },
+      {
+        "name": "focusVisibleClassName",
+        "type": "string",
+        "note": "CSS class applied when the element is keyboard-focused, allowing custom focus ring styles."
+      }
+    ],
+    "examples": [
+      "<ButtonBase onClick={handleClick}>Custom Label</ButtonBase>",
+      "<ButtonBase disabled>Unavailable</ButtonBase>",
+      "<ButtonBase component=\"a\" href=\"/profile\" sx={{ borderRadius: 1, p: 1 }}>Go to Profile</ButtonBase>",
+      "<ButtonBase sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', p: 2, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}><Avatar src=\"/avatar.png\" /><Typography variant=\"caption\">User</Typography></ButtonBase>"
+    ],
+    "relatedComponents": ["Button", "IconButton", "CardActionArea", "ListItemButton"]
+  },
+  {
+    "name": "ButtonGroup",
+    "category": "buttons",
+    "description": "A container that groups multiple Button components into a visually unified row or column, collapsing their shared borders. Renders as a <div> wrapping Button children with shared variant, color, and size styling.",
+    "whenToUse": "Use when presenting 2–5 closely related actions that share the same visual weight (e.g., Bold/Italic/Underline formatting controls, alignment pickers, or a Save/Discard pair). Prefer vertical orientation in sidebars or narrow contexts.",
+    "neverUseFor": "Never use ButtonGroup for navigation tabs or segmented selection — use Tabs or ToggleButtonGroup for those. Never group unrelated actions that don't share context just to save space.",
+    "variants": ["text", "outlined", "contained"],
+    "states": ["enabled", "disabled", "hover", "focus", "active"],
+    "keyProps": [
+      {
+        "name": "variant",
+        "type": "string",
+        "options": ["text", "outlined", "contained"],
+        "default": "outlined",
+        "note": "Applied uniformly to all child Buttons. 'outlined' is the most common for grouped controls."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "options": ["primary", "secondary", "success", "error", "info", "warning", "inherit"],
+        "default": "primary"
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium", "large"],
+        "default": "medium"
+      },
+      {
+        "name": "orientation",
+        "type": "string",
+        "options": ["horizontal", "vertical"],
+        "default": "horizontal",
+        "note": "Arranges buttons side-by-side or stacked. Use 'vertical' for sidebar toolbars."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Disables all child buttons at once."
+      },
+      {
+        "name": "disableElevation",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the box shadow on contained variant buttons within the group."
+      }
+    ],
+    "examples": [
+      "<ButtonGroup variant=\"outlined\" color=\"primary\"><Button>One</Button><Button>Two</Button><Button>Three</Button></ButtonGroup>",
+      "<ButtonGroup variant=\"contained\" disableElevation><Button>Save</Button><Button>Discard</Button></ButtonGroup>",
+      "<ButtonGroup orientation=\"vertical\" variant=\"outlined\" size=\"small\"><Button>Top</Button><Button>Middle</Button><Button>Bottom</Button></ButtonGroup>",
+      "<ButtonGroup variant=\"outlined\" disabled><Button>A</Button><Button>B</Button></ButtonGroup>"
+    ],
+    "relatedComponents": ["Button", "ToggleButtonGroup", "ToggleButton", "Tabs"]
+  },
+  {
+    "name": "Fab",
+    "category": "buttons",
+    "description": "A Floating Action Button that represents the primary or most promoted action on a screen. Renders as a circular (or pill-shaped extended) elevated button, typically positioned fixed or absolute over page content.",
+    "whenToUse": "Use for the single most important, frequently-used action on a view — e.g., 'Create new item', 'Compose message', or 'Add to cart'. The extended variant is appropriate when a label is needed for clarity. Only one FAB should appear per screen context.",
+    "neverUseFor": "Never use Fab for destructive or infrequent actions. Never place multiple FABs on the same screen — use a SpeedDial or regular Button if you need multiple actions.",
+    "variants": ["circular", "extended"],
+    "states": ["enabled", "disabled", "hover", "focus", "active"],
+    "keyProps": [
+      {
+        "name": "variant",
+        "type": "string",
+        "options": ["circular", "extended"],
+        "default": "circular",
+        "note": "Circular is the standard icon-only FAB; extended adds a text label alongside the icon."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "options": ["primary", "secondary", "success", "error", "info", "warning", "default", "inherit"],
+        "default": "default",
+        "note": "Use 'primary' or 'secondary' for the promoted action to make it stand out."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium", "large"],
+        "default": "large",
+        "note": "Large is the Material Design default for FABs; small suits secondary floating actions."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Disables interaction. Use sparingly — consider hiding the FAB instead."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "note": "Required for circular FABs (icon-only) to provide accessible text for screen readers."
+      }
+    ],
+    "examples": [
+      "<Fab color=\"primary\" aria-label=\"add\"><AddIcon /></Fab>",
+      "<Fab variant=\"extended\" color=\"primary\"><AddIcon sx={{ mr: 1 }} />New Item</Fab>",
+      "<Fab color=\"secondary\" size=\"small\" aria-label=\"edit\"><EditIcon /></Fab>",
+      "<Fab color=\"primary\" aria-label=\"create\" disabled><AddIcon /></Fab>"
+    ],
+    "relatedComponents": ["SpeedDial", "IconButton", "Button", "Tooltip"]
+  },
+  {
+    "name": "IconButton",
+    "category": "buttons",
+    "description": "A square button designed exclusively for icon-only interactions, providing a circular ripple hit-target around an SvgIcon. Renders as a <button> with minimal padding and no visible border or background by default.",
+    "whenToUse": "Use for compact, icon-driven actions in toolbars, app bars, list items, and cards — e.g., delete, edit, share, close, or toggle-menu actions. Prefer IconButton over Button when space is constrained and the icon communicates the action clearly. Use the 'edge' prop when placing at the start or end of an AppBar to align correctly.",
+    "neverUseFor": "Never use IconButton for actions that require a visible text label for comprehension — use Button with startIcon instead. Never use it as a navigation link without wrapping it in a Link or setting the 'component' prop.",
+    "variants": [],
+    "states": ["enabled", "disabled", "hover", "focus", "active"],
+    "keyProps": [
+      {
+        "name": "color",
+        "type": "string",
+        "options": ["default", "primary", "secondary", "success", "error", "info", "warning", "inherit"],
+        "default": "default",
+        "note": "Tints the icon. Use 'inherit' inside colored surfaces (e.g., AppBar) to match the parent color."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "options": ["small", "medium", "large"],
+        "default": "medium",
+        "note": "Adjusts padding and thereby the clickable hit-target size."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "note": "Prevents interaction and mutes the icon color."
+      },
+      {
+        "name": "edge",
+        "type": "string",
+        "options": ["start", "end", false],
+        "default": "false",
+        "note": "Reduces outer margin when placed at the start or end of an AppBar or Toolbar to maintain alignment with the grid."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "note": "Always required — icon-only buttons have no visible text, so this is the sole accessible label."
+      }
+    ],
+    "examples": [
+      "<IconButton aria-label=\"delete\" onClick={handleDelete}><DeleteIcon /></IconButton>",
+      "<IconButton color=\"primary\" aria-label=\"edit\"><EditIcon /></IconButton>",
+      "<IconButton aria-label=\"close\" disabled><CloseIcon /></IconButton>",
+      "<IconButton edge=\"start\" color=\"inherit\" aria-label=\"menu\" sx={{ mr: 2 }}><MenuIcon /></IconButton>"
+    ],
+    "relatedComponents": ["Tooltip", "ButtonBase", "Button", "AppBar", "Toolbar"]
+  }
+]

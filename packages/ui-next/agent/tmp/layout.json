@@ -1,0 +1,422 @@
+[
+  {
+    "name": "Box",
+    "category": "layout",
+    "description": "A generic layout primitive that renders a div (or any HTML element via the 'component' prop). It is the foundational building block for applying MUI's sx prop for spacing, sizing, color, and flexbox/grid layout without writing CSS.",
+    "whenToUse": "Use Box as a lightweight wrapper whenever you need to apply sx-based styling, spacing, or layout to a single element or group. Prefer it over a plain div when you need theme-aware values (e.g., mt={2}, bgcolor='primary.main'). Choose it over Paper/Card when no elevation or border-radius surface semantics are needed.",
+    "neverUseFor": "Never use Box as a semantic page section (use 'section', 'article', or a named component instead). Never use it to build complex multi-column grids — use Grid or Stack for that.",
+    "variants": [],
+    "states": [],
+    "keyProps": [
+      {
+        "name": "sx",
+        "type": "SxProps<Theme>",
+        "default": "{}",
+        "note": "Primary API — accepts theme-aware spacing, color, typography, flexbox, and grid values as an object."
+      },
+      {
+        "name": "component",
+        "type": "ElementType",
+        "default": "\"div\"",
+        "note": "Override the rendered HTML element or React component (e.g., 'span', 'section', 'main')."
+      },
+      {
+        "name": "display",
+        "type": "string",
+        "options": ["block", "flex", "grid", "inline", "inline-flex", "none"],
+        "default": "undefined",
+        "note": "Shorthand sx prop exposed directly for display control."
+      },
+      {
+        "name": "p / m / gap",
+        "type": "number | string",
+        "default": "undefined",
+        "note": "Shorthand sx spacing props; values map to theme.spacing multipliers."
+      }
+    ],
+    "examples": [
+      "<Box sx={{ p: 2, bgcolor: 'background.paper', borderRadius: 1 }}>\n  Content here\n</Box>",
+      "<Box display=\"flex\" alignItems=\"center\" gap={2}>\n  <Avatar />\n  <Typography>Username</Typography>\n</Box>",
+      "<Box component=\"section\" sx={{ maxWidth: 600, mx: 'auto', mt: 4 }}>\n  <Typography variant=\"h4\">Section Title</Typography>\n</Box>",
+      "<Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2 }}>\n  <Box sx={{ bgcolor: 'primary.light', p: 2 }}>A</Box>\n  <Box sx={{ bgcolor: 'secondary.light', p: 2 }}>B</Box>\n  <Box sx={{ bgcolor: 'error.light', p: 2 }}>C</Box>\n</Box>"
+    ],
+    "relatedComponents": ["Stack", "Grid", "Container", "Paper"]
+  },
+  {
+    "name": "Container",
+    "category": "layout",
+    "description": "A horizontally-centered layout wrapper that constrains its children to a maximum width breakpoint. It adds responsive horizontal padding and is the standard top-level page-width constraint component.",
+    "whenToUse": "Use Container as the outermost wrapper for page-level content to keep it readable on wide screens. Choose the maxWidth value to match your design's content column width. Use 'disableGutters' when the container's padding would conflict with a full-bleed section.",
+    "neverUseFor": "Never use Container for widget-level or component-level sizing — use Box with maxWidth sx prop instead. Never nest multiple Containers inside each other as this creates compounding padding.",
+    "variants": [],
+    "states": [],
+    "keyProps": [
+      {
+        "name": "maxWidth",
+        "type": "string",
+        "options": ["xs", "sm", "md", "lg", "xl", false],
+        "default": "\"lg\"",
+        "note": "Maps to theme breakpoints. 'false' disables the max-width constraint entirely."
+      },
+      {
+        "name": "disableGutters",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the default horizontal padding/gutters on the sides."
+      },
+      {
+        "name": "fixed",
+        "type": "boolean",
+        "default": "false",
+        "note": "Locks the max-width to the current breakpoint value rather than being fluid."
+      },
+      {
+        "name": "component",
+        "type": "ElementType",
+        "default": "\"div\"",
+        "note": "Override the root element (e.g., 'main', 'section')."
+      }
+    ],
+    "examples": [
+      "<Container maxWidth=\"md\">\n  <Typography variant=\"h3\">Page Title</Typography>\n  <Typography>Body content constrained to md width.</Typography>\n</Container>",
+      "<Container maxWidth=\"xl\" disableGutters>\n  <Box sx={{ bgcolor: 'primary.main', p: 4, color: 'white' }}>\n    Full-bleed banner within xl container\n  </Box>\n</Container>",
+      "<Container component=\"main\" maxWidth=\"sm\" sx={{ py: 4 }}>\n  <Paper sx={{ p: 3 }}>\n    <Typography variant=\"h5\">Login Form</Typography>\n  </Paper>\n</Container>",
+      "<Container fixed maxWidth=\"lg\">\n  <Grid container spacing={2}>\n    <Grid item xs={8}><Typography>Main Content</Typography></Grid>\n    <Grid item xs={4}><Typography>Sidebar</Typography></Grid>\n  </Grid>\n</Container>"
+    ],
+    "relatedComponents": ["Box", "Grid", "Stack", "Paper"]
+  },
+  {
+    "name": "Grid",
+    "category": "layout",
+    "description": "A responsive 12-column grid layout system built on CSS flexbox. It provides container and item roles — the container distributes spacing, while items declare their column span at each breakpoint.",
+    "whenToUse": "Use Grid for multi-column, responsive page layouts where items need to reflow across breakpoints. Choose it over Stack when you need a 12-column system with heterogeneous column widths. Use spacing prop for consistent gutters between grid items.",
+    "neverUseFor": "Never use Grid for simple single-axis stacking of uniform items — use Stack instead. Never use Grid item props without wrapping them in a Grid container.",
+    "variants": [],
+    "states": [],
+    "keyProps": [
+      {
+        "name": "container",
+        "type": "boolean",
+        "default": "false",
+        "note": "Marks the Grid as a flex container that houses Grid items and applies spacing."
+      },
+      {
+        "name": "item",
+        "type": "boolean",
+        "default": "false",
+        "note": "Marks the Grid as a child item. Required on children when parent is container."
+      },
+      {
+        "name": "spacing",
+        "type": "number | string",
+        "options": ["1", "2", "3", "4", "6", "8"],
+        "default": "0",
+        "note": "Gap between grid items; maps to theme.spacing. Can also be { xs: 1, md: 2 }."
+      },
+      {
+        "name": "xs / sm / md / lg / xl",
+        "type": "number | 'auto' | boolean",
+        "options": ["1", "2", "3", "4", "6", "8", "12", "auto", "true"],
+        "default": "false",
+        "note": "Column span at each breakpoint (out of 12). 'true' means equal-width flex item."
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "options": ["row", "row-reverse", "column", "column-reverse"],
+        "default": "\"row\"",
+        "note": "Flex direction of the container."
+      },
+      {
+        "name": "justifyContent",
+        "type": "string",
+        "options": ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"],
+        "default": "\"flex-start\"",
+        "note": "Aligns items along the main axis of the container."
+      }
+    ],
+    "examples": [
+      "<Grid container spacing={2}>\n  <Grid item xs={12} md={8}>\n    <Typography>Main Content</Typography>\n  </Grid>\n  <Grid item xs={12} md={4}>\n    <Typography>Sidebar</Typography>\n  </Grid>\n</Grid>",
+      "<Grid container spacing={3} justifyContent=\"center\">\n  <Grid item xs={6} sm={4} md={3}>\n    <Card><CardContent>Card 1</CardContent></Card>\n  </Grid>\n  <Grid item xs={6} sm={4} md={3}>\n    <Card><CardContent>Card 2</CardContent></Card>\n  </Grid>\n  <Grid item xs={6} sm={4} md={3}>\n    <Card><CardContent>Card 3</CardContent></Card>\n  </Grid>\n</Grid>",
+      "<Grid container spacing={1}>\n  {items.map((item) => (\n    <Grid item xs={12} sm={6} lg={4} key={item.id}>\n      <Paper sx={{ p: 2 }}>{item.label}</Paper>\n    </Grid>\n  ))}\n</Grid>",
+      "<Grid container direction=\"column\" spacing={2}>\n  <Grid item><TextField label=\"First Name\" fullWidth /></Grid>\n  <Grid item><TextField label=\"Last Name\" fullWidth /></Grid>\n  <Grid item><Button variant=\"contained\">Submit</Button></Grid>\n</Grid>"
+    ],
+    "relatedComponents": ["Box", "Stack", "Container", "Paper", "Card"]
+  },
+  {
+    "name": "Stack",
+    "category": "layout",
+    "description": "A one-dimensional flexbox layout component that stacks children either horizontally or vertically with consistent spacing. It eliminates the need for manual margin hacks between sibling elements.",
+    "whenToUse": "Use Stack when arranging a linear sequence of components (buttons in a toolbar, form fields in a column, chips in a row). Prefer Stack over Grid when layout is single-axis and all items should be treated uniformly. Use the divider prop to automatically insert separators.",
+    "neverUseFor": "Never use Stack for complex two-dimensional grid layouts — use Grid instead. Never use Stack to control page-level column widths that need breakpoint-specific span values.",
+    "variants": [],
+    "states": [],
+    "keyProps": [
+      {
+        "name": "direction",
+        "type": "string | object",
+        "options": ["row", "row-reverse", "column", "column-reverse"],
+        "default": "\"column\"",
+        "note": "Sets the flex-direction. Accepts responsive object e.g. { xs: 'column', sm: 'row' }."
+      },
+      {
+        "name": "spacing",
+        "type": "number | string | object",
+        "options": ["1", "2", "3", "4"],
+        "default": "0",
+        "note": "Gap between children using theme.spacing. Accepts responsive object."
+      },
+      {
+        "name": "divider",
+        "type": "ReactNode",
+        "default": "undefined",
+        "note": "Element inserted between each child (e.g., <Divider orientation='vertical' flexItem />)."
+      },
+      {
+        "name": "alignItems",
+        "type": "string",
+        "options": ["flex-start", "center", "flex-end", "stretch", "baseline"],
+        "default": "undefined",
+        "note": "Cross-axis alignment of children."
+      },
+      {
+        "name": "justifyContent",
+        "type": "string",
+        "options": ["flex-start", "center", "flex-end", "space-between", "space-around"],
+        "default": "undefined",
+        "note": "Main-axis distribution of children."
+      }
+    ],
+    "examples": [
+      "<Stack spacing={2}>\n  <TextField label=\"Email\" />\n  <TextField label=\"Password\" type=\"password\" />\n  <Button variant=\"contained\">Sign In</Button>\n</Stack>",
+      "<Stack direction=\"row\" spacing={1} alignItems=\"center\">\n  <Button variant=\"outlined\">Cancel</Button>\n  <Button variant=\"contained\">Save</Button>\n</Stack>",
+      "<Stack\n  direction={{ xs: 'column', sm: 'row' }}\n  spacing={{ xs: 1, sm: 2 }}\n  justifyContent=\"space-between\"\n>\n  <Typography variant=\"h6\">Title</Typography>\n  <Button>Action</Button>\n</Stack>",
+      "<Stack\n  direction=\"row\"\n  spacing={2}\n  divider={<Divider orientation=\"vertical\" flexItem />}\n>\n  <Typography>Section A</Typography>\n  <Typography>Section B</Typography>\n  <Typography>Section C</Typography>\n</Stack>"
+    ],
+    "relatedComponents": ["Box", "Grid", "Divider", "Toolbar"]
+  },
+  {
+    "name": "Collapse",
+    "category": "utils",
+    "description": "An animation utility that reveals or hides children with a vertical (or horizontal) expand/collapse transition. It animates the height from 0 to auto when entering and back when exiting.",
+    "whenToUse": "Use Collapse for accordion-style content panels, collapsible sidebar sections, and expandable list items where the hidden content should take up no space when closed. It is the correct choice when a section needs to slide open vertically.",
+    "neverUseFor": "Never use Collapse for modal dialogs or overlays that float above content — use Fade or Grow instead. Never use Collapse for simple show/hide without animation — use conditional rendering.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      {
+        "name": "in",
+        "type": "boolean",
+        "default": "false",
+        "note": "Controls whether the content is expanded (true) or collapsed (false)."
+      },
+      {
+        "name": "timeout",
+        "type": "number | { enter: number, exit: number } | 'auto'",
+        "default": "\"auto\"",
+        "note": "Duration of the animation in ms."
+      },
+      {
+        "name": "collapsedSize",
+        "type": "number | string",
+        "default": "\"0px\"",
+        "note": "The minimum height when collapsed. Set to show a preview of content."
+      },
+      {
+        "name": "orientation",
+        "type": "string",
+        "options": ["vertical", "horizontal"],
+        "default": "\"vertical\"",
+        "note": "Collapse direction. 'horizontal' animates the width instead of height."
+      },
+      {
+        "name": "unmountOnExit",
+        "type": "boolean",
+        "default": "false",
+        "note": "Unmounts children from the DOM when collapsed for performance."
+      }
+    ],
+    "examples": [
+      "<>\n  <Button onClick={() => setOpen(!open)}>Toggle</Button>\n  <Collapse in={open}>\n    <Box sx={{ p: 2 }}>\n      <Typography>Expanded content is revealed here.</Typography>\n    </Box>\n  </Collapse>\n</>",
+      "<List>\n  <ListItemButton onClick={() => setOpen(!open)}>\n    <ListItemText primary=\"Expandable Section\" />\n    {open ? <ExpandLess /> : <ExpandMore />}\n  </ListItemButton>\n  <Collapse in={open} timeout=\"auto\" unmountOnExit>\n    <List component=\"div\" disablePadding>\n      <ListItemButton sx={{ pl: 4 }}>\n        <ListItemText primary=\"Nested Item\" />\n      </ListItemButton>\n    </List>\n  </Collapse>\n</List>",
+      "<Collapse in={showAlert}>\n  <Alert severity=\"error\" onClose={() => setShowAlert(false)}>\n    Something went wrong.\n  </Alert>\n</Collapse>",
+      "<Collapse in={expanded} collapsedSize={60}>\n  <Typography>This text is always partially visible. Expand to read more of this long paragraph content.</Typography>\n</Collapse>"
+    ],
+    "relatedComponents": ["Accordion", "List", "Alert", "Fade"]
+  },
+  {
+    "name": "Fade",
+    "category": "utils",
+    "description": "An animation utility that transitions children in and out by animating the CSS opacity from 0 to 1. The children always occupy their full layout space — only visibility changes.",
+    "whenToUse": "Use Fade when content should appear/disappear without any movement or size change. It is ideal for overlays, tooltips, backdrops, and swapping content in a fixed container. Choose Fade when the layout should not shift during the transition.",
+    "neverUseFor": "Never use Fade when the collapsed space should disappear — use Collapse for that. Never use Fade for drawer/panel slide-in effects — use Slide instead.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      {
+        "name": "in",
+        "type": "boolean",
+        "default": "false",
+        "note": "If true, the component fades in; if false, it fades out."
+      },
+      {
+        "name": "timeout",
+        "type": "number | { enter: number, exit: number }",
+        "default": "{ enter: 225, exit: 195 }",
+        "note": "Animation duration in milliseconds."
+      },
+      {
+        "name": "unmountOnExit",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes children from the DOM when faded out."
+      },
+      {
+        "name": "mountOnEnter",
+        "type": "boolean",
+        "default": "false",
+        "note": "Defers mounting children until the first 'in={true}' transition."
+      }
+    ],
+    "examples": [
+      "<Fade in={visible}>\n  <Box sx={{ p: 2, bgcolor: 'background.paper' }}>\n    <Typography>This fades in and out</Typography>\n  </Box>\n</Fade>",
+      "<Box sx={{ position: 'relative', height: 200 }}>\n  <Fade in={tab === 0} timeout={300} unmountOnExit>\n    <Box sx={{ position: 'absolute' }}><Typography>Tab 0 Content</Typography></Box>\n  </Fade>\n  <Fade in={tab === 1} timeout={300} unmountOnExit>\n    <Box sx={{ position: 'absolute' }}><Typography>Tab 1 Content</Typography></Box>\n  </Fade>\n</Box>",
+      "<Backdrop open={loading} sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>\n  <Fade in={loading}>\n    <CircularProgress color=\"inherit\" />\n  </Fade>\n</Backdrop>",
+      "<Fade in={showTip} timeout={{ enter: 200, exit: 150 }}>\n  <Paper elevation={3} sx={{ p: 1 }}>\n    <Typography variant=\"caption\">Helpful tip text</Typography>\n  </Paper>\n</Fade>"
+    ],
+    "relatedComponents": ["Collapse", "Grow", "Slide", "Zoom", "Backdrop", "Modal"]
+  },
+  {
+    "name": "Grow",
+    "category": "utils",
+    "description": "An animation utility that combines scale and opacity transitions — children grow from a smaller size to full size while fading in. It originates from the transform-origin point, producing a natural 'pop in' effect.",
+    "whenToUse": "Use Grow for context menus, popovers, dropdown menus, and tooltips that should appear to originate from a trigger point. It provides a more dynamic feel than Fade alone and matches Material Design's emphasis animation guidelines.",
+    "neverUseFor": "Never use Grow for full-screen or panel-level transitions — it is designed for small popover-style elements. Never use Grow for elements that span the full viewport, as the scale effect will be disorienting.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      {
+        "name": "in",
+        "type": "boolean",
+        "default": "false",
+        "note": "Triggers the grow-in (true) or shrink-out (false) animation."
+      },
+      {
+        "name": "timeout",
+        "type": "number | { enter: number, exit: number } | 'auto'",
+        "default": "\"auto\"",
+        "note": "Animation duration in ms. 'auto' derives duration from the element's height."
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties",
+        "default": "undefined",
+        "note": "Used to pass transformOrigin e.g. { transformOrigin: '0 0' } to set the grow origin point."
+      },
+      {
+        "name": "unmountOnExit",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes children from the DOM when not visible."
+      }
+    ],
+    "examples": [
+      "<Grow in={open}>\n  <Paper elevation={4} sx={{ p: 2 }}>\n    <Typography>Popover content</Typography>\n  </Paper>\n</Grow>",
+      "<Popper open={open} anchorEl={anchorEl} transition>\n  {({ TransitionProps, placement }) => (\n    <Grow\n      {...TransitionProps}\n      style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}\n    >\n      <Paper>\n        <MenuList>\n          <MenuItem>Option 1</MenuItem>\n          <MenuItem>Option 2</MenuItem>\n        </MenuList>\n      </Paper>\n    </Grow>\n  )}\n</Popper>",
+      "<Grow in={checked} style={{ transformOrigin: '0 0 0' }} timeout={400}>\n  <Box sx={{ bgcolor: 'success.light', p: 2, borderRadius: 1 }}>\n    <Typography>Item added to cart!</Typography>\n  </Box>\n</Grow>",
+      "<Tooltip\n  title={<Grow in><span>Tooltip text</span></Grow>}\n  TransitionComponent={Grow}\n>\n  <Button>Hover me</Button>\n</Tooltip>"
+    ],
+    "relatedComponents": ["Fade", "Zoom", "Popper", "Tooltip", "Menu"]
+  },
+  {
+    "name": "Slide",
+    "category": "utils",
+    "description": "An animation utility that slides children in from one edge of the screen (top, bottom, left, or right). It is the standard transition used for Drawer and Dialog sliding-panel patterns.",
+    "whenToUse": "Use Slide for drawers, side panels, bottom sheets, and snackbars that should animate in from a specific direction. Choose the 'direction' prop to match where the panel originates — a right-side drawer should slide from the right.",
+    "neverUseFor": "Never use Slide for small inline elements like tooltips or chips — use Grow or Fade for those. Never use Slide when there is no clear directional source for the content.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      {
+        "name": "in",
+        "type": "boolean",
+        "default": "false",
+        "note": "Triggers the slide-in (true) or slide-out (false) animation."
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "options": ["bottom", "top", "left", "right"],
+        "default": "\"down\"",
+        "note": "The direction FROM which the component slides in. 'left' means it enters from the left side."
+      },
+      {
+        "name": "container",
+        "type": "Element | (() => Element) | null",
+        "default": "document.body",
+        "note": "The container the slide animation is scoped to. Defaults to the document body."
+      },
+      {
+        "name": "timeout",
+        "type": "number | { enter: number, exit: number }",
+        "default": "{ enter: 225, exit: 195 }",
+        "note": "Animation duration in ms."
+      },
+      {
+        "name": "unmountOnExit",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes the child from the DOM when not visible."
+      }
+    ],
+    "examples": [
+      "<Slide direction=\"up\" in={open} mountOnEnter unmountOnExit>\n  <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, p: 2 }}>\n    <Typography>Bottom sheet content</Typography>\n  </Paper>\n</Slide>",
+      "<Dialog\n  open={open}\n  TransitionComponent={Slide}\n  TransitionProps={{ direction: 'up' }}\n  fullScreen\n>\n  <DialogTitle>Full Screen Dialog</DialogTitle>\n  <DialogContent>Content slides up from bottom</DialogContent>\n</Dialog>",
+      "<Slide direction=\"right\" in={drawerOpen}>\n  <Box sx={{ width: 240, bgcolor: 'background.paper', height: '100vh', p: 2 }}>\n    <Typography variant=\"h6\">Navigation</Typography>\n  </Box>\n</Slide>",
+      "<Snackbar\n  open={snackOpen}\n  TransitionComponent={(props) => <Slide {...props} direction=\"left\" />}\n>\n  <Alert severity=\"success\">Saved successfully!</Alert>\n</Snackbar>"
+    ],
+    "relatedComponents": ["Drawer", "Dialog", "Snackbar", "Fade", "Collapse"]
+  },
+  {
+    "name": "Zoom",
+    "category": "utils",
+    "description": "An animation utility that transitions children in with a scale-up effect from near-zero to full size. Unlike Grow, Zoom does not animate opacity and produces a sharp, punchy scale effect suitable for FABs and emphasis moments.",
+    "whenToUse": "Use Zoom for Floating Action Buttons (FABs) that switch between states, for image lightbox appearances, and for any element that should appear to 'zoom into' view from a fixed point. MUI's FAB component uses Zoom internally as its default transition.",
+    "neverUseFor": "Never use Zoom for large surface areas like dialogs or drawers — the scale effect is designed for compact elements. Never use Zoom when the element needs a directional animation — use Slide instead.",
+    "variants": [],
+    "states": ["open", "closed"],
+    "keyProps": [
+      {
+        "name": "in",
+        "type": "boolean",
+        "default": "false",
+        "note": "If true the component scales in; if false it scales out."
+      },
+      {
+        "name": "timeout",
+        "type": "number | { enter: number, exit: number }",
+        "default": "{ enter: 225, exit: 195 }",
+        "note": "Animation duration in ms."
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties",
+        "default": "undefined",
+        "note": "Accepts transformOrigin to control the zoom anchor point."
+      },
+      {
+        "name": "unmountOnExit",
+        "type": "boolean",
+        "default": "false",
+        "note": "Removes children from DOM when hidden."
+      }
+    ],
+    "examples": [
+      "<Zoom in={showFab}>\n  <Fab color=\"primary\" sx={{ position: 'fixed', bottom: 16, right: 16 }}>\n    <AddIcon />\n  </Fab>\n</Zoom>",
+      "<Box sx={{ display: 'flex', gap: 2 }}>\n  {tabs.map((tab, index) => (\n    <Zoom key={tab.value} in={value === index} timeout={{ enter: 300, exit: 200 }} unmountOnExit>\n      <Fab color=\"secondary\" size=\"small\">\n        {tab.icon}\n      </Fab>\n    </Zoom>\n  ))}\n</Box>",
+      "<Zoom in={imageOpen} style={{ transformOrigin: 'center center' }}>\n  <Box\n    component=\"img\"\n    src=\"/photo.jpg\"\n    sx={{ maxWidth: '90vw', maxHeight: '90vh', borderRadius: 2 }}\n  />\n</Zoom>",
+      "<Zoom in={badgeVisible} timeout={200}>\n  <Box\n    sx={{\n      width: 20, height: 20,\n      borderRadius: '50%',\n      bgcolor: 'error.main',\n      display: 'flex', alignItems: 'center', justifyContent: 'center'\n    }}\n  >\n    <Typography variant=\"caption\" color=\"white\">3</Typography>\n  </Box>\n</Zoom>"
+    ],
+    "relatedComponents": ["Fade", "Grow", "Fab", "SpeedDial"]
+  }
+]

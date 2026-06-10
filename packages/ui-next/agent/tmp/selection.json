@@ -1,0 +1,246 @@
+[
+  {
+    "name": "Autocomplete",
+    "category": "selection",
+    "description": "A text input enhanced with a dropdown list of suggestions, supporting both fixed option sets and free-form text entry. Renders a TextField combined with a listbox popup that filters options as the user types.",
+    "whenToUse": "Use when the option set is large (>10 items) and filtering by typing is essential, or when users may need to enter values not in the list (freeSolo). Prefer over Select when search/filter behavior is required.",
+    "neverUseFor": "Do not use for small option sets (<6 items) where a plain Select or RadioGroup is clearer. Do not use for boolean toggles or binary choices.",
+    "variants": ["outlined", "filled", "standard"],
+    "states": ["enabled", "disabled", "error", "focused", "loading"],
+    "keyProps": [
+      { "name": "options", "type": "array", "note": "Array of option values or objects; required." },
+      { "name": "multiple", "type": "boolean", "default": "false", "note": "Allow selecting multiple values; renders chips in the input." },
+      { "name": "freeSolo", "type": "boolean", "default": "false", "note": "Allows arbitrary text input not limited to options list." },
+      { "name": "disableClearable", "type": "boolean", "default": "false", "note": "Hides the clear (×) button." },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium", "note": "Controls input and popup item size." },
+      { "name": "renderInput", "type": "function", "note": "Required. Usually renders a TextField; controls label, variant, error, helperText." }
+    ],
+    "examples": [
+      "<Autocomplete\n  options={['Apple', 'Banana', 'Cherry']}\n  renderInput={(params) => <TextField {...params} label=\"Fruit\" />}\n/>",
+      "<Autocomplete\n  multiple\n  options={['React', 'Vue', 'Angular', 'Svelte']}\n  renderInput={(params) => <TextField {...params} label=\"Frameworks\" />}\n/>",
+      "<Autocomplete\n  options={['Option 1', 'Option 2']}\n  disabled\n  renderInput={(params) => <TextField {...params} label=\"Disabled\" />}\n/>",
+      "<Autocomplete\n  freeSolo\n  options={['suggestion 1', 'suggestion 2']}\n  renderInput={(params) => <TextField {...params} label=\"Search\" error helperText=\"Invalid value\" />}\n/>"
+    ],
+    "relatedComponents": ["TextField", "Select", "Chip", "CircularProgress"]
+  },
+  {
+    "name": "Select",
+    "category": "selection",
+    "description": "A dropdown input that presents a list of predefined options in a menu overlay. Renders a styled button-like control that opens a listbox; wraps native or MUI Menu-based selection.",
+    "whenToUse": "Use for small-to-medium option sets (2–15 items) where all choices are known upfront and the user must pick one (or several with multiple). Prefer over Autocomplete when search filtering is not needed.",
+    "neverUseFor": "Do not use for large searchable datasets — use Autocomplete instead. Do not use for yes/no binary choices — prefer Switch or Checkbox.",
+    "variants": ["outlined", "filled", "standard"],
+    "states": ["enabled", "disabled", "error", "focused", "open"],
+    "keyProps": [
+      { "name": "value", "type": "any", "note": "Controlled selected value (or array when multiple)." },
+      { "name": "onChange", "type": "function", "note": "Callback fired when selection changes." },
+      { "name": "multiple", "type": "boolean", "default": "false", "note": "Enables multi-select; value must be an array." },
+      { "name": "displayEmpty", "type": "boolean", "default": "false", "note": "Renders the placeholder MenuItem when value is empty." },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium" },
+      { "name": "variant", "type": "string", "options": ["outlined", "filled", "standard"], "default": "outlined" }
+    ],
+    "examples": [
+      "<FormControl fullWidth>\n  <InputLabel>Age</InputLabel>\n  <Select value={age} label=\"Age\" onChange={handleChange}>\n    <MenuItem value={10}>Ten</MenuItem>\n    <MenuItem value={20}>Twenty</MenuItem>\n  </Select>\n</FormControl>",
+      "<FormControl variant=\"filled\" size=\"small\">\n  <InputLabel>Role</InputLabel>\n  <Select value={role} label=\"Role\" onChange={handleChange}>\n    <MenuItem value=\"admin\">Admin</MenuItem>\n    <MenuItem value=\"user\">User</MenuItem>\n  </Select>\n</FormControl>",
+      "<FormControl error>\n  <InputLabel>Status</InputLabel>\n  <Select value=\"\" displayEmpty onChange={handleChange}>\n    <MenuItem value=\"\"><em>None</em></MenuItem>\n    <MenuItem value=\"active\">Active</MenuItem>\n  </Select>\n  <FormHelperText>Required</FormHelperText>\n</FormControl>",
+      "<FormControl>\n  <InputLabel>Tags</InputLabel>\n  <Select multiple value={tags} onChange={handleChange} renderValue={(sel) => sel.join(', ')}>\n    <MenuItem value=\"ux\">UX</MenuItem>\n    <MenuItem value=\"dev\">Dev</MenuItem>\n    <MenuItem value=\"pm\">PM</MenuItem>\n  </Select>\n</FormControl>"
+    ],
+    "relatedComponents": ["MenuItem", "FormControl", "InputLabel", "FormHelperText", "Autocomplete"]
+  },
+  {
+    "name": "Checkbox",
+    "category": "selection",
+    "description": "A binary toggle input that represents a checked, unchecked, or indeterminate state. Renders a small square icon that changes fill on interaction, typically paired with a label via FormControlLabel.",
+    "whenToUse": "Use to let users toggle an independent boolean option, or to select multiple items from a list independently. Use indeterminate state for 'select all' controls when only some children are checked.",
+    "neverUseFor": "Do not use for mutually exclusive choices within a group — use RadioGroup instead. Do not use as a primary action trigger — use Button.",
+    "variants": [],
+    "states": ["checked", "unchecked", "indeterminate", "disabled", "focused"],
+    "keyProps": [
+      { "name": "checked", "type": "boolean", "note": "Controlled checked state." },
+      { "name": "indeterminate", "type": "boolean", "default": "false", "note": "Renders a dash icon; used for partial selection states." },
+      { "name": "color", "type": "string", "options": ["primary", "secondary", "error", "warning", "info", "success", "default"], "default": "primary" },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium" },
+      { "name": "disabled", "type": "boolean", "default": "false" },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, checked) => void." }
+    ],
+    "examples": [
+      "<Checkbox defaultChecked />",
+      "<FormControlLabel control={<Checkbox />} label=\"Accept terms\" />",
+      "<FormControlLabel control={<Checkbox checked={false} disabled />} label=\"Disabled unchecked\" />",
+      "<Checkbox checked={someChecked} indeterminate={!allChecked && someChecked} onChange={handleSelectAll} />"
+    ],
+    "relatedComponents": ["FormControlLabel", "FormGroup", "FormControl", "RadioGroup", "Switch"]
+  },
+  {
+    "name": "Radio",
+    "category": "selection",
+    "description": "A single radio button input representing one option in a mutually exclusive set. Renders a circular icon that fills when selected; must be used inside RadioGroup to enforce mutual exclusivity.",
+    "whenToUse": "Use as a building block inside RadioGroup when you need to customize individual radio items (custom labels, colors, or disabled states per item). Do not use standalone for groups — wrap in RadioGroup.",
+    "neverUseFor": "Do not use alone without a RadioGroup when more than one option exists. Do not use for non-exclusive multi-selection — use Checkbox instead.",
+    "variants": [],
+    "states": ["checked", "unchecked", "disabled", "focused"],
+    "keyProps": [
+      { "name": "value", "type": "any", "note": "The value submitted when this radio is selected." },
+      { "name": "checked", "type": "boolean", "note": "Controlled checked state (usually managed by RadioGroup)." },
+      { "name": "color", "type": "string", "options": ["primary", "secondary", "error", "warning", "info", "success", "default"], "default": "primary" },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium" },
+      { "name": "disabled", "type": "boolean", "default": "false" }
+    ],
+    "examples": [
+      "<Radio value=\"a\" />",
+      "<FormControlLabel value=\"option1\" control={<Radio />} label=\"Option 1\" />",
+      "<FormControlLabel value=\"disabled\" control={<Radio disabled />} label=\"Disabled\" />",
+      "<FormControlLabel value=\"secondary\" control={<Radio color=\"secondary\" size=\"small\" />} label=\"Secondary small\" />"
+    ],
+    "relatedComponents": ["RadioGroup", "FormControlLabel", "FormControl", "FormLabel"]
+  },
+  {
+    "name": "RadioGroup",
+    "category": "selection",
+    "description": "A grouping wrapper for Radio components that enforces mutually exclusive selection and manages shared state. Renders a semantically grouped set of radio inputs, optionally laid out horizontally or vertically.",
+    "whenToUse": "Use whenever you need a mutually exclusive choice from 2–5 visible options. Prefer over Select when all options should be visible simultaneously without opening a dropdown.",
+    "neverUseFor": "Do not use for lists longer than 5–6 options (use Select or Autocomplete instead). Do not use for non-exclusive multi-selection — use Checkbox/FormGroup.",
+    "variants": [],
+    "states": ["enabled", "disabled", "error"],
+    "keyProps": [
+      { "name": "value", "type": "any", "note": "Controlled selected value." },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, value) => void." },
+      { "name": "row", "type": "boolean", "default": "false", "note": "Lays out radios horizontally when true." },
+      { "name": "defaultValue", "type": "any", "note": "Uncontrolled default selected value." },
+      { "name": "name", "type": "string", "note": "Name attribute shared by all child Radio inputs." }
+    ],
+    "examples": [
+      "<RadioGroup defaultValue=\"a\">\n  <FormControlLabel value=\"a\" control={<Radio />} label=\"Option A\" />\n  <FormControlLabel value=\"b\" control={<Radio />} label=\"Option B\" />\n</RadioGroup>",
+      "<RadioGroup row value={val} onChange={handleChange}>\n  <FormControlLabel value=\"xs\" control={<Radio size=\"small\" />} label=\"XS\" />\n  <FormControlLabel value=\"s\" control={<Radio size=\"small\" />} label=\"S\" />\n  <FormControlLabel value=\"m\" control={<Radio size=\"small\" />} label=\"M\" />\n</RadioGroup>",
+      "<FormControl error>\n  <FormLabel>Priority</FormLabel>\n  <RadioGroup value={priority} onChange={handleChange}>\n    <FormControlLabel value=\"low\" control={<Radio />} label=\"Low\" />\n    <FormControlLabel value=\"high\" control={<Radio />} label=\"High\" />\n  </RadioGroup>\n  <FormHelperText>Required</FormHelperText>\n</FormControl>",
+      "<RadioGroup value=\"b\">\n  <FormControlLabel value=\"a\" control={<Radio />} label=\"Enabled\" />\n  <FormControlLabel value=\"b\" control={<Radio />} label=\"Selected\" />\n  <FormControlLabel value=\"c\" control={<Radio disabled />} label=\"Disabled\" />\n</RadioGroup>"
+    ],
+    "relatedComponents": ["Radio", "FormControlLabel", "FormControl", "FormLabel", "FormHelperText"]
+  },
+  {
+    "name": "Switch",
+    "category": "selection",
+    "description": "A toggle switch input for binary on/off states. Renders a thumb-and-track control that slides between states, providing a more prominent visual affordance than a Checkbox.",
+    "whenToUse": "Use for settings, preferences, or feature flags where the result takes immediate effect (e.g., dark mode, notifications on/off). Prefer over Checkbox when the binary action is the primary focus of the control.",
+    "neverUseFor": "Do not use for form submissions where the choice is confirmed via a submit button — use Checkbox instead. Do not use for multi-value selection.",
+    "variants": [],
+    "states": ["checked", "unchecked", "disabled", "focused"],
+    "keyProps": [
+      { "name": "checked", "type": "boolean", "note": "Controlled on/off state." },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, checked) => void." },
+      { "name": "color", "type": "string", "options": ["primary", "secondary", "error", "warning", "info", "success", "default"], "default": "primary" },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium" },
+      { "name": "disabled", "type": "boolean", "default": "false" },
+      { "name": "labelPlacement", "type": "string", "options": ["end", "start", "top", "bottom"], "default": "end", "note": "Controls label position when used inside FormControlLabel." }
+    ],
+    "examples": [
+      "<Switch defaultChecked />",
+      "<FormControlLabel control={<Switch />} label=\"Enable notifications\" />",
+      "<FormControlLabel control={<Switch checked={false} disabled />} label=\"Disabled off\" />",
+      "<FormControlLabel\n  control={<Switch checked={on} onChange={handleChange} color=\"secondary\" size=\"small\" />}\n  label=\"Dark mode\"\n  labelPlacement=\"start\"\n/>"
+    ],
+    "relatedComponents": ["FormControlLabel", "FormGroup", "Checkbox"]
+  },
+  {
+    "name": "Slider",
+    "category": "selection",
+    "description": "An input for selecting a numeric value or range by dragging a thumb along a track. Supports single value, range (two thumbs), marks, labels, and both horizontal and vertical orientations.",
+    "whenToUse": "Use for continuous or discrete numeric inputs where approximate value selection is acceptable (volume, price range, opacity). Use range mode for setting min/max boundaries.",
+    "neverUseFor": "Do not use when exact numeric entry is required — pair with a TextField or use TextField alone. Do not use for non-numeric categorical choices.",
+    "variants": [],
+    "states": ["enabled", "disabled", "focused", "active"],
+    "keyProps": [
+      { "name": "value", "type": "number | number[]", "note": "Controlled value; array of two for range slider." },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, value) => void." },
+      { "name": "min", "type": "number", "default": "0" },
+      { "name": "max", "type": "number", "default": "100" },
+      { "name": "marks", "type": "boolean | array", "default": "false", "note": "Show tick marks; pass array for custom labels." },
+      { "name": "valueLabelDisplay", "type": "string", "options": ["auto", "on", "off"], "default": "off", "note": "Controls tooltip label visibility." },
+      { "name": "orientation", "type": "string", "options": ["horizontal", "vertical"], "default": "horizontal" },
+      { "name": "color", "type": "string", "options": ["primary", "secondary"], "default": "primary" },
+      { "name": "size", "type": "string", "options": ["small", "medium"], "default": "medium" },
+      { "name": "disabled", "type": "boolean", "default": "false" }
+    ],
+    "examples": [
+      "<Slider defaultValue={30} aria-label=\"Volume\" />",
+      "<Slider\n  value={range}\n  onChange={handleChange}\n  valueLabelDisplay=\"auto\"\n  min={0}\n  max={100}\n/>",
+      "<Slider defaultValue={50} marks min={0} max={100} step={10} />",
+      "<Slider\n  value={[20, 60]}\n  onChange={handleChange}\n  valueLabelDisplay=\"on\"\n  disableSwap\n/>"
+    ],
+    "relatedComponents": ["TextField", "FormControl", "Box"]
+  },
+  {
+    "name": "Rating",
+    "category": "selection",
+    "description": "A star-based rating input that lets users select a score from a set range. Renders filled and empty star icons (or custom icons) with hover highlighting and optional half-star precision.",
+    "whenToUse": "Use for user feedback, product reviews, or satisfaction scoring where a visual star scale is the established pattern. Use read-only mode to display existing ratings.",
+    "neverUseFor": "Do not use for precise numeric input — use Slider or TextField. Do not use for non-rating subjective scales (e.g., priority levels — use Select or RadioGroup).",
+    "variants": [],
+    "states": ["enabled", "disabled", "read-only", "focused", "hover"],
+    "keyProps": [
+      { "name": "value", "type": "number | null", "note": "Controlled rating value." },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, value) => void." },
+      { "name": "max", "type": "number", "default": "5", "note": "Maximum number of stars/icons." },
+      { "name": "precision", "type": "number", "options": [1, 0.5, 0.25], "default": "1", "note": "Smallest increment; 0.5 enables half-star selection." },
+      { "name": "size", "type": "string", "options": ["small", "medium", "large"], "default": "medium" },
+      { "name": "readOnly", "type": "boolean", "default": "false", "note": "Disables interaction; use for display-only ratings." },
+      { "name": "disabled", "type": "boolean", "default": "false" }
+    ],
+    "examples": [
+      "<Rating defaultValue={3} />",
+      "<Rating value={4.5} precision={0.5} onChange={handleChange} />",
+      "<Rating value={2} readOnly size=\"small\" />",
+      "<Rating value={null} disabled max={10} />"
+    ],
+    "relatedComponents": ["Typography", "Box", "Tooltip"]
+  },
+  {
+    "name": "ToggleButton",
+    "category": "selection",
+    "description": "A pressable button that maintains a selected/deselected state, functioning like a styled checkbox or radio button. Renders as a bordered button whose appearance changes on selection.",
+    "whenToUse": "Use for mode-switching or filter controls where the selected state must be visually persistent (e.g., bold/italic toolbar buttons, view mode switchers). Use inside ToggleButtonGroup for grouped exclusive or multi-select behavior.",
+    "neverUseFor": "Do not use as a primary action trigger that does not toggle state — use Button. Do not use for navigation — use Tabs or navigation links.",
+    "variants": [],
+    "states": ["enabled", "disabled", "selected", "focused"],
+    "keyProps": [
+      { "name": "value", "type": "any", "note": "The value this button represents within a ToggleButtonGroup." },
+      { "name": "selected", "type": "boolean", "note": "Controlled selected state when used standalone." },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, value) => void." },
+      { "name": "color", "type": "string", "options": ["standard", "primary", "secondary", "error", "info", "success", "warning"], "default": "standard" },
+      { "name": "size", "type": "string", "options": ["small", "medium", "large"], "default": "medium" },
+      { "name": "disabled", "type": "boolean", "default": "false" }
+    ],
+    "examples": [
+      "<ToggleButton value=\"check\" selected={selected} onChange={() => setSelected(!selected)}>\n  <CheckIcon />\n</ToggleButton>",
+      "<ToggleButton value=\"bold\" size=\"small\" color=\"primary\">\n  <FormatBoldIcon />\n</ToggleButton>",
+      "<ToggleButton value=\"x\" disabled>\n  Disabled\n</ToggleButton>",
+      "<ToggleButton value=\"list\" selected color=\"secondary\">\n  <ViewListIcon /> List\n</ToggleButton>"
+    ],
+    "relatedComponents": ["ToggleButtonGroup", "Button", "IconButton", "Tabs"]
+  },
+  {
+    "name": "ToggleButtonGroup",
+    "category": "selection",
+    "description": "A container that groups ToggleButton components into a connected bar and manages their collective selection state. Supports exclusive single selection (like radio buttons) or multi-select mode, with horizontal or vertical layout.",
+    "whenToUse": "Use for toolbar-style controls with 2–5 options where the selected state must be visually grouped (alignment selectors, view switchers, filter chips). Use exclusive for single-select, non-exclusive for multi-select.",
+    "neverUseFor": "Do not use for navigation tabs — use Tabs. Do not use for more than 5–6 options where the row becomes too wide — use Select or Chip-based filtering instead.",
+    "variants": [],
+    "states": ["enabled", "disabled"],
+    "keyProps": [
+      { "name": "value", "type": "any | any[]", "note": "Controlled selected value(s)." },
+      { "name": "onChange", "type": "function", "note": "Callback: (event, newValue) => void." },
+      { "name": "exclusive", "type": "boolean", "default": "false", "note": "When true, only one button can be selected at a time (radio behavior)." },
+      { "name": "orientation", "type": "string", "options": ["horizontal", "vertical"], "default": "horizontal" },
+      { "name": "color", "type": "string", "options": ["standard", "primary", "secondary", "error", "info", "success", "warning"], "default": "standard" },
+      { "name": "size", "type": "string", "options": ["small", "medium", "large"], "default": "medium" },
+      { "name": "disabled", "type": "boolean", "default": "false" }
+    ],
+    "examples": [
+      "<ToggleButtonGroup value={alignment} exclusive onChange={handleAlignment}>\n  <ToggleButton value=\"left\"><FormatAlignLeftIcon /></ToggleButton>\n  <ToggleButton value=\"center\"><FormatAlignCenterIcon /></ToggleButton>\n  <ToggleButton value=\"right\"><FormatAlignRightIcon /></ToggleButton>\n</ToggleButtonGroup>",
+      "<ToggleButtonGroup value={formats} onChange={handleFormat} size=\"small\" color=\"primary\">\n  <ToggleButton value=\"bold\"><FormatBoldIcon /></ToggleButton>\n  <ToggleButton value=\"italic\"><FormatItalicIcon /></ToggleButton>\n  <ToggleButton value=\"underlined\"><FormatUnderlinedIcon /></ToggleButton>\n</ToggleButtonGroup>",
+      "<ToggleButtonGroup value={view} exclusive onChange={handleView} orientation=\"vertical\" size=\"small\">\n  <ToggleButton value=\"list\">List</ToggleButton>\n  <ToggleButton value=\"grid\">Grid</ToggleButton>\n</ToggleButtonGroup>",
+      "<ToggleButtonGroup value=\"a\" exclusive disabled>\n  <ToggleButton value=\"a\">A</ToggleButton>\n  <ToggleButton value=\"b\">B</ToggleButton>\n</ToggleButtonGroup>"
+    ],
+    "relatedComponents": ["ToggleButton", "Tabs", "ButtonGroup", "Chip"]
+  }
+]

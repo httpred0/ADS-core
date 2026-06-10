@@ -1,0 +1,15 @@
+node_modules/
+.env
+*.local
+.DS_Store
+Thumbs.db
+
+# Local-only Claude settings
+.claude/settings.local.json
+
+# Browser debug profiles + server logs (transient)
+.tmp-edge-profile*/
+*.log
+
+# Local reference clone of the upstream MUI source (1GB, not part of this project)
+material-ui/

@@ -1,0 +1,310 @@
+.ui-icon-button {
+  align-items: center;
+  appearance: none;
+  border-radius: var(--icon-button-radius);
+  border-style: var(--border-style-solid);
+  border-width: var(--border-width-1);
+  border-color: transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  vertical-align: middle;
+  transition:
+    background-color var(--motion-duration-slow) var(--motion-ease-hover),
+    border-color var(--motion-duration-slow) var(--motion-ease-hover),
+    color var(--motion-duration-slow) var(--motion-ease-hover),
+    box-shadow var(--motion-duration-slow) var(--motion-ease-hover);
+}
+
+.ui-icon-button:focus-visible {
+  box-shadow: 0 0 0 3px var(--button-focus-ring);
+  outline: none;
+}
+
+.ui-icon-button:disabled {
+  cursor: not-allowed;
+}
+
+.ui-icon-button--small {
+  --icon-button-icon-size: var(--button-icon-size-sm);
+  height: var(--button-height-sm);
+  width: var(--button-height-sm);
+}
+
+.ui-icon-button--medium {
+  --icon-button-icon-size: var(--button-icon-size-md);
+  height: var(--button-height-md);
+  width: var(--button-height-md);
+}
+
+.ui-icon-button--large {
+  --icon-button-icon-size: var(--button-icon-size-lg);
+  height: var(--button-height-lg);
+  width: var(--button-height-lg);
+}
+
+.ui-icon-button--edge-start {
+  margin-inline-start: -12px;
+}
+
+.ui-icon-button--edge-end {
+  margin-inline-end: -12px;
+}
+
+/* Contained */
+
+.ui-icon-button--contained {
+  background: var(--icon-button-contained-bg);
+  border-color: transparent;
+  color: var(--icon-button-contained-fg);
+  box-shadow: var(--elevation-2);
+}
+
+.ui-icon-button--contained:hover {
+  background: var(--icon-button-contained-bg-hover);
+  box-shadow: var(--elevation-4);
+}
+
+.ui-icon-button--contained:active {
+  background: var(--icon-button-contained-bg-pressed);
+  box-shadow: var(--elevation-6);
+}
+
+.ui-icon-button--contained:disabled {
+  background: var(--button-bg-disabled);
+  box-shadow: var(--elevation-0);
+  color: var(--button-fg-disabled);
+}
+
+/* Outlined */
+
+.ui-icon-button--outlined {
+  background: transparent;
+  border-color: var(--icon-button-outlined-border);
+  color: var(--icon-button-outlined-fg);
+}
+
+.ui-icon-button--outlined:hover {
+  background: var(--icon-button-outlined-bg-hover);
+}
+
+.ui-icon-button--outlined:active {
+  background: var(--icon-button-outlined-bg-pressed);
+}
+
+.ui-icon-button--outlined:disabled {
+  background: transparent;
+  border-color: var(--button-border-disabled);
+  color: var(--button-fg-disabled);
+}
+
+/* Standard */
+
+.ui-icon-button--standard {
+  background: transparent;
+  border-color: transparent;
+  color: var(--icon-button-standard-fg);
+}
+
+.ui-icon-button--standard:hover {
+  background: var(--icon-button-standard-bg-hover);
+}
+
+.ui-icon-button--standard:active {
+  background: var(--icon-button-standard-bg-pressed);
+}
+
+.ui-icon-button--standard:disabled {
+  background: transparent;
+  color: var(--button-fg-disabled);
+}
+
+/* Colors */
+
+.ui-icon-button--primary {
+  --icon-button-contained-bg: var(--button-contained-primary-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-primary-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-primary-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-primary-fg);
+  --icon-button-outlined-bg-hover: var(--button-outlined-primary-bg-hover);
+  --icon-button-outlined-bg-pressed: var(--button-outlined-primary-bg-pressed);
+  --icon-button-outlined-border: var(--button-outlined-primary-border);
+  --icon-button-outlined-fg: var(--button-outlined-primary-fg);
+  --icon-button-standard-bg-hover: var(--button-text-primary-bg-hover);
+  --icon-button-standard-bg-pressed: var(--button-text-primary-bg-pressed);
+  --icon-button-standard-fg: var(--button-text-primary-fg);
+}
+
+.ui-icon-button--secondary {
+  --icon-button-contained-bg: var(--button-contained-secondary-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-secondary-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-secondary-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-secondary-fg);
+  --icon-button-outlined-bg-hover: var(--button-outlined-secondary-bg-hover);
+  --icon-button-outlined-bg-pressed: var(--button-outlined-secondary-bg-pressed);
+  --icon-button-outlined-border: var(--button-outlined-secondary-border);
+  --icon-button-outlined-fg: var(--button-outlined-secondary-fg);
+  --icon-button-standard-bg-hover: var(--button-text-secondary-bg-hover);
+  --icon-button-standard-bg-pressed: var(--button-text-secondary-bg-pressed);
+  --icon-button-standard-fg: var(--button-text-secondary-fg);
+}
+
+.ui-icon-button--error {
+  --icon-button-contained-bg: var(--button-contained-error-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-error-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-error-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-error-fg);
+  --icon-button-outlined-bg-hover: var(--button-outlined-error-bg-hover);
+  --icon-button-outlined-bg-pressed: var(--button-outlined-error-bg-pressed);
+  --icon-button-outlined-border: var(--button-outlined-error-border);
+  --icon-button-outlined-fg: var(--button-outlined-error-fg);
+  --icon-button-standard-bg-hover: var(--button-text-error-bg-hover);
+  --icon-button-standard-bg-pressed: var(--button-text-error-bg-pressed);
+  --icon-button-standard-fg: var(--button-text-error-fg);
+}
+
+.ui-icon-button--success {
+  --icon-button-contained-bg: var(--button-contained-success-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-success-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-success-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-success-fg);
+  --icon-button-outlined-bg-hover: var(--color-success-hover);
+  --icon-button-outlined-bg-pressed: var(--color-success-selected);
+  --icon-button-outlined-border: var(--color-success-outlined-border);
+  --icon-button-outlined-fg: var(--color-success-main);
+  --icon-button-standard-bg-hover: var(--color-success-hover);
+  --icon-button-standard-bg-pressed: var(--color-success-selected);
+  --icon-button-standard-fg: var(--color-success-main);
+}
+
+.ui-icon-button--warning {
+  --icon-button-contained-bg: var(--button-contained-warning-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-warning-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-warning-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-warning-fg);
+  --icon-button-outlined-bg-hover: var(--color-warning-hover);
+  --icon-button-outlined-bg-pressed: var(--color-warning-selected);
+  --icon-button-outlined-border: var(--color-warning-outlined-border);
+  --icon-button-outlined-fg: var(--color-warning-main);
+  --icon-button-standard-bg-hover: var(--color-warning-hover);
+  --icon-button-standard-bg-pressed: var(--color-warning-selected);
+  --icon-button-standard-fg: var(--color-warning-main);
+}
+
+.ui-icon-button--info {
+  --icon-button-contained-bg: var(--button-contained-info-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-info-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-info-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-info-fg);
+  --icon-button-outlined-bg-hover: var(--color-info-hover);
+  --icon-button-outlined-bg-pressed: var(--color-info-selected);
+  --icon-button-outlined-border: var(--color-info-outlined-border);
+  --icon-button-outlined-fg: var(--color-info-main);
+  --icon-button-standard-bg-hover: var(--color-info-hover);
+  --icon-button-standard-bg-pressed: var(--color-info-selected);
+  --icon-button-standard-fg: var(--color-info-main);
+}
+
+.ui-icon-button--inherit {
+  --icon-button-contained-bg: var(--button-contained-inherit-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-inherit-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-inherit-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-inherit-fg);
+  --icon-button-outlined-bg-hover: var(--button-text-inherit-bg-hover);
+  --icon-button-outlined-bg-pressed: var(--button-text-inherit-bg-pressed);
+  --icon-button-outlined-border: var(--color-divider);
+  --icon-button-outlined-fg: var(--color-text-primary);
+  --icon-button-standard-bg-hover: var(--button-text-inherit-bg-hover);
+  --icon-button-standard-bg-pressed: var(--button-text-inherit-bg-pressed);
+  --icon-button-standard-fg: var(--button-text-inherit-fg);
+}
+
+.ui-icon-button--inheritWhite {
+  --icon-button-contained-bg: var(--button-contained-inherit-white-bg);
+  --icon-button-contained-bg-hover: var(--button-contained-inherit-white-bg-hover);
+  --icon-button-contained-bg-pressed: var(--button-contained-inherit-white-bg-pressed);
+  --icon-button-contained-fg: var(--button-contained-inherit-white-fg);
+  --icon-button-outlined-bg-hover: var(--button-text-inherit-white-bg-hover);
+  --icon-button-outlined-bg-pressed: var(--button-text-inherit-white-bg-pressed);
+  --icon-button-outlined-border: var(--color-common-white-outlined-border);
+  --icon-button-outlined-fg: var(--color-common-white-main);
+  --icon-button-standard-bg-hover: var(--button-text-inherit-white-bg-hover);
+  --icon-button-standard-bg-pressed: var(--button-text-inherit-white-bg-pressed);
+  --icon-button-standard-fg: var(--button-text-inherit-white-fg);
+}
+
+/* Icon sub-element */
+
+.ui-icon-button__icon {
+  align-items: center;
+  display: inline-flex;
+  height: var(--icon-button-icon-size, 20px);
+  justify-content: center;
+  pointer-events: none;
+  width: var(--icon-button-icon-size, 20px);
+}
+
+.ui-icon-button__icon svg {
+  display: block;
+  height: var(--icon-button-icon-size, 20px);
+  width: var(--icon-button-icon-size, 20px);
+}
+
+/* Loading */
+
+@keyframes ui-icon-button-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.ui-icon-button--loading {
+  pointer-events: none;
+}
+
+.ui-icon-button--loading .ui-icon-button__icon {
+  opacity: 0;
+}
+
+.ui-icon-button--loading::after {
+  animation: ui-icon-button-spin 0.8s linear infinite;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+  content: "";
+  height: 50%;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  width: 50%;
+}
+
+/* Preview states */
+
+.ui-icon-button--preview-hovered.ui-icon-button--contained {
+  background: var(--icon-button-contained-bg-hover);
+  box-shadow: var(--elevation-4);
+}
+
+.ui-icon-button--preview-hovered.ui-icon-button--outlined,
+.ui-icon-button--preview-hovered.ui-icon-button--standard {
+  background: var(--icon-button-outlined-bg-hover, var(--icon-button-standard-bg-hover));
+}
+
+.ui-icon-button--preview-pressed.ui-icon-button--contained {
+  background: var(--icon-button-contained-bg-pressed);
+  box-shadow: var(--elevation-6);
+}
+
+.ui-icon-button--preview-pressed.ui-icon-button--outlined,
+.ui-icon-button--preview-pressed.ui-icon-button--standard {
+  background: var(--icon-button-outlined-bg-pressed, var(--icon-button-standard-bg-pressed));
+}
+
+.ui-icon-button--preview-focused {
+  box-shadow: 0 0 0 3px var(--button-focus-ring);
+  outline: none;
+}

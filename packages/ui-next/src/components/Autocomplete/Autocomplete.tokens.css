@@ -1,0 +1,440 @@
+/* ═══════════════════════════════════════════════════
+   Autocomplete
+   Figma node: 6570-49856
+   ═══════════════════════════════════════════════════
+
+   Structure:
+     .ui-autocomplete              — root (position:relative)
+       .ui-autocomplete__field     — flex container, handles hover/cursor
+         .ui-autocomplete__label  — floating label (absolute)
+         .ui-autocomplete__input-area  — chips + text input
+         .ui-autocomplete__end-adornment — clear + arrow buttons
+         fieldset.ui-autocomplete__fieldset  — the notched border (absolute)
+           legend.ui-autocomplete__legend  — creates the notch gap
+       ul.ui-autocomplete__dropdown  — dropdown paper
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Root ─── */
+
+.ui-autocomplete {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 200px;
+  vertical-align: top;
+}
+
+/* ─── Field ──────────────────────────────────────────
+   No border here — the fieldset provides the visual
+   outline so we get the notch for free.
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__field {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  border-radius: 4px;
+  /* right padding accounts for end adornment:
+     9px offset + 28px arrow + 28px clear + 2px gap ≈ 68px.
+     Use 66px so there's a small visual gap. */
+  padding: 0 66px 0 14px;
+  min-height: 56px;
+  cursor: text;
+  box-sizing: border-box;
+}
+
+.ui-autocomplete--small .ui-autocomplete__field {
+  min-height: 40px;
+  padding: 0 58px 0 14px;
+}
+
+/* ─── Notched fieldset border ────────────────────────
+   Absolutely covers the field area. `inset: -5px 0 0`
+   lifts the top so the legend sits exactly on the
+   border line. overflow:hidden clips the notch cleanly.
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__fieldset {
+  position: absolute;
+  inset: -5px 0 0;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+  pointer-events: none;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.ui-autocomplete:not(.ui-autocomplete--open):not(.ui-autocomplete--disabled)
+  .ui-autocomplete__field:hover
+  .ui-autocomplete__fieldset {
+  border-color: rgba(0, 0, 0, 0.87);
+}
+
+.ui-autocomplete--open .ui-autocomplete__fieldset {
+  border: 2px solid var(--color-primary-main);
+}
+
+.ui-autocomplete--disabled .ui-autocomplete__fieldset {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ─── Legend — creates the notch gap ─────────────────
+   Closed:  max-width ≈ 0 → border is continuous
+   Open/has-value: max-width large → border has a gap
+   Font size 0.75rem matches the floating label at
+   75% scale, so the gap is exactly label-width wide.
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__legend {
+  float: unset;
+  width: auto;
+  max-width: 0.01px;
+  height: 11px;
+  padding: 0;
+  font-size: 0.75rem;
+  visibility: hidden;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: max-width 100ms cubic-bezier(0, 0, 0.2, 1) 50ms;
+  line-height: 0;
+}
+
+.ui-autocomplete__legend > span {
+  display: inline-block;
+  padding: 0 5px;
+  visibility: hidden;
+}
+
+.ui-autocomplete--open .ui-autocomplete__legend,
+.ui-autocomplete--has-value .ui-autocomplete__legend {
+  max-width: 1000px;
+  transition: max-width 100ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+}
+
+/* ─── Floating label ─────────────────────────────────
+   Rest:   centered vertically inside the 56px field
+           translate(0, 16px) from top:0 ≈ 16px from top
+
+   Active: translate(0, -9px) — 9px above container top,
+           centered on the border line; background-color
+           covers what the legend gap already removed,
+           giving the notch effect.
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__label {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  transform: translate(0, 17px) scale(1);
+  transform-origin: top left;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: 1rem;
+  line-height: 1.4375em;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1),
+    color 200ms ease;
+}
+
+.ui-autocomplete--small .ui-autocomplete__label {
+  transform: translate(0, 8px) scale(1);
+}
+
+.ui-autocomplete--open .ui-autocomplete__label,
+.ui-autocomplete--has-value .ui-autocomplete__label {
+  transform: translate(0, -9px) scale(0.75);
+  /* bg covers border behind label text as a belt-and-suspenders
+     on top of the fieldset notch */
+  background-color: var(--color-background-paper, #fff);
+  padding: 0 2px;
+}
+
+.ui-autocomplete--open .ui-autocomplete__label {
+  color: var(--color-primary-main);
+}
+
+.ui-autocomplete--disabled .ui-autocomplete__label {
+  color: var(--color-text-disabled, rgba(0, 0, 0, 0.38));
+}
+
+/* ─── Input area ─────────────────────────────────────
+   Chips + input, flex-wrapped.
+   16.5px top / 5px bottom: content fills 56px field
+   with proper offset for the floating label above.
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__input-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 4px 3px;
+  /* padding: 14px top / 10px bottom → text center at 30px (2px below true center).
+     Icons are shifted to match via the rules below.
+     Small uses 8px/8px (symmetric, stays at 50%). */
+  padding: 14px 0 10px;
+}
+
+.ui-autocomplete--small .ui-autocomplete__input-area {
+  padding: 8px 0;
+}
+
+/* When label is resting inside, vertically center */
+.ui-autocomplete:not(.ui-autocomplete--open):not(.ui-autocomplete--has-value)
+  .ui-autocomplete__input-area {
+  padding: 0;
+  align-self: center;
+}
+
+/* ─── Native text input ─── */
+
+.ui-autocomplete__input {
+  flex: 1;
+  min-width: 60px;
+  border: none;
+  background: none;
+  outline: none;
+  padding: 0;
+  font-family: var(--select-font-family, var(--font-family-base, "Roboto", sans-serif));
+  font-size: var(--select-value-font-size, 1rem);
+  font-weight: var(--select-value-font-weight, var(--font-weight-regular, 400));
+  letter-spacing: var(--select-value-letter-spacing, 0.15px);
+  line-height: var(--select-value-line-height, 24px);
+  color: var(--select-value-fg, var(--color-text-primary));
+  cursor: inherit;
+}
+
+.ui-autocomplete__input.ui-select__value {
+  display: block;
+  min-width: 60px;
+}
+
+.ui-autocomplete__input::placeholder {
+  color: var(--select-placeholder-fg, rgba(0, 0, 0, 0.38));
+}
+
+.ui-autocomplete--disabled .ui-autocomplete__input {
+  color: var(--color-text-disabled);
+  -webkit-text-fill-color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ─── End adornment (clear + arrow) ─────────────────
+   Right-aligned, vertically centered.
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__end-adornment {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  gap: 2px;
+}
+
+/* Medium floating label: input-area padding 14px/10px puts text center at 30px.
+   Shift adornments 2px down to stay aligned with the text.
+   Small is symmetric (8px/8px) so no offset needed there. */
+.ui-autocomplete--has-value:not(.ui-autocomplete--small) .ui-autocomplete__end-adornment,
+.ui-autocomplete--open:not(.ui-autocomplete--small) .ui-autocomplete__end-adornment {
+  top: calc(50% + 2px);
+}
+
+
+.ui-autocomplete__end-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.54));
+  padding: 0;
+  flex-shrink: 0;
+  transition: background-color 150ms ease;
+}
+
+.ui-autocomplete--small .ui-autocomplete__end-btn {
+  height: 24px;
+  width: 24px;
+}
+
+.ui-autocomplete__end-btn:hover {
+  background-color: transparent;
+}
+
+.ui-autocomplete__end-btn:focus-visible {
+  outline: none;
+}
+
+.ui-autocomplete--disabled .ui-autocomplete__end-btn {
+  color: var(--color-text-disabled);
+  pointer-events: none;
+}
+
+/* ─── Dropdown / Paper ───────────────────────────────
+   elevation-1 shadow, 4px radius, 8px vertical padding.
+   Matches Figma: 0px 2px 1px -1px rgba(0,0,0,0.2),
+                  0px 1px 1px 0px rgba(0,0,0,0.14),
+                  0px 1px 3px 0px rgba(0,0,0,0.12)
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__dropdown {
+  position: absolute;
+  /* Field has position:relative; dropdown is its child.
+     top:100% = field's bottom border edge. +4px gap. */
+  top: calc(100% + 4px);
+  left: -1px;  /* align with field's outer border edge */
+  right: -1px;
+  background-color: var(--color-background-paper, #fff);
+  border-radius: 4px;
+  box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  padding: 8px 0;
+  z-index: 1300;
+  max-height: 300px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.ui-autocomplete__dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+.ui-autocomplete__dropdown::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+/* ─── Start adornment ────────────────────────────────
+   Icon or element before the text input.
+   Shifts the label right in rest state; label returns
+   to left:14px when floating (over the notch).
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__start-adornment {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 14px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.54));
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* Medium floating label: stretch and match the 14px/10px input-area padding
+   so the start icon aligns with the text at 30px. */
+.ui-autocomplete--has-value:not(.ui-autocomplete--small) .ui-autocomplete__start-adornment,
+.ui-autocomplete--open:not(.ui-autocomplete--small) .ui-autocomplete__start-adornment {
+  align-self: stretch;
+  padding-top: 14px;
+  padding-bottom: 10px;
+  align-items: center;
+}
+
+
+.ui-autocomplete__start-adornment svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.ui-autocomplete--small .ui-autocomplete__start-adornment svg {
+  height: 18px;
+  width: 18px;
+}
+
+/* Autocomplete selected values should sit like field content, not like standalone gray chips. */
+.ui-autocomplete .ui-chip {
+  align-self: center;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  height: 24px;
+  overflow: visible;
+  padding: 0;
+}
+
+.ui-autocomplete .ui-chip__label {
+  padding: 0;
+}
+
+.ui-autocomplete .ui-chip__delete {
+  background-color: transparent;
+  margin-left: 4px;
+}
+
+.ui-autocomplete .ui-chip__delete:hover,
+.ui-autocomplete .ui-chip__delete:focus-visible {
+  background-color: transparent;
+  outline: none;
+}
+
+/* When start adornment is present, collapse left field padding
+   (the adornment provides it) and shift the resting label right */
+.ui-autocomplete--has-start-adornment .ui-autocomplete__field {
+  padding-left: 0;
+}
+
+.ui-autocomplete--has-start-adornment .ui-autocomplete__label {
+  left: 42px; /* 14px adornment-left-pad + 20px icon + 8px gap */
+}
+
+/* On float, label slides back to the notch position */
+.ui-autocomplete--has-start-adornment.ui-autocomplete--open .ui-autocomplete__label,
+.ui-autocomplete--has-start-adornment.ui-autocomplete--has-value .ui-autocomplete__label {
+  left: 14px;
+}
+
+/* Disabled tint for start adornment */
+.ui-autocomplete--disabled .ui-autocomplete__start-adornment {
+  color: var(--color-text-disabled);
+}
+
+/* ─── Helper text ─────────────────────────────────────
+   Sits below the field, same margins as FormHelperText.
+──────────────────────────────────────────────────── */
+
+.ui-autocomplete__helper-text {
+  margin: 3px 0 0;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: var(--typography-caption, 0.75rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.66;
+  letter-spacing: 0.4px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+}
+
+.ui-autocomplete__helper-text--error {
+  color: var(--color-error-main);
+}
+
+.ui-autocomplete--disabled .ui-autocomplete__helper-text {
+  color: var(--color-text-disabled);
+}
+
+/* Error state — tints the border and label */
+.ui-autocomplete--error .ui-autocomplete__fieldset {
+  border-color: var(--color-error-main) !important;
+}
+
+.ui-autocomplete--error.ui-autocomplete--open .ui-autocomplete__fieldset {
+  border-color: var(--color-error-main) !important;
+  border-width: 2px;
+}
+
+.ui-autocomplete--error .ui-autocomplete__label {
+  color: var(--color-error-main);
+}

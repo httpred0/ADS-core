@@ -1,0 +1,159 @@
+/* ═══════════════════════════════════════════════════
+   Star + Rating
+   Figma nodes: Star 6562-39569 / Rating 6562-39624
+   ═══════════════════════════════════════════════════
+
+   Two related components:
+
+   Star — atomic icon unit
+     .ui-star               — wrapper (inline-flex, sized)
+       svg.ui-star__icon    — full/empty icon (fill = currentColor)
+       svg.ui-star__base-icon  — outline behind (half only)
+       .ui-star__half-fill  — positioned overlay, clips filled to left 50%
+         svg.ui-star__icon
+
+   Rating — row of 5 Stars
+     .ui-rating             — flex row container
+       .ui-star × 5
+
+   Sizes (Figma):
+     small  → 18 × 18 px star
+     medium → 24 × 24 px star  (Medium* in Figma)
+     large  → 30 × 30 px star
+
+   Colors (Figma design tokens):
+     --rating-active-fill   #ffb400   (gold, active/filled)
+     --rating-empty-color   rgba(0,0,0,0.23)  (grey, empty outline)
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Design tokens ──────────────────────────────── */
+
+:root {
+  --rating-active-fill:       #ffb400;
+  --rating-empty-color:       rgba(0, 0, 0, 0.26);
+  --rating-hover-bg:          rgba(255, 180, 0, 0.16);
+  --rating-disabled-opacity:  0.38;
+}
+
+/* ─── Star wrapper ───────────────────────────────── */
+
+.ui-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  /* Ripple ring placeholder — fills on hover */
+  border-radius: 50%;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pseudo-element ripple ring (mirrors Checkbox/Radio hover bg) */
+.ui-star::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Sizes */
+.ui-star--small  { width: 18px; height: 18px; }
+.ui-star--medium { width: 24px; height: 24px; }
+.ui-star--large  { width: 30px; height: 30px; }
+
+/* ─── Full star ──────────────────────────────────── */
+
+.ui-star--full svg {
+  fill: var(--rating-active-fill);
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Empty star ─────────────────────────────────── */
+
+.ui-star--empty svg {
+  fill: var(--rating-empty-color);
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Half star ──────────────────────────────────── */
+/*
+   Structure:
+     .ui-star--half
+       svg.ui-star__base-icon   ← full outline star, grey (base layer, full width)
+       .ui-star__half-fill      ← absolute, left 50%, overflow hidden
+         svg                    ← full filled star, gold — rendered at 2× width so
+                                   only the left half shows through the container
+*/
+
+.ui-star--half > svg {
+  /* base outline star (grey) */
+  fill: var(--rating-empty-color);
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-star__half-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ui-star__half-fill svg {
+  /* filled star (gold) — double-wide so the right half is hidden by overflow */
+  fill: var(--rating-active-fill);
+  display: block;
+  width: 200%;
+  height: 100%;
+}
+
+/* ─── Hovered state (star level) ─────────────────── */
+
+.ui-star--hovered::before,
+.ui-rating--interactive .ui-star:hover::before {
+  background: var(--rating-hover-bg);
+}
+
+.ui-rating--interactive .ui-star:hover {
+  transform: scale(1.1);
+}
+
+/* ─── Rating row container ───────────────────────── */
+
+.ui-rating {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.ui-rating--small  { gap: 1px; }
+.ui-rating--medium { gap: 1px; }
+.ui-rating--large  { gap: 2px; }
+
+/* Disabled */
+.ui-rating--disabled {
+  opacity: var(--rating-disabled-opacity);
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Read-only */
+.ui-rating--read-only {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Interactive cursor */
+.ui-rating--interactive .ui-star {
+  cursor: pointer;
+}

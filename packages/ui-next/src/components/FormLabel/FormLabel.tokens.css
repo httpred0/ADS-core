@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════
+   FormLabel
+   Figma node: 11436-165380
+   ═══════════════════════════════════════════════════
+
+   Standalone legend/group label used above RadioGroup,
+   FormGroup, or any fieldset-like container.
+
+   Typography (body1):
+     font-size:      1rem (16px)
+     line-height:    1.5
+     letter-spacing: 0.15px
+     font-weight:    400
+
+   The base rules (.ui-form-label, --disabled, --error)
+   are shared with FormGroup.tokens.css. This file adds
+   the full palette color modifier set.
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Base ─────────────────────────────────────────
+   Note: also defined in FormGroup.tokens.css for
+   composition use — this file owns standalone usage.
+──────────────────────────────────────────────────── */
+
+.ui-form-label {
+  display: block;
+  font-family: var(--font-family-base, "Roboto", "Helvetica", "Arial", sans-serif);
+  font-size: var(--typography-body1, 1rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  color: var(--color-text-primary, rgba(0, 0, 0, 0.87));
+  user-select: none;
+}
+
+/* ─── States ─────────────────────────────────────── */
+
+.ui-form-label--disabled {
+  color: var(--color-text-disabled, rgba(0, 0, 0, 0.38));
+}
+
+.ui-form-label--error {
+  color: var(--color-error-main, #d32f2f);
+}
+
+/* ─── Palette color modifiers ────────────────────── */
+/* Applied when color prop is set (overrides default). */
+
+.ui-form-label--primary {
+  color: var(--color-primary-main, #1976d2);
+}
+
+.ui-form-label--secondary {
+  color: var(--color-secondary-main, #9c27b0);
+}
+
+.ui-form-label--warning {
+  color: var(--color-warning-main, #ef6c00);
+}
+
+.ui-form-label--info {
+  color: var(--color-info-main, #0288d1);
+}
+
+.ui-form-label--success {
+  color: var(--color-success-main, #2e7d32);
+}

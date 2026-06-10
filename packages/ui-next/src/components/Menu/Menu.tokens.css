@@ -1,0 +1,88 @@
+/* ═══════════════════════════════════════════════════
+   Menu
+   Figma node: 11402-158079
+   ═══════════════════════════════════════════════════
+
+   Structure:
+     div.ui-menu                  — Paper surface (bg, shadow, radius)
+       ul.ui-menu-list            — MenuList (padding: 4px 0)
+         li.ui-menu-item × N      — MenuItem rows
+
+   Menu owns:
+     • Elevation-8 shadow (MUI default for menus)
+     • 4px border-radius
+     • White background
+     • min-width: 112px
+     • Optional max-height + overflow scroll
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Paper surface ──────────────────────────────────────── */
+
+.ui-menu {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 112px;
+  border-radius: 4px;
+  background-color: var(--color-background-paper, #fff);
+  /* elevation-8 */
+  box-shadow:
+    0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px  1px rgba(0, 0, 0, 0.14),
+    0px 3px 14px  2px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  outline: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Max height — scrollable list ───────────────────────── */
+
+.ui-menu--max-height .ui-menu-list {
+  /* ~4.5 default items visible before scrolling */
+  max-height: 176px;
+  overflow-y: scroll; /* scroll (not auto) forces scrollbar to always render */
+  overflow-x: hidden;
+}
+
+/* iOS-style scrollbar — thin pill, light track, always visible, no arrows */
+.ui-menu--max-height .ui-menu-list::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+  width: 0;
+}
+
+.ui-menu--max-height .ui-menu-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ui-menu--max-height .ui-menu-list::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+
+.ui-menu--max-height .ui-menu-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 100px;
+  min-height: 32px;
+}
+
+.ui-menu--max-height .ui-menu-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Firefox */
+.ui-menu--max-height .ui-menu-list {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.35) transparent;
+}
+
+/* ─── Width variants ──────────────────────────────────────── */
+
+/* auto-width: shrinks to widest item */
+.ui-menu--auto-width {
+  width: auto;
+}
+
+/* fixed-width: caller sets width via inline style or token */
+.ui-menu--fixed-width {
+  width: var(--menu-width, 220px);
+}

@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════════
+   MenuItem
+   Figma node: 6576-50735
+   ═══════════════════════════════════════════════════
+
+   Structure:
+     li.ui-menu-item    — list item, full-width clickable row
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Base ─── */
+
+.ui-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  font-family: var(--font-family-base, "Roboto", sans-serif);
+  font-size: 1rem; /* body1 — 16px */
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  color: var(--color-text-primary);
+  min-height: 36px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  position: relative;
+  white-space: nowrap;
+  box-sizing: border-box;
+  outline: none;
+  transition: background-color var(--motion-duration-fast, 0.1s) ease;
+}
+
+/* ─── States ─── */
+
+.ui-menu-item:hover:not(.ui-menu-item--disabled) {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.ui-menu-item:focus-visible {
+  background-color: rgba(0, 0, 0, 0.08);
+  outline: none;
+}
+
+/* ─── Selected ─── */
+
+.ui-menu-item--selected {
+  /* Figma: var(--primary/_states/hover, rgba(25,118,210,0.04)) */
+  background-color: rgba(25, 118, 210, 0.04);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.ui-menu-item--selected:hover {
+  background-color: rgba(25, 118, 210, 0.08);
+}
+
+/* ─── Dense ──────────────────────────────────────────
+   32px min-height, 0.875rem font (vs 36px / 1rem default)
+──────────────────────────────────────────────────── */
+
+.ui-menu-item--dense {
+  min-height: 32px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  /* Figma menu/itemDense: 0.875rem, line-height 24px, letter-spacing 0.17px */
+  font-size: 0.875rem;
+  line-height: 24px;
+  letter-spacing: 0.17px;
+}
+
+/* ─── Disabled ─── */
+
+.ui-menu-item--disabled {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ─── Divider — bottom border ─── */
+
+.ui-menu-item--divider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--color-divider, rgba(0, 0, 0, 0.12));
+}
+
+/* ─── Left icon slot ─────────────────────────────────
+   Icon is 20px; 4px gap to the label via margin-right.
+──────────────────────────────────────────────────── */
+
+.ui-menu-item__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 8px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.54));
+}
+
+.ui-menu-item__icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.ui-menu-item--disabled .ui-menu-item__icon {
+  color: inherit;
+}
+
+/* ─── Right text (keyboard shortcut / secondary label) ─
+   Caption size (12px), secondary color, pushed to right.
+──────────────────────────────────────────────────── */
+
+.ui-menu-item__right-text {
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: var(--typography-caption, 0.75rem);
+  line-height: 1.66;
+  letter-spacing: 0.4px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.6));
+  white-space: nowrap;
+  font-weight: var(--font-weight-regular, 400);
+}
+
+/* ─── disableGutters — removes horizontal padding ────
+   Used in compact contexts where the parent provides
+   its own horizontal spacing (e.g. chip-option rows).
+──────────────────────────────────────────────────── */
+
+.ui-menu-item--no-gutters {
+  padding-left: 0;
+  padding-right: 0;
+}

@@ -1,0 +1,173 @@
+/* ═══════════════════════════════════════════════════
+   ButtonGroup — layout wrapper that groups Button children
+   into a cohesive visual unit.
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Base ─── */
+
+.ui-button-group {
+  border-radius: var(--button-group-radius);
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: middle;
+  transition: box-shadow var(--motion-duration-slow) var(--motion-ease-hover);
+}
+
+/* ─── Orientation ─── */
+
+.ui-button-group--horizontal {
+  flex-direction: row;
+}
+
+.ui-button-group--vertical {
+  flex-direction: column;
+}
+
+/* ─── Child button overrides ─────────────────────────
+   Strip individual button border-radius and shadow so
+   the group controls shape and elevation as a unit.
+──────────────────────────────────────────────────── */
+
+.ui-button-group > .ui-button {
+  border-radius: 0;
+  min-width: unset;
+}
+
+/* Kill shadow on contained children — group owns it */
+.ui-button-group .ui-button--contained,
+.ui-button-group .ui-button--contained:hover,
+.ui-button-group .ui-button--contained:active {
+  box-shadow: none;
+}
+
+/* Restore start corner — horizontal */
+.ui-button-group--horizontal > .ui-button:first-child {
+  border-radius: var(--button-group-radius) 0 0 var(--button-group-radius);
+}
+
+/* Restore end corner — horizontal */
+.ui-button-group--horizontal > .ui-button:last-child {
+  border-radius: 0 var(--button-group-radius) var(--button-group-radius) 0;
+}
+
+/* Restore top corner — vertical */
+.ui-button-group--vertical > .ui-button:first-child {
+  border-radius: var(--button-group-radius) var(--button-group-radius) 0 0;
+}
+
+/* Restore bottom corner — vertical */
+.ui-button-group--vertical > .ui-button:last-child {
+  border-radius: 0 0 var(--button-group-radius) var(--button-group-radius);
+}
+
+/* Single child — full radius both axes */
+.ui-button-group > .ui-button:only-child {
+  border-radius: var(--button-group-radius);
+}
+
+/* ─── Contained variant ─── */
+
+.ui-button-group--contained {
+  box-shadow: var(--elevation-2);
+}
+
+/* Horizontal dividers */
+.ui-button-group--contained.ui-button-group--horizontal > .ui-button:not(:last-child) {
+  border-right: 1px solid var(--button-group-divider-contained);
+}
+
+/* Vertical dividers */
+.ui-button-group--contained.ui-button-group--vertical > .ui-button:not(:last-child) {
+  border-bottom: 1px solid var(--button-group-divider-contained);
+}
+
+/* ─── Outlined variant ─── */
+
+.ui-button-group--outlined {
+  border: 1px solid var(--button-group-border);
+}
+
+/* Suppress individual button borders — group border is the outline */
+.ui-button-group--outlined > .ui-button {
+  border-color: transparent;
+}
+
+/* Horizontal dividers */
+.ui-button-group--outlined.ui-button-group--horizontal > .ui-button:not(:last-child) {
+  border-right-color: var(--button-group-border);
+}
+
+/* Vertical dividers */
+.ui-button-group--outlined.ui-button-group--vertical > .ui-button:not(:last-child) {
+  border-bottom-color: var(--button-group-border);
+}
+
+/* ─── Text variant ─── */
+
+/* Horizontal dividers */
+.ui-button-group--text.ui-button-group--horizontal > .ui-button:not(:last-child) {
+  border-right: 1px solid var(--button-group-border);
+}
+
+/* Vertical dividers */
+.ui-button-group--text.ui-button-group--vertical > .ui-button:not(:last-child) {
+  border-bottom: 1px solid var(--button-group-border);
+}
+
+/* ─── Colors ─────────────────────────────────────────
+   Each color sets --button-group-border so outlined and
+   text variants pick up the correct divider/outline color.
+──────────────────────────────────────────────────── */
+
+.ui-button-group--primary {
+  --button-group-border: var(--button-outlined-primary-border);
+}
+
+.ui-button-group--secondary {
+  --button-group-border: var(--button-outlined-secondary-border);
+}
+
+.ui-button-group--error {
+  --button-group-border: var(--button-outlined-error-border);
+}
+
+.ui-button-group--success {
+  --button-group-border: var(--color-success-outlined-border);
+}
+
+.ui-button-group--warning {
+  --button-group-border: var(--color-warning-outlined-border);
+}
+
+.ui-button-group--info {
+  --button-group-border: var(--color-info-outlined-border);
+}
+
+.ui-button-group--inherit {
+  --button-group-border: var(--color-divider);
+}
+
+/* ─── Disabled ─── */
+
+.ui-button-group--disabled > .ui-button {
+  pointer-events: none;
+}
+
+/* ─── Preview states (explorer) ─── */
+
+.ui-button-group--contained.ui-button-group--preview-hovered {
+  box-shadow: var(--elevation-4);
+}
+
+.ui-button-group--contained.ui-button-group--preview-pressed {
+  box-shadow: var(--elevation-6);
+}
+
+.ui-button-group--preview-focused {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--button-focus-ring);
+}
+
+.ui-button-group--contained.ui-button-group--preview-focused {
+  box-shadow: var(--elevation-2), 0 0 0 3px var(--button-focus-ring);
+}
